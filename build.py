@@ -664,17 +664,12 @@ OBRA = f'''<div class="obra" aria-hidden="true">
     </div>'''
 
 # Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
-MUESTRA = [
-  ('fit-portada', 'FIT Snack Market · portada', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
-  ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
-  ('cual-inicio', 'Cuál · comparador', 'https://cual.click/'),
-  ('fit-pasillos', 'FIT Snack Market · pasillos', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
+MUESTRA = [  # una sola imagen por proyecto (28-nov-2026: repetir se ve pobre; se va llenando con proyectos nuevos)
+  ('fit-portada', 'FIT Snack Market', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
   ('carta-velada', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
-  ('cual-comparar', 'Cuál · cara a cara', 'https://cual.click/'),
+  ('cual-inicio', 'Cuál', 'https://cual.click/'),
+  ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
   ('carta-manana', 'Ejemplo · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
-  ('fit-catalogo', 'FIT Snack Market · catálogo', 'https://desarrollador.click/dtorhdemo/fit-snack-market/catalogo/'),
-  ('carta-platos', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
-  ('carta-salitre-platos', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
 ]
 MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Ninguno', ''), ('con', ''), ('plantilla.', '')]
 MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" aria-label="Muestrario de proyectos">
@@ -720,61 +715,26 @@ LABP = f'''<body class="tono-claro">
 /* ---- laboratorio: para agregar un proyecto, sumar un objeto a esta lista ----
    etapa: 0 Diagnóstico · 1 Diseño · 2 Desarrollo · 3 Lanzamiento · 4 En línea */
 var PROYECTOS = [
-  {{
-    nombre: 'Fit Snack Market',
-    tipo: 'Tienda en línea',
-    rubro: 'Snacks saludables y productos fit',
-    ciudad: 'Barranquilla',
-    etapa: 2,
-    resumen: 'Portada con identidad propia: la rama del logo crece mientras bajas, mariposas que acompañan el recorrido e ilustraciones dibujadas para cada pasillo. Catálogo aparte con más de 100 productos reales, granel por gramo y pedido sumado por WhatsApp.',
-    piezas: ['Catálogo real con fotos', 'Granel por gramo', 'Pedido por WhatsApp', 'Hecha para celular'],
-    url: 'https://desarrollador.click/dtorhdemo/fit-snack-market/',
-    img: '/img/lab/fit-portada.webp'
-  }},
-  {{
-    nombre: 'Salitre',
-    tipo: 'Carta digital',
-    rubro: 'Ejemplo · restaurante gourmet',
-    ciudad: '',
-    etapa: 3,
-    resumen: 'Restaurante ficticio para mostrar dtorh™ Carta en estilo gourmet: carta de noche, recomendación del chef, reservas y pedido listo al WhatsApp del restaurante.',
-    piezas: ['Pedido por WhatsApp', 'Reservas', 'QR por mesa', 'Pago con Bre-B y Nequi'],
-    url: 'https://desarrollador.click/dtorhdemo/carta-gourmet/',
-    img: '/img/lab/carta-velada.webp'
-  }},
-  {{
-    nombre: 'Fogón Smash',
-    tipo: 'Carta digital',
-    rubro: 'Ejemplo · comida rápida',
-    ciudad: '',
-    etapa: 3,
-    resumen: 'Hamburguesería ficticia para mostrar dtorh™ Carta en estilo comida rápida: combos, sugerencias de lo que combina, domicilio por zona y pedido al WhatsApp.',
-    piezas: ['Combos y adiciones', 'Domicilio por zona', 'QR por mesa', 'Pedido por WhatsApp'],
-    url: 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/',
-    img: '/img/lab/carta-brasa.webp'
-  }},
-  {{
-    nombre: 'Café Almendro',
-    tipo: 'Carta digital',
-    rubro: 'Ejemplo · café y brunch',
-    ciudad: '',
-    etapa: 3,
-    resumen: 'Café ficticio para mostrar dtorh™ Carta en estilo café: saludo según la hora, pizarra del día, favoritos de la casa y pedido para recoger o a domicilio.',
-    piezas: ['Saludo según la hora', 'Pizarra del día', 'Para recoger o domicilio', 'Pago con Bre-B, Nequi y Daviplata'],
-    url: 'https://desarrollador.click/dtorhdemo/carta-cafe/',
-    img: '/img/lab/carta-manana.webp'
-  }},
-  {{
-    nombre: 'Cuál',
-    tipo: 'Comparador de equipos',
-    rubro: 'Celulares y tecnología en Colombia',
-    ciudad: '',
-    etapa: 4,
-    resumen: 'Comparador gratis en su propia plataforma, cual.click: eliges dos celulares y te dice cuál te conviene, ronda por ronda, con fotos reales de 26 modelos (Apple, Samsung, Xiaomi, Motorola, OPPO, vivo, Honor y Huawei) y el top de precios de hoy en almacenes de cadena y en Tigo y Claro. No vende equipos; las tiendas pueden tenerlo con su marca.',
-    piezas: ['Top de precios: 7 cadenas y 2 operadores', 'Ficha técnica lado a lado', 'Veredicto con IA', 'Fotos y tamaños reales', 'Hecho para celular y computador'],
-    url: 'https://cual.click/',
-    img: '/img/lab/cual-inicio.webp'
-  }}
+  {{ nombre: 'Fit Snack Market', tipo: 'Tienda en línea', rubro: 'Snacks saludables · Barranquilla', etapa: 2,
+    resumen: 'Portada ilustrada, catálogo con más de 100 productos reales y pedido sumado por WhatsApp.',
+    piezas: ['Catálogo con fotos', 'Granel por gramo', 'Pedido por WhatsApp'],
+    url: 'https://desarrollador.click/dtorhdemo/fit-snack-market/', img: '/img/lab/fit-portada.webp' }},
+  {{ nombre: 'Salitre', tipo: 'Carta digital', rubro: 'Ejemplo · gourmet', etapa: 2,
+    resumen: 'Carta de noche con recomendación del chef, reservas y pedido directo al WhatsApp.',
+    piezas: ['Reservas', 'QR por mesa', 'Pedido por WhatsApp'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-gourmet/', img: '/img/lab/carta-velada.webp' }},
+  {{ nombre: 'Fogón Smash', tipo: 'Carta digital', rubro: 'Ejemplo · comida rápida', etapa: 2,
+    resumen: 'Combos, adiciones y domicilio por zona, con el pedido listo en WhatsApp.',
+    piezas: ['Combos', 'Domicilio por zona', 'QR por mesa'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/', img: '/img/lab/carta-brasa.webp' }},
+  {{ nombre: 'Café Almendro', tipo: 'Carta digital', rubro: 'Ejemplo · café y brunch', etapa: 2,
+    resumen: 'Saluda según la hora, muestra la pizarra del día y recibe pedidos para recoger o a domicilio.',
+    piezas: ['Pizarra del día', 'Para recoger', 'Bre-B y Nequi'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-cafe/', img: '/img/lab/carta-manana.webp' }},
+  {{ nombre: 'Cuál', tipo: 'Comparador', rubro: 'Celulares y tecnología · Colombia', etapa: 4,
+    resumen: 'Compara dos celulares ronda por ronda, con fotos reales y los precios de hoy en tiendas de Colombia.',
+    piezas: ['Precios de hoy', 'Ficha lado a lado', 'Veredicto con IA'],
+    url: 'https://cual.click/', img: '/img/lab/cual-inicio.webp' }}
 ];
 var ETAPAS = ['Diagnóstico','Diseño','Desarrollo','Lanzamiento'];
 addEventListener('DOMContentLoaded', function(){{
@@ -787,16 +747,14 @@ addEventListener('DOMContentLoaded', function(){{
       return '<button type="button" data-t="' + tp + '" aria-pressed="' + (tp === actual) + '">' + tp + '<i>' + n + '</i></button>';
     }}).join('');
     tGrid.innerHTML = PROYECTOS.filter(function(x){{ return actual === 'Todos' || x.tipo === actual; }}).map(function(x){{
-      var barra = ETAPAS.map(function(e,i){{ return '<li class="' + (i < x.etapa ? 'hecha' : i === x.etapa ? 'ahora' : '') + '"><i></i><span>' + e + '</span></li>'; }}).join('');
+      var vivo = x.etapa >= 4, paso = Math.min(x.etapa + 1, 4);
+      var marcas = ETAPAS.map(function(e,i){{ return '<i class="' + (i < x.etapa || vivo ? 'ok' : i === x.etapa ? 'ya' : '') + '"></i>'; }}).join('');
       return '<a class="t-card" href="' + x.url + '" target="_blank" rel="noopener">' +
-        '<div class="t-shot" data-w="1280"><span class="t-estado' + (x.etapa >= 4 ? ' vivo' : ' en-obra') + '"><s></s>' + estado(x) + '</span>' +
-        '<span class="t-marca-agua">Vista previa del avance</span>' +
-        '<img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
-        '<div class="t-txt"><span class="t-meta">' + [x.tipo, x.rubro, x.ciudad].filter(Boolean).join(' · ') + '</span>' +
-        '<h3>' + x.nombre + '</h3><p>' + x.resumen + '</p>' +
-        '<ol class="t-etapas" aria-label="Etapa: ' + estado(x) + '">' + barra + '</ol>' +
-        '<ul class="t-hizo">' + x.piezas.map(function(h){{ return '<li>' + h + '</li>'; }}).join('') + '</ul>' +
-        '<span class="t-ver">' + (x.etapa >= 4 ? 'Ver sitio' : 'Ver el avance') + ' ↗</span></div></a>';
+        '<div class="t-shot"><img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
+        '<div class="t-txt"><div class="t-fila"><span class="t-tipo">' + x.tipo + '</span>' +
+        '<span class="t-est' + (vivo ? ' vivo' : '') + '" title="' + (vivo ? 'En línea' : 'Etapa ' + paso + ' de 4: ' + ETAPAS[x.etapa]) + '"><span class="t-marcas" aria-hidden="true">' + marcas + '</span>' + estado(x) + '</span></div>' +
+        '<h3>' + x.nombre + '</h3><span class="t-rubro">' + x.rubro + '</span><p>' + x.resumen + '</p>' +
+        '<div class="t-pie"><span class="t-tags">' + x.piezas.join(' · ') + '</span><span class="t-ver" aria-hidden="true">↗</span></div></div></a>';
     }}).join('') +
     '<a class="t-card t-next" href="{form('laboratorio')}">' +
       '<span class="mas">{I('mas').replace("'", "")}</span><h3>Tu negocio puede ser el siguiente proyecto</h3>' +

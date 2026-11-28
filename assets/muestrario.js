@@ -24,14 +24,14 @@
 
   // estado 1: cinta curva que avanza y ondula
   function cinta(i, p, t) {
-    var paso = movil ? 0.42 : 0.34, R = movil ? W * 1.05 : Math.max(900, W * 0.78);
+    /* con pocos proyectos la cinta se abre más */ var paso = Math.min(movil ? 0.6 : 0.5, 3.4 / n), R = movil ? W * 1.05 : Math.max(900, W * 0.78);
     var th = (i - (n - 1) / 2) * paso - p * 1.2 + Math.sin(t * 0.25) * 0.05;
     return { x: Math.sin(th) * R, y: Math.sin(th * 2.2 + t * 0.6) * (movil ? 26 : 46) + baseY(), z: (Math.cos(th) - 1) * R * 0.85,
       ry: -th * 57.3, rx: Math.sin(th * 2.2 + t * 0.6) * 6, s: 1, o: clamp(1.6 - Math.abs(th) * 0.9, 0, 1) };
   }
   // estado 2: cuadrícula plana
   function rejilla(i) {
-    var cols = movil ? 3 : 5, gap = movil ? 8 : 16, w = tw, h = tw * 0.625;
+    var cols = Math.min(n, movil ? 3 : 5), gap = movil ? 8 : 16, w = tw, h = tw * 0.625;
     var filas = Math.ceil(n / cols), c = i % cols, f = Math.floor(i / cols);
     var esc = Math.min(1, (W * 0.92) / (cols * (w + gap)), (H * (movil ? 0.5 : 0.42)) / (filas * (h + gap))); // cabe a lo ancho y deja aire para el título
     var enFila = Math.min(cols, n - f * cols); // la última fila queda centrada
@@ -41,7 +41,7 @@
   function esfera(i, p, t) {
     var R = movil ? Math.min(W * 0.62, 280) : Math.min(W * 0.4, 560);
     var a = (i / n) * Math.PI * 2 + p * 2.2 + t * 0.14, z = Math.cos(a) * R;
-    return { x: Math.sin(a) * R, y: z * 0.32 + (movil ? 10 : 30), z: z - R * 0.35, ry: Math.sin(a) * 28, rx: -6, s: movil ? 0.74 : 0.62, o: z > 0 ? 0.95 : 0.5 };
+    return { x: Math.sin(a) * R, y: z * 0.32 + (movil ? 10 : 30), z: z - R * 0.35, ry: Math.sin(a) * 28, rx: -6, s: (movil ? 0.74 : 0.62) * (n < 8 ? 1.25 : 1), o: z > 0 ? 0.95 : 0.5 };
   }
 
   var dentro = false;
