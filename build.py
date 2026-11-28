@@ -769,7 +769,7 @@ addEventListener('DOMContentLoaded', function(){{
       if (!e.isIntersecting) return;
       var sh = e.target; mirar.unobserve(sh);
       var fr = document.createElement('iframe');
-      fr.src = sh.getAttribute('data-vivo'); fr.title = 'Vista en vivo'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true'); fr.loading = 'lazy';
+      fr.src = sh.getAttribute('data-vivo'); fr.title = 'Vista en vivo'; fr.tabIndex = -1; fr.setAttribute('scrolling', 'no'); fr.setAttribute('aria-hidden', 'true'); fr.loading = 'lazy';
       fr.onload = function(){{ setTimeout(function(){{ sh.classList.add('en-vivo'); }}, 900); }};
       sh.appendChild(fr); if (window.dtorhEscalar) window.dtorhEscalar();
     }});
