@@ -16,6 +16,8 @@
     tw = movil ? Math.max(118, Math.min(150, W * 0.38)) : Math.max(200, Math.min(290, W * 0.19));
     sec.style.setProperty('--tw', tw + 'px');
   }
+  // las pantallas bajan en proporción a la altura, para no taparle el título en pantallas bajitas
+  var baseY = function () { return movil ? H * 0.05 : Math.max(60, H * 0.16); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var suave = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   var mezcla = function (a, b, k) { var o = {}; for (var c in a) o[c] = a[c] + (b[c] - a[c]) * k; return o; };
@@ -24,16 +26,16 @@
   function cinta(i, p, t) {
     var paso = movil ? 0.42 : 0.34, R = movil ? W * 1.05 : Math.max(900, W * 0.78);
     var th = (i - (n - 1) / 2) * paso - p * 1.2 + Math.sin(t * 0.25) * 0.05;
-    return { x: Math.sin(th) * R, y: Math.sin(th * 2.2 + t * 0.6) * (movil ? 26 : 46) + (movil ? 40 : 60), z: (Math.cos(th) - 1) * R * 0.85,
+    return { x: Math.sin(th) * R, y: Math.sin(th * 2.2 + t * 0.6) * (movil ? 26 : 46) + baseY(), z: (Math.cos(th) - 1) * R * 0.85,
       ry: -th * 57.3, rx: Math.sin(th * 2.2 + t * 0.6) * 6, s: 1, o: clamp(1.6 - Math.abs(th) * 0.9, 0, 1) };
   }
   // estado 2: cuadrícula plana
   function rejilla(i) {
     var cols = movil ? 3 : 5, gap = movil ? 8 : 16, w = tw, h = tw * 0.625;
     var filas = Math.ceil(n / cols), c = i % cols, f = Math.floor(i / cols);
-    var esc = Math.min(1, (W * 0.92) / (cols * (w + gap)), (H * 0.5) / (filas * (h + gap))); // cabe a lo ancho y deja aire para el título
+    var esc = Math.min(1, (W * 0.92) / (cols * (w + gap)), (H * (movil ? 0.5 : 0.42)) / (filas * (h + gap))); // cabe a lo ancho y deja aire para el título
     var enFila = Math.min(cols, n - f * cols); // la última fila queda centrada
-    return { x: (c - (enFila - 1) / 2) * (w + gap) * esc, y: (f - (filas - 1) / 2) * (h + gap) * esc + (movil ? 30 : 80), z: 0, ry: 0, rx: 0, s: esc, o: 1 };
+    return { x: (c - (enFila - 1) / 2) * (w + gap) * esc, y: (f - (filas - 1) / 2) * (h + gap) * esc + baseY(), z: 0, ry: 0, rx: 0, s: esc, o: 1 };
   }
   // estado 3: carrusel inclinado que gira alrededor del manifiesto (con 10 pantallas se ve más lleno que una esfera)
   function esfera(i, p, t) {
