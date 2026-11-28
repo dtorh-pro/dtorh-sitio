@@ -666,15 +666,15 @@ OBRA = f'''<div class="obra" aria-hidden="true">
 # Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
 MUESTRA = [
   ('fit-portada', 'FIT Snack Market · portada', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
-  ('carta-brasa', 'dtorh™ Carta · comida rápida', 'https://desarrollador.click/dtorhdemo/carta/?r=fogon'),
+  ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
   ('cual-inicio', 'Cuál · comparador', 'https://cual.click/'),
   ('fit-pasillos', 'FIT Snack Market · pasillos', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
-  ('carta-velada', 'dtorh™ Carta · gourmet', 'https://desarrollador.click/dtorhdemo/carta/?r=salitre'),
+  ('carta-velada', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
   ('cual-comparar', 'Cuál · cara a cara', 'https://cual.click/'),
-  ('carta-manana', 'dtorh™ Carta · café', 'https://desarrollador.click/dtorhdemo/carta/?r=almendro'),
+  ('carta-manana', 'Ejemplo · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
   ('fit-catalogo', 'FIT Snack Market · catálogo', 'https://desarrollador.click/dtorhdemo/fit-snack-market/catalogo/'),
-  ('carta-platos', 'dtorh™ Carta · combos', 'https://desarrollador.click/dtorhdemo/carta/?r=fogon'),
-  ('carta-salitre-platos', 'dtorh™ Carta · platos', 'https://desarrollador.click/dtorhdemo/carta/?r=salitre'),
+  ('carta-platos', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
+  ('carta-salitre-platos', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
 ]
 MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Ninguno', ''), ('con', ''), ('plantilla.', '')]
 MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" aria-label="Muestrario de proyectos">
@@ -682,7 +682,7 @@ MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" ari
     <div class="mu-esc"><div class="mu-mundo">''' + ''.join(
       f'<a class="mu-t" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-label="{t}"><img src="/img/lab/{i}.webp" alt="" width="800" height="500" loading="lazy" decoding="async"><b>{t}</b></a>' for i, t, u in MUESTRA) + '''</div></div>
     <div class="mu-velo" aria-hidden="true"></div>
-    <div class="mu-cab"><span class="brace">Muestrario</span><h2>Lo que sale del taller.</h2><p>Tiendas, cartas y comparadores que estamos construyendo. Cada uno con su identidad.</p></div>
+    <div class="mu-cab"><span class="brace">Muestrario</span><h2>Lo que sale del taller.</h2><p>Tiendas, cartas, comparadores y otras herramientas digitales que estamos construyendo. Cada una con su identidad.</p></div>
     <p class="mu-pie">Toca una pantalla para verla por dentro</p>
     <div class="mu-manif"><p>''' + ' '.join(f'<span class="{c}">{w}</span>' if c else f'<span>{w}</span>' for w, c in MANIF) + '''</p></div>
     <div class="mu-barra" aria-hidden="true"><i></i></div>
@@ -732,21 +732,43 @@ var PROYECTOS = [
     img: '/img/lab/fit-portada.webp'
   }},
   {{
-    nombre: 'dtorh™ Carta',
+    nombre: 'Salitre',
     tipo: 'Carta digital',
-    rubro: 'Restaurantes, comidas rápidas y cafés',
-    ciudad: 'Barranquilla',
+    rubro: 'Ejemplo · restaurante gourmet',
+    ciudad: '',
     etapa: 3,
-    resumen: 'Carta para pedir desde el celular con un QR, con fotos de cada plato: te ayuda a elegir, sugiere lo que combina y manda el pedido listo al WhatsApp del restaurante. Tres identidades de muestra: gourmet, comida rápida y café.',
-    piezas: ['Pedido por WhatsApp', 'Pago con Bre-B, Nequi y Daviplata', 'QR por mesa', 'Domicilio por barrio'],
-    url: 'https://desarrollador.click/dtorhdemo/carta/',
+    resumen: 'Restaurante ficticio para mostrar dtorh™ Carta en estilo gourmet: carta de noche, recomendación del chef, reservas y pedido listo al WhatsApp del restaurante.',
+    piezas: ['Pedido por WhatsApp', 'Reservas', 'QR por mesa', 'Pago con Bre-B y Nequi'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-gourmet/',
+    img: '/img/lab/carta-velada.webp'
+  }},
+  {{
+    nombre: 'Fogón Smash',
+    tipo: 'Carta digital',
+    rubro: 'Ejemplo · comida rápida',
+    ciudad: '',
+    etapa: 3,
+    resumen: 'Hamburguesería ficticia para mostrar dtorh™ Carta en estilo comida rápida: combos, sugerencias de lo que combina, domicilio por zona y pedido al WhatsApp.',
+    piezas: ['Combos y adiciones', 'Domicilio por zona', 'QR por mesa', 'Pedido por WhatsApp'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/',
     img: '/img/lab/carta-brasa.webp'
+  }},
+  {{
+    nombre: 'Café Almendro',
+    tipo: 'Carta digital',
+    rubro: 'Ejemplo · café y brunch',
+    ciudad: '',
+    etapa: 3,
+    resumen: 'Café ficticio para mostrar dtorh™ Carta en estilo café: saludo según la hora, pizarra del día, favoritos de la casa y pedido para recoger o a domicilio.',
+    piezas: ['Saludo según la hora', 'Pizarra del día', 'Para recoger o domicilio', 'Pago con Bre-B, Nequi y Daviplata'],
+    url: 'https://desarrollador.click/dtorhdemo/carta-cafe/',
+    img: '/img/lab/carta-manana.webp'
   }},
   {{
     nombre: 'Cuál',
     tipo: 'Comparador de equipos',
     rubro: 'Celulares y tecnología en Colombia',
-    ciudad: 'Colombia',
+    ciudad: '',
     etapa: 4,
     resumen: 'Comparador gratis en su propia plataforma, cual.click: eliges dos celulares y te dice cuál te conviene, ronda por ronda, con fotos reales de 26 modelos (Apple, Samsung, Xiaomi, Motorola, OPPO, vivo, Honor y Huawei) y el top de precios de hoy en almacenes de cadena y en Tigo y Claro. No vende equipos; las tiendas pueden tenerlo con su marca.',
     piezas: ['Top de precios: 7 cadenas y 2 operadores', 'Ficha técnica lado a lado', 'Veredicto con IA', 'Fotos y tamaños reales', 'Hecho para celular y computador'],
@@ -770,7 +792,7 @@ addEventListener('DOMContentLoaded', function(){{
         '<div class="t-shot" data-w="1280"><span class="t-estado' + (x.etapa >= 4 ? ' vivo' : ' en-obra') + '"><s></s>' + estado(x) + '</span>' +
         '<span class="t-marca-agua">Vista previa del avance</span>' +
         '<img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
-        '<div class="t-txt"><span class="t-meta">' + x.tipo + ' · ' + x.rubro + ' · ' + x.ciudad + '</span>' +
+        '<div class="t-txt"><span class="t-meta">' + [x.tipo, x.rubro, x.ciudad].filter(Boolean).join(' · ') + '</span>' +
         '<h3>' + x.nombre + '</h3><p>' + x.resumen + '</p>' +
         '<ol class="t-etapas" aria-label="Etapa: ' + estado(x) + '">' + barra + '</ol>' +
         '<ul class="t-hizo">' + x.piezas.map(function(h){{ return '<li>' + h + '</li>'; }}).join('') + '</ul>' +

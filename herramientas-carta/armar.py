@@ -7,7 +7,7 @@ Toma clientes/<slug>.json y publica en el sitio:
   cartas/<slug>/qr.svg               QR general
 
 Uso: python3 herramientas-carta/armar.py pescaye [--mesas 12] [--taller ../conoce-tu-equipo]
-     El motor de la carta está en el taller: <taller>/dtorhdemo/carta/index.html
+     El motor de la carta es herramientas-carta/motor.html
      Demo en el taller (27-nov-2026): python3 herramientas-carta/armar.py pescaye --taller ../conoce-tu-equipo
        → publica en <taller>/dtorhdemo/<slug>/ con la dirección https://desarrollador.click/dtorhdemo/<slug>/
 Requiere segno (QR, licencia BSD, sin dependencias): pip install segno
@@ -16,8 +16,8 @@ import argparse, html, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-TALLER = os.path.join(os.path.dirname(RAIZ), 'conoce-tu-equipo')  # 28-nov-2026: el motor y las demos viven en el taller (desarrollador.click)
-MOTOR = os.path.join(TALLER, 'dtorhdemo', 'carta', 'index.html')
+TALLER = os.path.join(os.path.dirname(RAIZ), 'conoce-tu-equipo')  # las demos se publican en el taller (desarrollador.click)
+MOTOR = os.path.join(AQUI, 'motor.html')  # 28-nov-2026: el motor vuelve aquí (no se publica); los ejemplos salen con ejemplos.py
 DOMINIO = 'https://dtorh.click'
 
 try:
@@ -166,8 +166,6 @@ def main():
     R = json.load(open(ruta, encoding='utf-8'))
     if R.get('_revisar'):
         print('Ojo, hay puntos por revisar en el JSON:', *R['_revisar'], sep='\n  ')
-    global MOTOR
-    MOTOR = os.path.join(os.path.abspath(a.taller), 'dtorhdemo', 'carta', 'index.html')
     if a.taller:
         url = 'https://desarrollador.click/dtorhdemo/%s/' % R['slug']
         dest = os.path.join(os.path.abspath(a.taller), 'dtorhdemo', R['slug'])
