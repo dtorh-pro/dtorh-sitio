@@ -750,7 +750,7 @@ addEventListener('DOMContentLoaded', function(){{
       var vivo = x.etapa >= 4, paso = Math.min(x.etapa + 1, 4);
       var marcas = ETAPAS.map(function(e,i){{ return '<i class="' + (i < x.etapa || vivo ? 'ok' : i === x.etapa ? 'ya' : '') + '"></i>'; }}).join('');
       return '<a class="t-card" href="' + x.url + '" target="_blank" rel="noopener">' +
-        '<div class="t-shot"><img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
+        '<div class="t-shot" data-w="1280" data-vivo="' + x.url + '"><img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
         '<div class="t-txt"><div class="t-fila"><span class="t-tipo">' + x.tipo + '</span>' +
         '<span class="t-est' + (vivo ? ' vivo' : '') + '" title="' + (vivo ? 'En línea' : 'Etapa ' + paso + ' de 4: ' + ETAPAS[x.etapa]) + '"><span class="t-marcas" aria-hidden="true">' + marcas + '</span>' + estado(x) + '</span></div>' +
         '<h3>' + x.nombre + '</h3><span class="t-rubro">' + x.rubro + '</span><p>' + x.resumen + '</p>' +
@@ -761,7 +761,20 @@ addEventListener('DOMContentLoaded', function(){{
       '<p>Cuéntanos qué vendes. Te mostramos 3 cosas que le faltan en internet antes de pedirte nada.</p><span class="t-ver">Pedir mis 3 hallazgos →</span>' +
       '<span class="t-mapita" aria-hidden="true"><i></i><i></i><i></i><i class="tu">{I('pin').replace("'", "")}</i></span></a>';
     if (window.dtorhEscalar) window.dtorhEscalar();
+    vivos();
   }}
+  /* vista en vivo (28-nov-2026): la captura sale de una vez y el sitio real se carga encima solo cuando la tarjeta está a la vista */
+  var mirar = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){{
+    es.forEach(function(e){{
+      if (!e.isIntersecting) return;
+      var sh = e.target; mirar.unobserve(sh);
+      var fr = document.createElement('iframe');
+      fr.src = sh.getAttribute('data-vivo'); fr.title = 'Vista en vivo'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true'); fr.loading = 'lazy';
+      fr.onload = function(){{ setTimeout(function(){{ sh.classList.add('en-vivo'); }}, 900); }};
+      sh.appendChild(fr); if (window.dtorhEscalar) window.dtorhEscalar();
+    }});
+  }}, {{ rootMargin: '150px 0px' }}) : null;
+  function vivos(){{ if (!mirar || matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.t-shot[data-vivo]').forEach(function(sh){{ mirar.observe(sh); }}); }}
   tFil.addEventListener('click', function(e){{ var b = e.target.closest('[data-t]'); if (!b) return; actual = b.getAttribute('data-t'); pintar(); }});
   pintar();
   if ('ResizeObserver' in window) new ResizeObserver(function(){{ window.dtorhEscalar && window.dtorhEscalar(); }}).observe(tGrid);
