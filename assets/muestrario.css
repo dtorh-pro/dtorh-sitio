@@ -1,0 +1,38 @@
+/* Muestrario del Laboratorio (28-nov-2026): las capturas de los proyectos viajan como una cinta en 3D,
+   se ordenan en una cuadrícula y terminan girando en una esfera detrás del manifiesto. Sin degradados ni brillos. */
+.mu{position:relative;height:440vh;background:var(--noche);color:#f2f0fb}
+.mu-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.mu-esc{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 50%}
+.mu-mundo{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.mu-t{position:absolute;left:0;top:0;width:var(--tw,260px);aspect-ratio:16/10;margin:calc(var(--tw,260px) * -.3125) 0 0 calc(var(--tw,260px) * -.5);
+  border-radius:10px;overflow:hidden;background:#15172b;border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.9);backface-visibility:hidden;will-change:transform,opacity;display:block}
+.mu-t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.mu-t b{position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:6px;background:rgba(11,13,26,.82);color:#fff;font:600 11px/1.2 inherit;
+  letter-spacing:.01em;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.mu.en-rejilla .mu-t:hover b,.mu.en-rejilla .mu-t:focus-visible b{opacity:1;transform:none}
+.mu.en-rejilla .mu-t{cursor:pointer}
+.mu-cab{position:absolute;left:0;right:0;top:clamp(84px,13vh,130px);text-align:center;padding:0 20px;pointer-events:none;z-index:2}
+.mu-cab .brace{color:#a3a2bd}
+.mu-cab h2{margin:10px auto 0;max-width:15ch;font-size:clamp(34px,5.2vw,68px);line-height:1;letter-spacing:-.035em}
+.mu-cab p{margin:14px auto 0;max-width:46ch;color:#a3a2bd;font-size:clamp(15px,1.3vw,17px)}
+.mu-pie{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,48px);text-align:center;font-size:13px;color:#a3a2bd;z-index:2;pointer-events:none}
+.mu-manif{position:absolute;inset:0;display:grid;place-items:center;padding:0 22px;z-index:3;pointer-events:none}
+.mu-manif p{margin:0;max-width:22ch;text-align:center;font-weight:600;font-size:clamp(28px,4.4vw,58px);line-height:1.08;letter-spacing:-.03em;color:rgba(242,240,251,.22)}
+.mu-manif span{transition:color .35s var(--ease)}
+.mu-manif span.on{color:#f2f0fb}
+.mu-manif span.ac.on{color:#a97bff}
+.mu-velo{position:absolute;inset:0;background:var(--noche);opacity:0;pointer-events:none;z-index:1}
+.mu-barra{position:absolute;left:50%;bottom:16px;width:120px;height:2px;margin-left:-60px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;z-index:2}
+.mu-barra i{display:block;height:100%;width:100%;background:#a97bff;transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:720px){.mu{height:400vh}.mu-cab{top:76px}.mu-manif p{max-width:16ch}}
+/* sin movimiento: cuadrícula quieta y manifiesto visible */
+@media (prefers-reduced-motion:reduce){
+  .mu{height:auto;padding:110px 0 70px}
+  .mu-pin{position:relative;height:auto;display:block}
+  .mu-cab,.mu-manif,.mu-pie{position:relative;top:auto;bottom:auto;inset:auto}
+  .mu-esc{position:relative;inset:auto;perspective:none;padding:26px 20px}
+  .mu-mundo{position:relative;left:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+  .mu-t{position:relative;margin:0;width:auto;transform:none!important;opacity:1!important}
+  .mu-manif{padding:30px 22px}.mu-manif span{color:#f2f0fb}.mu-barra,.mu-velo{display:none}
+}

@@ -663,6 +663,32 @@ OBRA = f'''<div class="obra" aria-hidden="true">
       <span class="ob-estado"><s></s>Construyendo · etapa 3 de 4</span>
     </div>'''
 
+# Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
+MUESTRA = [
+  ('fit-portada', 'FIT Snack Market · portada', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
+  ('carta-brasa', 'dtorh™ Carta · comida rápida', 'https://desarrollador.click/dtorhdemo/carta/?r=fogon'),
+  ('cual-inicio', 'Cuál · comparador', 'https://cual.click/'),
+  ('fit-pasillos', 'FIT Snack Market · pasillos', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
+  ('carta-velada', 'dtorh™ Carta · gourmet', 'https://desarrollador.click/dtorhdemo/carta/?r=salitre'),
+  ('cual-comparar', 'Cuál · cara a cara', 'https://cual.click/'),
+  ('carta-manana', 'dtorh™ Carta · café', 'https://desarrollador.click/dtorhdemo/carta/?r=almendro'),
+  ('fit-catalogo', 'FIT Snack Market · catálogo', 'https://desarrollador.click/dtorhdemo/fit-snack-market/catalogo/'),
+  ('carta-platos', 'dtorh™ Carta · combos', 'https://desarrollador.click/dtorhdemo/carta/?r=fogon'),
+  ('carta-salitre-platos', 'dtorh™ Carta · platos', 'https://desarrollador.click/dtorhdemo/carta/?r=salitre'),
+]
+MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Ninguno', ''), ('con', ''), ('plantilla.', '')]
+MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" aria-label="Muestrario de proyectos">
+  <div class="mu-pin">
+    <div class="mu-esc"><div class="mu-mundo">''' + ''.join(
+      f'<a class="mu-t" href="{u}" target="_blank" rel="noopener" tabindex="-1" aria-label="{t}"><img src="/img/lab/{i}.webp" alt="" width="800" height="500" loading="lazy" decoding="async"><b>{t}</b></a>' for i, t, u in MUESTRA) + '''</div></div>
+    <div class="mu-velo" aria-hidden="true"></div>
+    <div class="mu-cab"><span class="brace">Muestrario</span><h2>Lo que sale del taller.</h2><p>Tiendas, cartas y comparadores que estamos construyendo. Cada uno con su identidad.</p></div>
+    <p class="mu-pie">Toca una pantalla para verla por dentro</p>
+    <div class="mu-manif"><p>''' + ' '.join(f'<span class="{c}">{w}</span>' if c else f'<span>{w}</span>' for w, c in MANIF) + '''</p></div>
+    <div class="mu-barra" aria-hidden="true"><i></i></div>
+  </div>
+</section>'''
+
 LABP = f'''<body class="tono-claro">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 {SPRITE}
@@ -680,6 +706,7 @@ LABP = f'''<body class="tono-claro">
     {OBRA}
   </div>
 </section>
+{MUESTRARIO}
 <section class="t-body" data-tono="claro">
   <div class="wrap">
     <div class="t-filtros rv" id="tFiltros" role="group" aria-label="Filtrar proyectos"></div>
@@ -688,7 +715,8 @@ LABP = f'''<body class="tono-claro">
 </section>
 </main>
 {FOOTER}
-{SCRIPTS}<script>
+{SCRIPTS}<script src="/assets/muestrario.js?v={V('assets/muestrario.js')}" defer></script>
+<script>
 /* ---- laboratorio: para agregar un proyecto, sumar un objeto a esta lista ----
    etapa: 0 Diagnóstico · 1 Diseño · 2 Desarrollo · 3 Lanzamiento · 4 En línea */
 var PROYECTOS = [
@@ -700,7 +728,8 @@ var PROYECTOS = [
     etapa: 2,
     resumen: 'Portada con identidad propia: la rama del logo crece mientras bajas, mariposas que acompañan el recorrido e ilustraciones dibujadas para cada pasillo. Catálogo aparte con más de 100 productos reales, granel por gramo y pedido sumado por WhatsApp.',
     piezas: ['Catálogo real con fotos', 'Granel por gramo', 'Pedido por WhatsApp', 'Hecha para celular'],
-    url: 'https://desarrollador.click/dtorhdemo/fit-snack-market/'
+    url: 'https://desarrollador.click/dtorhdemo/fit-snack-market/',
+    img: '/img/lab/fit-portada.webp'
   }},
   {{
     nombre: 'dtorh™ Carta',
@@ -710,7 +739,8 @@ var PROYECTOS = [
     etapa: 3,
     resumen: 'Carta para pedir desde el celular con un QR, con fotos de cada plato: te ayuda a elegir, sugiere lo que combina y manda el pedido listo al WhatsApp del restaurante. Tres identidades de muestra: gourmet, comida rápida y café.',
     piezas: ['Pedido por WhatsApp', 'Pago con Bre-B, Nequi y Daviplata', 'QR por mesa', 'Domicilio por barrio'],
-    url: 'https://desarrollador.click/dtorhdemo/carta/'
+    url: 'https://desarrollador.click/dtorhdemo/carta/',
+    img: '/img/lab/carta-brasa.webp'
   }},
   {{
     nombre: 'Cuál',
@@ -720,7 +750,8 @@ var PROYECTOS = [
     etapa: 4,
     resumen: 'Comparador gratis en su propia plataforma, cual.click: eliges dos celulares y te dice cuál te conviene, ronda por ronda, con fotos reales de 26 modelos (Apple, Samsung, Xiaomi, Motorola, OPPO, vivo, Honor y Huawei) y el top de precios de hoy en almacenes de cadena y en Tigo y Claro. No vende equipos; las tiendas pueden tenerlo con su marca.',
     piezas: ['Top de precios: 7 cadenas y 2 operadores', 'Ficha técnica lado a lado', 'Veredicto con IA', 'Fotos y tamaños reales', 'Hecho para celular y computador'],
-    url: 'https://cual.click/'
+    url: 'https://cual.click/',
+    img: '/img/lab/cual-inicio.webp'
   }}
 ];
 var ETAPAS = ['Diagnóstico','Diseño','Desarrollo','Lanzamiento'];
@@ -738,7 +769,7 @@ addEventListener('DOMContentLoaded', function(){{
       return '<a class="t-card" href="' + x.url + '" target="_blank" rel="noopener">' +
         '<div class="t-shot" data-w="1280"><span class="t-estado' + (x.etapa >= 4 ? ' vivo' : ' en-obra') + '"><s></s>' + estado(x) + '</span>' +
         '<span class="t-marca-agua">Vista previa del avance</span>' +
-        '<iframe src="' + x.url + '" title="Avance de ' + x.nombre + '" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>' +
+        '<img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
         '<div class="t-txt"><span class="t-meta">' + x.tipo + ' · ' + x.rubro + ' · ' + x.ciudad + '</span>' +
         '<h3>' + x.nombre + '</h3><p>' + x.resumen + '</p>' +
         '<ol class="t-etapas" aria-label="Etapa: ' + estado(x) + '">' + barra + '</ol>' +
@@ -759,7 +790,7 @@ addEventListener('DOMContentLoaded', function(){{
 </body>
 </html>
 '''
-trab = head('Laboratorio: proyectos web en obra para negocios | dtorh™', 'Proyectos en obra de dtorh, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va. Estudio digital en Barranquilla.', 'https://dtorh.click/laboratorio/') + LABP
+trab = head('Laboratorio: proyectos web en obra para negocios | dtorh™', 'Proyectos en obra de dtorh, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va. Estudio digital en Barranquilla.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '">') + LABP
 os.makedirs('laboratorio', exist_ok=True)
 open('laboratorio/index.html','w').write(trab)
 PRIV = f'''<body class="tono-claro">
