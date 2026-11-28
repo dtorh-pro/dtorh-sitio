@@ -671,7 +671,7 @@ MUESTRA = [  # una sola imagen por proyecto (28-nov-2026: repetir se ve pobre; s
   ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
   ('carta-manana', 'Ejemplo · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
 ]
-MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Ninguno', ''), ('con', ''), ('plantilla.', '')]
+MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Se', ''), ('entrega', ''), ('listo', 'ac'), ('para', 'ac'), ('vender.', 'ac')]
 MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" aria-label="Muestrario de proyectos">
   <div class="mu-pin">
     <div class="mu-esc"><div class="mu-mundo">''' + ''.join(
