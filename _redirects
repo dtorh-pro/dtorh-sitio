@@ -4,3 +4,7 @@
 /cotejo/*   https://cual.click/  301
 /cartas/pescaye    https://desarrollador.click/dtorhdemo/pescaye/  301
 /cartas/pescaye/*  https://desarrollador.click/dtorhdemo/pescaye/:splat  301
+/fit-snack-market    https://desarrollador.click/dtorhdemo/fit-snack-market/  301
+/fit-snack-market/*  https://desarrollador.click/dtorhdemo/fit-snack-market/:splat  301
+/carta    https://desarrollador.click/dtorhdemo/carta/  301
+/carta/*  https://desarrollador.click/dtorhdemo/carta/:splat  301

@@ -6,7 +6,8 @@ Toma clientes/<slug>.json y publica en el sitio:
   cartas/<slug>/mesas/index.html     QR por mesa para recortar (modo mesa)
   cartas/<slug>/qr.svg               QR general
 
-Uso: python3 herramientas-carta/armar.py pescaye [--mesas 12]
+Uso: python3 herramientas-carta/armar.py pescaye [--mesas 12] [--taller ../conoce-tu-equipo]
+     El motor de la carta está en el taller: <taller>/dtorhdemo/carta/index.html
      Demo en el taller (27-nov-2026): python3 herramientas-carta/armar.py pescaye --taller ../conoce-tu-equipo
        → publica en <taller>/dtorhdemo/<slug>/ con la dirección https://desarrollador.click/dtorhdemo/<slug>/
 Requiere segno (QR, licencia BSD, sin dependencias): pip install segno
@@ -15,7 +16,8 @@ import argparse, html, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-MOTOR = os.path.join(RAIZ, 'carta', 'index.html')
+TALLER = os.path.join(os.path.dirname(RAIZ), 'conoce-tu-equipo')  # 28-nov-2026: el motor y las demos viven en el taller (desarrollador.click)
+MOTOR = os.path.join(TALLER, 'dtorhdemo', 'carta', 'index.html')
 DOMINIO = 'https://dtorh.click'
 
 try:
@@ -158,12 +160,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug')
     ap.add_argument('--mesas', type=int, default=12)
-    ap.add_argument('--taller', help='carpeta del repositorio del taller (desarrollador.click): la demo va a dtorhdemo/<slug>/')
+    ap.add_argument('--taller', default=TALLER, help='carpeta del repositorio del taller (desarrollador.click): la demo va a dtorhdemo/<slug>/')
     a = ap.parse_args()
     ruta = os.path.join(AQUI, 'clientes', a.slug + '.json')
     R = json.load(open(ruta, encoding='utf-8'))
     if R.get('_revisar'):
         print('Ojo, hay puntos por revisar en el JSON:', *R['_revisar'], sep='\n  ')
+    global MOTOR
+    MOTOR = os.path.join(os.path.abspath(a.taller), 'dtorhdemo', 'carta', 'index.html')
     if a.taller:
         url = 'https://desarrollador.click/dtorhdemo/%s/' % R['slug']
         dest = os.path.join(os.path.abspath(a.taller), 'dtorhdemo', R['slug'])
