@@ -665,7 +665,7 @@ OBRA = f'''<div class="obra" aria-hidden="true">
 
 # Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
 MUESTRA = [  # una sola imagen por proyecto (28-nov-2026: repetir se ve pobre; se va llenando con proyectos nuevos)
-  ('fit-portada', 'FIT Snack Market', 'https://desarrollador.click/dtorhdemo/fit-snack-market/'),
+  ('fit-portada', 'FIT Snack Market', 'https://fitsnackmarket.com/'),
   ('carta-velada', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
   ('cual-inicio', 'Cuál', 'https://cual.click/'),
   ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
@@ -718,7 +718,7 @@ var PROYECTOS = [
   {{ nombre: 'Fit Snack Market', tipo: 'Tienda en línea', rubro: 'Snacks saludables · Barranquilla', etapa: 2,
     resumen: 'Portada ilustrada, catálogo con más de 100 productos reales y pedido sumado por WhatsApp.',
     piezas: ['Catálogo con fotos', 'Granel por gramo', 'Pedido por WhatsApp'],
-    url: 'https://desarrollador.click/dtorhdemo/fit-snack-market/', img: '/img/lab/fit-portada.webp' }},
+    url: 'https://fitsnackmarket.com/', img: '/img/lab/fit-portada.webp' }},
   {{ nombre: 'Salitre', tipo: 'Carta digital', rubro: 'Ejemplo · gourmet', etapa: 2,
     resumen: 'Carta de noche con recomendación del chef, reservas y pedido directo al WhatsApp.',
     piezas: ['Reservas', 'QR por mesa', 'Pedido por WhatsApp'],
