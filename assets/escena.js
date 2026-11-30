@@ -51,6 +51,9 @@
       return ST.create({
         animation: tl, trigger: hero, start: 'top top', end: innerWidth < 700 ? '+=100%' : '+=120%',
         pin: true, scrub: .6, anticipatePin: 1,
+        /* contenedor propio: el hero nunca se saca ni se vuelve a meter en la página al recalcular,
+           así la entrada del título corre una sola vez */
+        pinSpacer: hero.parentNode.classList.contains('hero-pin') ? hero.parentNode : undefined,
         onToggle: function(self){ marcar(self); },
         onUpdate: function(self){ marcar(self); pintarGuia(self.progress); }
       });

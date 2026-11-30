@@ -252,7 +252,7 @@ HOME = f'''<body class="tono-noche">
 <main id="contenido">
 
 <!-- 1 · HERO: mapa digital -->
-<section class="hero" id="top" data-tono="noche">
+<div class="hero-pin"><section class="hero" id="top" data-tono="noche">
   <div class="capa-mapa" aria-hidden="true"><canvas id="mapa"></canvas></div>
   <div class="velo" aria-hidden="true"></div>
   <div class="wrap" id="heroTxt">
@@ -288,7 +288,7 @@ HOME = f'''<body class="tono-noche">
       <div class="foco-txt"><b>Aquí está tu negocio.</b><span>Pero en Google nadie lo ve.</span></div>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- 2 · PROBLEMA -->
 <section class="sec" id="problema" data-tono="claro">
