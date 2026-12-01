@@ -1041,3 +1041,15 @@ html:not(.js) h1 span > i{transform:none}
 .etapas-sv .et-t{font-size:clamp(22px,2vw,26px)}
 .etapas-sv .et:not(:last-child)::after{left:70px;right:calc(-1 * var(--gap) - 18px)}
 .etapas-sv .et-l li{font-size:14.5px}
+
+/* pie: "Volver arriba" como botón claro (1-dic-2026) */
+footer .base{align-items:center}
+footer .arriba{gap:10px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:13px;color:rgba(255,255,255,.8);transition:border-color .3s ease,color .3s ease,background-color .3s ease}
+footer .arriba i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .3s ease}
+footer .arriba svg{width:15px;height:15px;transition:transform .35s var(--ease)}
+footer .arriba:hover{border-color:rgba(255,255,255,.4);color:#fff}
+footer .arriba:hover i{background:var(--lime)}
+footer .arriba:hover svg{transform:translateY(-2px)}
+footer .arriba:active{transform:scale(.97)}
+footer .arriba:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:560px){footer .base{flex-direction:column-reverse;align-items:flex-start;gap:16px}}

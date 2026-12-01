@@ -10,11 +10,31 @@
   var WA = 'https://wa.me/573024135572?text=' + encodeURIComponent('Hola, vengo del chat de la página de dtorh');
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CSS = ''
-  + '.dc-boton{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:99;height:54px;padding:0 18px 0 14px;border-radius:9999px;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--lime,#7e3dff);color:#fff;font:600 14px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;box-shadow:0 16px 34px -14px rgba(60,20,160,.8);transition:transform .35s var(--ease,ease),opacity .3s ease}'
-  + '.dc-boton:hover{transform:translateY(-2px)}.dc-boton:focus-visible{outline:3px solid var(--cyan,#24aeff);outline-offset:3px}'
-  + '.dc-boton .dc-ll{font:700 18px/1 ui-monospace,Menlo,monospace;opacity:.75}.dc-boton b{font-weight:600}'
-  + '.dc-boton i{width:8px;height:8px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 3px rgba(255,255,255,.25)}'
-  + '.dc-abierto .dc-boton{opacity:0;pointer-events:none}'
+  /* lanzador compacto e inteligente (1-dic-2026): círculo con { } y estado en línea; la etiqueta solo se abre al pasar el
+     cursor, con el foco o una vez por visita; esquiva el pie de página y la barra móvil; arriba lleva el botón de subir */
+  + ':root{--dc-t:clamp(46px,calc(40px + .8vw),56px);--dc-m:clamp(12px,1.4vw,24px)}'
+  + '.dc-dock{position:fixed;right:calc(var(--dc-m) + env(safe-area-inset-right,0px));bottom:calc(var(--dc-m) + env(safe-area-inset-bottom,0px));z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transform:translate3d(0,calc(var(--dc-sube,0px) * -1),0);transition:transform .28s var(--ease,ease),opacity .3s ease;pointer-events:none}'
+  + '.dc-dock > *{pointer-events:auto}'
+  + '.dc-boton{position:relative;height:var(--dc-t);min-width:var(--dc-t);padding:0;border-radius:9999px;border:0;cursor:pointer;display:flex;align-items:center;background:var(--lime,#7e3dff);color:#fff;font:600 14px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;box-shadow:0 14px 30px -14px rgba(60,20,160,.75),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .35s var(--ease,ease),opacity .3s ease,box-shadow .35s ease}'
+  + '.dc-boton:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(60,20,160,.85),0 0 0 1px rgba(255,255,255,.12) inset}.dc-boton:active{transform:scale(.96)}'
+  + '.dc-boton:focus-visible,.dc-arriba:focus-visible{outline:3px solid var(--cyan,#24aeff);outline-offset:3px}'
+  + '.dc-ico{position:relative;width:var(--dc-t);height:var(--dc-t);flex:none;display:grid;place-items:center;font:700 calc(var(--dc-t) * .33)/1 ui-monospace,Menlo,monospace;letter-spacing:-.06em}'
+  + '.dc-ico i{position:absolute;top:calc(var(--dc-t) * .2);right:calc(var(--dc-t) * .2);width:9px;height:9px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 2px var(--lime,#7e3dff)}'
+  + '.dc-ico i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2bb673;animation:dcVivo 2.4s ease-out infinite}'
+  + '.dc-txt{display:grid;grid-template-columns:0fr;opacity:0;transition:grid-template-columns .45s var(--ease,ease),opacity .25s ease,padding .45s var(--ease,ease)}'
+  + '.dc-txt > span{overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;gap:3px;text-align:left}'
+  + '.dc-txt b{font-weight:600;font-size:14px}.dc-txt small{font-weight:500;font-size:11.5px;opacity:.72}'
+  + '.dc-boton.exp .dc-txt{grid-template-columns:1fr;opacity:1;padding-right:20px}'
+  + '@media(hover:hover) and (pointer:fine){.dc-boton:hover .dc-txt,.dc-boton:focus-visible .dc-txt{grid-template-columns:1fr;opacity:1;padding-right:20px}}'
+  + '.dc-boton.exp .dc-ico,.dc-boton:hover .dc-ico{width:calc(var(--dc-t) * .9)}'
+  + '.dc-arriba{position:relative;width:calc(var(--dc-t) * .8);height:calc(var(--dc-t) * .8);margin-right:calc(var(--dc-t) * .1);border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--card,#fff);color:var(--ink,#14151c);box-shadow:0 10px 24px -12px rgba(20,10,60,.45),0 0 0 1px var(--hair,#e6e4ee);opacity:0;transform:translateY(10px) scale(.85);pointer-events:none;transition:opacity .3s ease,transform .4s var(--ease,ease)}'
+  + '.dc-arriba.ver{opacity:1;transform:none;pointer-events:auto}.dc-arriba.ver:hover{transform:translateY(-2px)}.dc-arriba:active{transform:scale(.94)}'
+  + '.dc-arriba svg.fl{width:42%;height:42%;transition:transform .3s var(--ease,ease)}.dc-arriba:hover svg.fl{transform:translateY(-2px)}'
+  + '.dc-arriba svg.an{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}'
+  + '.dc-arriba svg.an circle{fill:none;stroke-width:2.5}.dc-arriba svg.an .f{stroke:var(--hair,#e6e4ee)}.dc-arriba svg.an .p{stroke:var(--lime,#7e3dff);stroke-linecap:round}'
+  + '.dc-abierto .dc-dock{opacity:0;pointer-events:none}.dc-abierto .dc-dock > *{pointer-events:none}'
+  + '@media(max-height:520px){:root{--dc-t:42px}.dc-boton.exp .dc-txt{grid-template-columns:0fr;opacity:0;padding-right:0}.dc-arriba{display:none}}'
+  + '@keyframes dcVivo{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}'
   + '.dc-panel{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:100;width:min(390px,calc(100vw - 36px));height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;'
   + 'background:var(--card,#fff);color:var(--ink,#14151c);border:1px solid var(--hair,#e6e4ee);border-radius:22px;box-shadow:0 30px 70px -30px rgba(20,10,60,.55);overflow:hidden;'
   + 'transform-origin:100% 100%;opacity:0;transform:scale(.92) translateY(10px);pointer-events:none;transition:opacity .28s ease,transform .38s var(--ease,ease);font:15px/1.45 "Inter Tight",system-ui,sans-serif}'
@@ -42,10 +62,10 @@
   + '.dc-pie{padding:0 14px 10px;font-size:11.5px;color:var(--ash,#5d5e6b)}.dc-pie a{color:inherit}'
   + '@keyframes dcEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
   + '@keyframes dcPunto{0%,80%,100%{opacity:.25}40%{opacity:1}}'
-  + '@media(max-width:700px){.dc-boton{bottom:calc(82px + env(safe-area-inset-bottom,0px));right:14px;height:50px;padding:0 14px}.dc-boton b{display:none}'
+  + '@media(max-width:700px){'
   + '.dc-panel{right:0;left:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0;transform-origin:50% 100%;transform:translateY(24px)}'
   + '.dc-cab{padding-top:calc(14px + env(safe-area-inset-top,0px))}.dc-form{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}'
-  + '@media(prefers-reduced-motion:reduce){.dc-panel,.dc-boton{transition:none}.dc-m.nuevo p,.dc-esc i{animation:none}}';
+  + '@media(prefers-reduced-motion:reduce){.dc-panel,.dc-boton,.dc-txt,.dc-arriba,.dc-dock{transition:none}.dc-m.nuevo p,.dc-esc i,.dc-ico i::after{animation:none}}';
 
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
@@ -55,7 +75,13 @@
 
   var boton = document.createElement('button');
   boton.type = 'button'; boton.className = 'dc-boton'; boton.setAttribute('aria-haspopup', 'dialog'); boton.setAttribute('aria-controls', 'dc-panel');
-  boton.innerHTML = '<span class="dc-ll" aria-hidden="true">{ }</span><b>Pregúntale al estudio</b><i aria-hidden="true"></i><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Abrir el chat con el asistente de dtorh</span>';
+  boton.setAttribute('aria-label', 'Pregúntale al estudio: abrir el chat con el asistente de dtorh');
+  boton.innerHTML = '<span class="dc-ico" aria-hidden="true">{ }<i></i></span><span class="dc-txt" aria-hidden="true"><span><b>Pregúntale al estudio</b><small>En línea · responde en segundos</small></span></span>';
+  var arriba = document.createElement('button');
+  arriba.type = 'button'; arriba.className = 'dc-arriba'; arriba.setAttribute('aria-label', 'Volver arriba'); arriba.tabIndex = -1;
+  arriba.innerHTML = '<svg class="an" viewBox="0 0 40 40" aria-hidden="true"><circle class="f" cx="20" cy="20" r="18.5"/><circle class="p" cx="20" cy="20" r="18.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  var dock = document.createElement('div'); dock.className = 'dc-dock';
+  dock.appendChild(arriba); dock.appendChild(boton);
   var panel = document.createElement('section');
   panel.className = 'dc-panel'; panel.id = 'dc-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Chat con el asistente de dtorh'); panel.setAttribute('aria-hidden', 'true');
   panel.innerHTML = '<div class="dc-cab"><div class="dc-av" aria-hidden="true">{ }</div><div><h2>Asistente de dtorh™</h2><p><i aria-hidden="true"></i>En línea · responde en segundos</p></div><button type="button" class="dc-x" aria-label="Cerrar el chat">×</button></div>'
@@ -63,7 +89,7 @@
     + '<div class="dc-sug"></div>'
     + '<form class="dc-form"><label for="dc-txt" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escribe tu mensaje</label><textarea id="dc-txt" rows="1" maxlength="800" placeholder="Escribe aquí…" enterkeyhint="send"></textarea><input type="text" name="sitio_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="dc-env" type="submit" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'
     + '<p class="dc-pie">Te atiende el asistente de dtorh™; una persona del equipo cuando lo pidas. <a href="/privacidad/">Privacidad</a> · <a href="' + WA + '" target="_blank" rel="noopener">Seguir por WhatsApp</a></p>';
-  document.body.appendChild(boton); document.body.appendChild(panel);
+  document.body.appendChild(dock); document.body.appendChild(panel);
 
   var hilo = panel.querySelector('.dc-hilo'), sug = panel.querySelector('.dc-sug'), form = panel.querySelector('.dc-form'), txt = panel.querySelector('textarea'), env = panel.querySelector('.dc-env');
   var msgs = [], vistos = 0, cargado = false, ocupado = false, sondeo = null;
@@ -100,7 +126,7 @@
       .then(function(){ ocupado = false; env.disabled = false; });
   }
   function ajustar(){ txt.style.height = 'auto'; txt.style.height = Math.min(120, txt.scrollHeight) + 'px'; }
-  function abrir(){ document.documentElement.classList.add('dc-abierto'); panel.setAttribute('aria-hidden', 'false'); boton.setAttribute('aria-expanded', 'true'); cargar(); if (window.dtorhLenis) window.dtorhLenis.stop(); setTimeout(function(){ if (!matchMedia('(pointer: coarse)').matches) txt.focus(); }, 200); }
+  function abrir(){ expandir(false); document.documentElement.classList.add('dc-abierto'); panel.setAttribute('aria-hidden', 'false'); boton.setAttribute('aria-expanded', 'true'); cargar(); if (window.dtorhLenis) window.dtorhLenis.stop(); setTimeout(function(){ if (!matchMedia('(pointer: coarse)').matches) txt.focus(); }, 200); }
   function cerrar(){ document.documentElement.classList.remove('dc-abierto'); panel.setAttribute('aria-hidden', 'true'); boton.setAttribute('aria-expanded', 'false'); if (window.dtorhLenis) window.dtorhLenis.start(); boton.focus(); }
   boton.addEventListener('click', abrir);
   panel.querySelector('.dc-x').addEventListener('click', cerrar);
@@ -112,5 +138,42 @@
   hilo.addEventListener('wheel', function(e){ e.stopPropagation(); }, {passive:true});
   /* cualquier enlace del sitio con data-chat abre el chat */
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-chat]'); if (a){ e.preventDefault(); abrir(); } });
+  /* ---------- lanzador inteligente ---------- */
+  var raiz = document.documentElement, pieBase = document.querySelector('footer .base') || document.querySelector('footer'), barra = document.querySelector('.float');
+  var anillo = arriba.querySelector('.p'), pend = false, yAntes = scrollY, intro = null;
+  function expandir(si){ boton.classList.toggle('exp', !!si); }
+  function medir(){
+    pend = false;
+    var vh = innerHeight, y = window.dtorhLenis ? window.dtorhLenis.scroll : scrollY;
+    var alto = raiz.scrollHeight - vh, prog = alto > 0 ? Math.min(1, Math.max(0, y / alto)) : 0;
+    /* el lanzador sube lo justo para no tapar la barra móvil "Pedir mis 3 hallazgos" ni el pie ("Volver arriba" y enlaces) */
+    var m = parseFloat(getComputedStyle(dock).bottom) || 16, fondo = vh - m, sube = 0, subePie = 0;
+    if (barra && barra.classList.contains('ver') && getComputedStyle(barra).display !== 'none'){
+      var fb = barra.getBoundingClientRect(); if (fb.height) sube = Math.max(sube, fondo - (fb.top - 10));
+    }
+    if (pieBase){
+      var r = pieBase.getBoundingClientRect();
+      subePie = Math.max(0, Math.min(r.height + 24, fondo - (r.top - 14))); sube = Math.max(sube, subePie);
+    }
+    raiz.style.setProperty('--dc-sube', sube.toFixed(1) + 'px');
+    /* subir: aparece después del primer pantallazo, con el avance de la página en el anillo; se va cuando el pie ya lo ofrece */
+    var verArriba = y > vh * 1.2 && subePie === 0;
+    arriba.classList.toggle('ver', verArriba); arriba.tabIndex = verArriba ? 0 : -1;
+    if (anillo) anillo.setAttribute('stroke-dashoffset', (100 - prog * 100).toFixed(1));
+    /* al bajar rápido la etiqueta se recoge para no estorbar la lectura */
+    if (y > yAntes + 6 && boton.classList.contains('exp')){ expandir(false); clearTimeout(intro); }
+    yAntes = y;
+  }
+  function pedir(){ if (!pend){ pend = true; requestAnimationFrame(medir); } }
+  addEventListener('scroll', pedir, {passive:true}); addEventListener('resize', pedir);
+  if (window.dtorhLenis && window.dtorhLenis.on) window.dtorhLenis.on('scroll', pedir);
+  if (barra && 'MutationObserver' in window) new MutationObserver(pedir).observe(barra, {attributes:true, attributeFilter:['class']});
+  medir();
+  arriba.addEventListener('click', function(){
+    if (window.dtorhLenis) window.dtorhLenis.scrollTo(0, {duration: 1.1}); else scrollTo({top:0, behavior: quieto ? 'auto' : 'smooth'});
+  });
+  /* una vez por visita se presenta: abre la etiqueta unos segundos y se recoge sola */
+  var visto = false; try { visto = sessionStorage.getItem('dtorh-chat-hola') === '1'; sessionStorage.setItem('dtorh-chat-hola', '1'); } catch (e) {}
+  if (!visto && !quieto && matchMedia('(min-width: 701px) and (min-height: 521px)').matches) setTimeout(function(){ expandir(true); intro = setTimeout(function(){ expandir(false); }, 4500); }, 2600);
   window.dtorhChat = { abrir: abrir, cerrar: cerrar };
 })();
