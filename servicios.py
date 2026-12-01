@@ -156,6 +156,12 @@ def faqs_html(faqs):
 def otros(actual):
     return ''.join(f'<a class="sv-otro" href="/servicios/{s["slug"]}/">{I(s["icono"])}<span><b>{s["nombre"]}</b><small>{s["plazo"]}</small></span></a>' for s in SERVICIOS if s['slug'] != actual)
 
+def incluye_html(s):
+    if s['id'] == '360':
+        return (f'<p class="sv-inc-intro">Tres etapas, {entregables("local")} piezas y un solo montaje. Al entregar recibes un reporte y una ronda de ajustes.</p>'
+                f'<div class="etapas etapas-sv">{etapas_html("local")}</div>')
+    return '<ul class="sv-lista sv-inc">' + ''.join(f'<li>{I("check")}{x}</li>' for x in s["incluye"]) + '</ul>'
+
 def cuerpo_servicio(s):
     url = f'/servicios/{s["slug"]}/'
     return f'''<body class="tono-claro sv">
@@ -178,7 +184,7 @@ def cuerpo_servicio(s):
 </div></section>
 <section class="sv-bloque"><div class="wrap sv-wrap">
   <h2>Qué incluye</h2>
-  <ul class="sv-lista sv-inc">{''.join(f'<li>{I("check")}{x}</li>' for x in s["incluye"])}</ul>
+  {incluye_html(s)}
   <div class="sv-datos"><span>{I('reloj')}Listo en {s["plazo"]}</span><span>{I('moneda')}De contado o en 3 cuotas sin interés</span><span>{I('escudo')}Si no funciona en el plazo, te devolvemos el anticipo</span><span>{I('llave')}Todo queda a tu nombre</span></div>
 </div></section>
 <section class="sv-bloque"><div class="wrap sv-wrap">
@@ -222,7 +228,10 @@ GRUPOS = [('mesa', 'Mesa', 'Para restaurantes, comida rápida, cafés y bares'),
           ('presencia', 'Presencia', 'Para servicios y profesionales: belleza, salud, talleres, gimnasios'), ('complemento', 'Complementos', 'Se suman a cualquier sistema, o se toman solos')]
 def tarjeta(s):
     return f'<a class="sv-card" href="/servicios/{s["slug"]}/"><span class="sv-ic">{I(s["icono"])}</span><h3 class="sv-card-t">{s["nombre"]}</h3><p>{s["lead"]}</p><small>Listo en {s["plazo"]} →</small></a>'
-GRUPOS_HTML = ''.join(f'<div class="sv-grupo"><h2 class="sv-grupo-t">{n}</h2><p class="sv-grupo-p">{d}</p><div class="sv-grid">' + ''.join(tarjeta(s) for s in SERVICIOS if s.get('grupo') == g) + '</div></div>' for g, n, d in GRUPOS)
+COMPLEMENTOS_HTML = '<div class="sv-grid">' + ''.join(tarjeta(x) for x in SERVICIOS if x.get('grupo') == 'complemento') + '</div>'
+GRUPOS_HTML = (f'<div class="sv-grupo"><h2 class="sv-grupo-t">Tres sistemas</h2><p class="sv-grupo-p">Uno para cada tipo de negocio. Llega completo, funcionando y a tu nombre.</p>'
+  f'<div class="sis-grid">{sistemas_html("/servicios/arranque-360/")}</div></div>'
+  f'<div class="sv-grupo"><h2 class="sv-grupo-t">Complementos</h2><p class="sv-grupo-p">Se suman a cualquier sistema, o se toman solos.</p>{COMPLEMENTOS_HTML}</div>')
 
 # ── /servicios/ (índice) ──
 HUB = f'''<body class="tono-claro sv">
@@ -230,14 +239,14 @@ HUB = f'''<body class="tono-claro sv">
 {SPRITE}
 {nav('serv')}
 <main id="contenido">
-<section class="sec sv-hero" data-tono="claro"><div class="wrap sv-wrap">
+<section class="sec sv-hero" data-tono="claro"><div class="wrap sv-wrap sv-ancho">
   <div class="sv-migas" role="navigation" aria-label="Estás en"><a href="/">Inicio</a> › <span>Servicios</span></div>
   <span class="brace">Servicios de dtorh</span>
   <h1>Tu negocio funcionando en internet, a tu nombre.</h1>
   <p class="lead">Tres sistemas según tu tipo de negocio, más complementos que se suman cuando hacen falta. Todo a tu nombre, sin mensualidad de plataforma, de contado o en 3 cuotas sin interés.</p>
   <div class="sv-cta"><a class="btn lime" href="{form('servicios')}">{I('reporte')}Cotiza gratis con tus 3 hallazgos</a></div>
 </div></section>
-<section class="sv-bloque"><div class="wrap sv-wrap">
+<section class="sv-bloque"><div class="wrap sv-wrap sv-ancho">
 {GRUPOS_HTML}
 <p class="sv-nota">¿No sabes cuál necesitas? <a href="{form('servicios-nosabe')}">Pide tus 3 hallazgos gratis</a> y te decimos qué te falta, con pruebas.</p>
 </div></section>

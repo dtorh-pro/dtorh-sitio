@@ -211,38 +211,102 @@ def persona(nombre, alt=''):
 # Regla de Google (verificada 24-nov-2026, support.google.com/business/answer/13763036):
 # la ficha de empresa es solo para negocios con contacto en persona; los que van a domicilio
 # muestran zona de servicio y ocultan la dirección; los que venden solo en línea no tienen ficha.
-GRUPOS_COLOR = ['var(--cyan)', 'var(--lime)', 'var(--lime-2)', 'var(--azul)']
+ETAPA_COLOR = ['var(--cyan)', 'var(--lime)', 'var(--lime-2)']
+CIERRE = [('reporte', 'Reporte de entrega'), ('ajustes', 'Una ronda de ajustes')]
+# Presencia 360 en tres etapas que entiende cualquiera: te encuentran → te escriben → te recomiendan.
+# Cada etapa: (título, lo que gana el negocio, piezas, pantallazo {q: búsqueda, r: resultado, s: detalle}).
+_E2 = lambda qr: ('Te escriben', 'Ven tus precios sin preguntar y les responden enseguida, aunque estés ocupado.',
+   [('catalogo','WhatsApp Business con catálogo'),('rayo','Respuestas automáticas'),('qr',qr),('hoja','Formulario que llena tu hoja de clientes')])
+_E3 = ('Te recomiendan', 'Tus redes muestran qué vendes y las reseñas buenas se vuelven tu mejor anuncio.',
+   [('redes','Instagram y Facebook en orden'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días'),('estrella','Reseñas en Google con un QR'),('chat','Guion para responderlas')])
 VARIANTES = {
- 'local': dict(boton='Tengo local', ico='tienda', grupos=[
-   ('Que te encuentren', [('web','Página web con catálogo'),('pin','Google Business y Maps'),('ruta','Apple Maps, Waze y Bing'),('directorio','Directorios locales')]),
-   ('Que te escriban', [('catalogo','WhatsApp Business con catálogo'),('rayo','Respuestas automáticas'),('qr','QR impreso para el local'),('hoja','Formulario conectado a una hoja')]),
-   ('Redes', [('redes','Instagram y Facebook montados'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días')]),
-   ('Reputación y cierre', [('estrella','Sistema de reseñas con QR'),('chat','Guion para responderlas'),('reporte','Reporte de entrega'),('ajustes','Una ronda de ajustes')])],
+ 'local': dict(boton='Tengo local', ico='tienda', etapas=[
+   ('Te encuentran', 'Al buscarte apareces en Google y en el mapa, con horario, fotos y cómo llegar.',
+    [('web','Página web con catálogo'),('pin','Ficha de Google y Maps'),('ruta','Apple Maps, Waze y Bing'),('directorio','Directorios locales')]),
+   _E2('QR impreso para el local'), _E3],
+   vis=dict(q='panadería abierta cerca', r='Tu negocio', s='Abierto · Cómo llegar'),
    nota='', garantia='Si a los 14 días de recibir tus fotos, tu lista de productos y la verificación de Google no está publicada tu ficha ni funcionando tu catálogo de WhatsApp, te devolvemos el anticipo completo.'),
- 'domicilio': dict(boton='Voy a domicilio', ico='ruta', grupos=[
-   ('Que te encuentren', [('web','Página web con catálogo'),('pin','Google Business con tu zona de servicio'),('mapa','Barrios o ciudades donde atiendes'),('directorio','Directorios locales')]),
-   ('Que te escriban', [('catalogo','WhatsApp Business con catálogo'),('rayo','Respuestas automáticas'),('qr','Enlace directo y QR para volantes'),('hoja','Formulario conectado a una hoja')]),
-   ('Redes', [('redes','Instagram y Facebook montados'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días')]),
-   ('Reputación y cierre', [('estrella','Sistema de reseñas con QR'),('chat','Guion para responderlas'),('reporte','Reporte de entrega'),('ajustes','Una ronda de ajustes')])],
+ 'domicilio': dict(boton='Voy a domicilio', ico='ruta', etapas=[
+   ('Te encuentran', 'Apareces en Google con tu zona de servicio, sin mostrar la dirección de tu casa.',
+    [('web','Página web con catálogo'),('pin','Ficha de Google con tu zona'),('mapa','Barrios o ciudades donde atiendes'),('directorio','Directorios locales')]),
+   _E2('Enlace directo y QR para volantes'), _E3],
+   vis=dict(q='manicure a domicilio', r='Tu negocio', s='Atiende en tu zona · WhatsApp'),
    nota='Si atiendes en casa del cliente, Google te da ficha con tu zona de servicio y oculta tu dirección, como lo exige.',
    garantia='Si a los 14 días de recibir tus fotos, tu lista de productos y la verificación de Google no está publicada tu ficha ni funcionando tu catálogo de WhatsApp, te devolvemos el anticipo completo.'),
- 'enlinea': dict(boton='Vendo solo en línea', ico='web', grupos=[
-   ('Que te encuentren', [('web','Página web propia con catálogo'),('buscar','Descripción para Google y SEO básico'),('redes','Enlace a tu tienda desde tus redes')]),
-   ('Que te escriban', [('catalogo','WhatsApp Business con catálogo'),('rayo','Respuestas automáticas'),('qr','Enlace directo y QR para empaques'),('hoja','Formulario conectado a una hoja')]),
-   ('Redes', [('redes','Instagram y Facebook montados'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días')]),
-   ('Cierre', [('reporte','Reporte de entrega'),('ajustes','Una ronda de ajustes')])],
+ 'enlinea': dict(boton='Vendo solo en línea', ico='web', etapas=[
+   ('Te encuentran', 'Te encuentran por tu propia web y llegan a ella desde tus redes.',
+    [('web','Página web propia con catálogo'),('buscar','Descripción para Google y SEO básico'),('redes','Enlace a tu web desde tus redes')]),
+   _E2('Enlace directo y QR para empaques'),
+   ('Te siguen', 'Tus redes muestran qué vendes, con un plan claro de qué publicar.',
+    [('redes','Instagram y Facebook en orden'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días')])],
+   vis=dict(q='accesorios para celular', r='tunegocio.com', s='Catálogo con precios · WhatsApp'),
    nota='Sin local no aplica la ficha de Google Maps: Google solo la da a negocios que atienden en persona. Te mostramos en Google con tu propia web y vendes por WhatsApp y redes.',
    garantia='Si a los 14 días de recibir tus fotos y tu lista de productos no está funcionando tu catálogo de WhatsApp, te devolvemos el anticipo completo.'),
 }
-def grupos_html(tipo):
+def entregables(tipo): return sum(len(e[2]) for e in VARIANTES[tipo]['etapas']) + len(CIERRE)
+
+def _vis(i, tipo):
+    v = VARIANTES[tipo]['vis']
+    if i == 0:
+        return (f'<div class="ev ev-busca"><div class="ev-barra">{I("buscar")}<span class="ev-q" data-v="q">{v["q"]}</span><i class="ev-cursor"></i></div>'
+                f'<div class="ev-res"><span class="ev-pin">{I("pin")}</span><div><b data-v="r">{v["r"]}</b><small><em>★ 4,9</em> · <span data-v="s">{v["s"]}</span></small></div></div></div>')
+    if i == 1:
+        return ('<div class="ev ev-chat"><span class="ev-m yo">¿Qué precios manejan?</span>'
+                '<span class="ev-m"><small>Respuesta automática</small>Aquí está el catálogo 👇<span class="ev-prod"><i></i><i></i><i></i></span></span></div>')
+    return (f'<div class="ev ev-res3"><div class="ev-estr" aria-hidden="true">{"".join("<i>★</i>" for _ in range(5))}</div>'
+            '<b>“Me atendieron rapidísimo”</b><small>Nueva reseña · hace 2 min</small></div>')
+
+def etapas_html(tipo='local', anim=True):
     v = VARIANTES[tipo]; h = ''
-    for (titulo, items), color in zip(v['grupos'], GRUPOS_COLOR):
-        h += f'<div class="grupo" style="--c:{color}"><h3 class="gt"><s></s>{titulo}</h3><ul class="lista">' + ''.join(f'<li>{I(ic)}{t}</li>' for ic, t in items) + '</ul></div>'
+    for i, ((t, gana, items), c) in enumerate(zip(v['etapas'], ETAPA_COLOR)):
+        h += (f'<article class="et{" rv" if anim else ""}" style="--c:{c};--d:{i*120}ms" data-i="{i}">'
+              f'<span class="et-n">{i+1:02d}</span>'
+              f'<div class="et-vis" aria-hidden="true">{_vis(i, tipo)}</div>'
+              f'<h3 class="et-t">{t}</h3><p class="et-g">{gana}</p>'
+              f'<ul class="et-l">' + ''.join(f'<li>{I(ic)}{x}</li>' for ic, x in items) + '</ul></article>')
     return h
-def entregables(tipo): return sum(len(it) for _, it in VARIANTES[tipo]['grupos'])
+
 import json as _json
-VARIANTES_JSON = _json.dumps({k: dict(n=entregables(k), nota=v['nota'], garantia=v['garantia'],
-   grupos=[[t, items] for t, items in v['grupos']]) for k, v in VARIANTES.items()}, ensure_ascii=False)
+VARIANTES_JSON = _json.dumps({k: dict(n=entregables(k), nota=v['nota'], garantia=v['garantia'], vis=v['vis'],
+   etapas=[[t, g, items] for t, g, items in v['etapas']]) for k, v in VARIANTES.items()}, ensure_ascii=False)
+
+# ── Los 3 sistemas del portafolio (aprobado 1-dic-2026), para el inicio y /servicios/ ──
+SISTEMAS_V = [
+ dict(k='mesa', nombre='Mesa', para='Restaurantes, comida rápida, cafés y bares', c='var(--lime-2)', ico='qr',
+   frase='Tu carta en el celular del cliente y el pedido directo a tu WhatsApp.',
+   puntos=['Carta con el estilo de tu restaurante', 'QR por mesa y pedidos sin comisión', 'Licencia de 3, 6 o 12 meses, o mes a mes'],
+   plazo='5 días', url='/servicios/carta-digital-restaurantes/', cta='Ver la carta digital'),
+ dict(k='tienda', nombre='Tienda', para='Comercios con producto: tiendas, mercados, reposterías', c='var(--cyan)', ico='tienda',
+   frase='Tu web y tu caja conectadas: un solo inventario para todo.',
+   puntos=['Web con catálogo y pedidos apartados', 'Caja, inventario con alertas y roles', 'Sin mensualidad de plataforma'],
+   plazo='15 días', url='/servicios/tienda-virtual-con-inventario/', cta='Ver la tienda'),
+ dict(k='presencia', nombre='Presencia 360', para='Servicios y profesionales: belleza, salud, talleres', c='var(--lime)', ico='mapa',
+   frase='Que te encuentren, te escriban y te recomienden. Todo montado de una vez.',
+   puntos=['Google y Maps, web y WhatsApp', 'Redes en orden y reseñas con QR', 'Un solo pago, todo a tu nombre'],
+   plazo='14 días', url='/#arranque', cta='Ver qué incluye'),
+]
+def _sis_vis(k):
+    if k == 'mesa':
+        return ('<div class="sv-ui sv-carta"><div class="sc-cab"><b>Carta</b><span>Mesa 4</span></div>'
+                '<div class="sc-it"><i></i><span>Bandeja de la casa</span><em>+</em></div><div class="sc-it on"><i></i><span>Limonada de coco</span><em>2</em></div>'
+                '<div class="sc-pedir">Pedir por WhatsApp</div></div>')
+    if k == 'tienda':
+        return ('<div class="sv-ui sv-caja"><div class="sk-fila"><span>Vendido hoy</span><b class="sk-n">28</b></div>'
+                '<div class="sk-barras"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:66%"></i><i style="--h:92%"></i></div>'
+                '<div class="sk-alerta">Quedan 3 · Pedir más</div></div>')
+    return ('<div class="sv-ui sv-pres"><div class="sp-mapa"><span class="sp-pin"></span><span class="sp-onda"></span></div>'
+            '<div class="sp-fila"><b>Tu negocio</b><small><em>★ 4,9</em> · Abierto</small></div></div>')
+def sistemas_html(url_presencia='/#arranque'):
+    h = ''
+    for s in SISTEMAS_V:
+        u = url_presencia if s['k'] == 'presencia' else s['url']
+        h += (f'<a class="sis sis-{s["k"]} rv" href="{u}" style="--c:{s["c"]}">'
+              f'<div class="sis-vis" aria-hidden="true">{_sis_vis(s["k"])}</div>'
+              f'<div class="sis-txt"><span class="sis-para">{I(s["ico"])}{s["para"]}</span>'
+              f'<h3>{s["nombre"]}</h3><p>{s["frase"]}</p>'
+              f'<ul>' + ''.join(f'<li>{x}</li>' for x in s['puntos']) + '</ul>'
+              f'<span class="sis-pie"><span>Listo en <b>{s["plazo"]}</b></span><span class="sis-ir">{s["cta"]} <span class="ar">→</span></span></span></div></a>')
+    return h
 
 # ======================= INICIO =======================
 HOME = f'''<body class="tono-noche">
@@ -317,6 +381,19 @@ HOME = f'''<body class="tono-noche">
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 2b · LOS 3 SISTEMAS -->
+<section class="sec sistemas" id="sistemas" data-tono="claro">
+  <div class="wrap">
+    <div class="cab">
+      <span class="brace rv" data-parada="der">Tres sistemas</span>
+      <h2 class="rv">Uno para cada tipo de negocio. <em>Elige el tuyo.</em></h2>
+      <p class="lead rv">Cada sistema llega completo, funcionando y a tu nombre. Lo demás se suma solo si te hace falta.</p>
+    </div>
+    <div class="sis-grid">{sistemas_html()}</div>
+    <p class="sis-mas rv">También se suman: <a href="/servicios/asistente-ia-whatsapp/">Asistente IA</a> · <a href="/servicios/perfil-de-empresa-google/">Google completo</a> · <a href="/servicios/whatsapp-business-catalogo/">WhatsApp que vende</a> · <a href="/servicios/">ver todos <span class="ar">→</span></a></p>
   </div>
 </section>
 
@@ -398,40 +475,44 @@ HOME = f'''<body class="tono-noche">
   </div>
 </section>
 
-<!-- 4 · OFERTA -->
-<section class="sec" id="arranque" data-tono="claro">
+<!-- 4 · PRESENCIA 360: tres etapas que se entienden de un vistazo -->
+<section class="sec r360" id="arranque" data-tono="claro">
   <div class="wrap">
-    <div class="cab">
+    <div class="cab r360-cab">
       <span class="brace rv" data-parada="izq">Presencia 360</span>
-      <h2 class="rv">Todo montado de una vez. <em>Pagas una sola vez.</em></h2>
-      <p class="lead rv">Un solo paquete con principio y fin. Te lo entregamos funcionando y queda a tu nombre.</p>
+      <h2 class="rv">Que te encuentren, te escriban <em>y te recomienden.</em></h2>
+      <p class="lead rv">Todo lo que tu negocio necesita en internet, montado de una vez en 14 días. Se paga una sola vez y queda a tu nombre.</p>
     </div>
-    <div class="oferta-wrap">
-      <div class="oferta">
-        <div class="incluye rv">
-          <div class="tipo-neg" role="radiogroup" aria-label="¿Cómo atiendes a tus clientes?">
-            <span class="tipo-lbl">¿Cómo atiendes a tus clientes?</span>
-            <div class="tipo-opc"><span class="tipo-ind" aria-hidden="true"></span>{''.join(f'<button type="button" role="radio" aria-checked="{"true" if k == "local" else "false"}" data-tipo="{k}">{I(v["ico"])}<span>{v["boton"]}</span></button>' for k, v in VARIANTES.items())}</div>
-            <p class="tipo-nota" id="tipoNota" aria-live="polite"></p>
-          </div>
-          <div class="grupos" id="grupos">{grupos_html('local')}</div>
-          <div class="pie"><span><b><span id="nEnt">{entregables("local")}</span> entregables</b></span><span><b>14 días</b> desde que nos mandas lo necesario</span><span><b>1 solo pago</b> por el montaje</span></div>
-        </div>
-        <div class="precio rv">
-          <span class="tag">Cotización gratis · según lo que te falta</span>
-          <div class="monto" style="font-size:clamp(34px,4vw,48px)">Pagas solo lo que te falta</div>
-          <p class="antes">Primero revisamos tu negocio y te mandamos 3 hallazgos. Con eso te cotizamos el paquete completo o solo las piezas que necesitas.</p>
-          <ul>
-            <li>{I('reporte')}Diagnóstico de 3 hallazgos sin costo</li>
-            <li>{I('moneda')}Precio fijo y por escrito antes de empezar</li>
-            <li>{I('moneda')}De contado (50 % y 50 %) o en 3 cuotas sin interés</li>
-            <li>{I('moneda')}Pagas con Bre-B desde cualquier banco, o con tarjeta, PSE o Nequi</li>
-            <li>{I('escudo')}Alojamiento de la web gratis y a tu nombre (el dominio lo pagas tú, a su precio)</li>
-          </ul>
-          <div class="garantia">{I('escudo')}<span><b>Garantía</b><span id="garTxt">{VARIANTES['local']['garantia']}</span></span></div>
-          <a class="btn lime" id="ctaPrecio" href="{form('precio', tipo='local')}">Cotiza gratis con tus 3 hallazgos <span class="ar">→</span></a>
-          <p class="letra">¿Prefieres hablar primero? <a href="{wa('Hola, quiero cotizar con dtorh')}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
-        </div>
+    <div class="tipo-neg rv" role="radiogroup" aria-label="¿Cómo atiendes a tus clientes?">
+      <span class="tipo-lbl">Primero dinos: ¿cómo atiendes a tus clientes?</span>
+      <div class="tipo-opc"><span class="tipo-ind" aria-hidden="true"></span>{''.join(f'<button type="button" role="radio" aria-checked="{"true" if k == "local" else "false"}" data-tipo="{k}">{I(v["ico"])}<span>{v["boton"]}</span></button>' for k, v in VARIANTES.items())}</div>
+      <p class="tipo-nota" id="tipoNota" aria-live="polite"></p>
+    </div>
+    <div class="etapas" id="grupos">{etapas_html('local')}</div>
+    <div class="r360-datos rv">
+      <div class="dato"><b><span id="nEnt">{entregables("local")}</span></b><span>piezas listas<br> y funcionando</span></div>
+      <div class="dato"><b>14</b><span>días desde que nos<br> mandas lo necesario</span></div>
+      <div class="dato"><b>1</b><span>solo pago por el<br> montaje, sin mensualidad</span></div>
+      <div class="dato cierre">{I('reporte')}<span><b>Al entregar</b>Reporte de entrega y una ronda de ajustes incluida</span></div>
+    </div>
+
+    <div class="cotiza rv">
+      <div class="cz-a">
+        <span class="tag">Cotización gratis</span>
+        <h3>Pagas solo lo que <em>te falta.</em></h3>
+        <p>Revisamos cómo te ve hoy un cliente y te mandamos 3 hallazgos. Si ya tienes alguna pieza, no te la cobramos.</p>
+        <ol class="cz-pasos"><li><b>1</b>Diagnóstico gratis</li><li><b>2</b>Precio fijo por escrito</li><li><b>3</b>Listo en 14 días</li></ol>
+      </div>
+      <div class="cz-b">
+        <span class="cz-lbl">Elige cómo pagas</span>
+        <div class="cz-op"><div class="cz-op-t"><b>De contado</b><small>en 2 pagos</small></div><div class="cz-barra"><i style="--w:50%">50 %</i><i style="--w:50%">50 %</i></div><small>Al empezar · al entregar</small></div>
+        <div class="cz-op"><div class="cz-op-t"><b>3 cuotas</b><small>sin interés</small></div><div class="cz-barra"><i style="--w:40%">40 %</i><i style="--w:30%">30 %</i><i style="--w:30%">30 %</i></div><small>Al empezar · al entregar · a los 30 días</small></div>
+        <p class="cz-medios">{I('moneda')}Bre-B desde cualquier banco o billetera, o tarjeta, PSE y Nequi.</p>
+      </div>
+      <div class="cz-c">
+        <div class="garantia">{I('escudo')}<span><b>Garantía</b><span id="garTxt">{VARIANTES['local']['garantia']}</span></span></div>
+        <a class="btn lime" id="ctaPrecio" href="{form('precio', tipo='local')}">Cotiza gratis con tus 3 hallazgos <span class="ar">→</span></a>
+        <p class="letra">El alojamiento de la web va incluido y a tu nombre; el dominio lo pagas tú, a su precio. ¿Prefieres hablar primero? <a href="{wa('Hola, quiero cotizar con dtorh')}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
       </div>
     </div>
   </div>
