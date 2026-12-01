@@ -10,7 +10,7 @@ cada uno en su propia dirección, sin pasar a los otros, con la barra "restauran
   <taller>/dtorhdemo/carta/                redirige al Laboratorio (dirección vieja)
 
 El motor fuente es herramientas-carta/motor.html (no se publica). Las fotos viven en el taller, en dtorhdemo/carta-fotos/.
-Uso: python3 herramientas-carta/ejemplos.py [--taller ../conoce-tu-equipo]
+Uso: python3 herramientas-carta/ejemplos.py [--taller ../taller-dtorh]
 """
 import argparse, os, re, shutil
 
@@ -38,7 +38,7 @@ def una_sola(m, slug):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--taller', default=os.path.join(os.path.dirname(RAIZ), 'conoce-tu-equipo'))
+    ap.add_argument('--taller', default=os.path.join(os.path.dirname(RAIZ), 'taller-dtorh'))
     a = ap.parse_args()
     base = os.path.join(os.path.abspath(a.taller), 'dtorhdemo')
     motor = open(MOTOR, encoding='utf-8').read()

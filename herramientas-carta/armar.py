@@ -6,9 +6,9 @@ Toma clientes/<slug>.json y publica en el sitio:
   cartas/<slug>/mesas/index.html     QR por mesa para recortar (modo mesa)
   cartas/<slug>/qr.svg               QR general
 
-Uso: python3 herramientas-carta/armar.py pescaye [--mesas 12] [--taller ../conoce-tu-equipo]
+Uso: python3 herramientas-carta/armar.py pescaye [--mesas 12] [--taller ../taller-dtorh]
      El motor de la carta es herramientas-carta/motor.html
-     Demo en el taller (27-nov-2026): python3 herramientas-carta/armar.py pescaye --taller ../conoce-tu-equipo
+     Demo en el taller (27-nov-2026): python3 herramientas-carta/armar.py pescaye --taller ../taller-dtorh
        → publica en <taller>/dtorhdemo/<slug>/ con la dirección https://desarrollador.click/dtorhdemo/<slug>/
 Requiere segno (QR, licencia BSD, sin dependencias): pip install segno
 """
@@ -16,7 +16,7 @@ import argparse, html, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-TALLER = os.path.join(os.path.dirname(RAIZ), 'conoce-tu-equipo')  # las demos se publican en el taller (desarrollador.click)
+TALLER = os.path.join(os.path.dirname(RAIZ), 'taller-dtorh')  # las demos se publican en el taller (desarrollador.click)
 MOTOR = os.path.join(AQUI, 'motor.html')  # 28-nov-2026: el motor vuelve aquí (no se publica); los ejemplos salen con ejemplos.py
 DOMINIO = 'https://dtorh.click'
 
