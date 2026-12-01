@@ -98,8 +98,8 @@ def head(titulo, desc, url, extra=''):
 # Menú del estudio: (destino, nombre, descripción, ícono, clave de la página actual)
 MENU = [
   ('/', 'Inicio', 'Tu negocio en internet, en 14 días', 'mapa', 'inicio'),
-  ('/servicios/', 'Servicios', 'Google, web, WhatsApp y redes, por piezas', 'catalogo', 'serv'),
-  ('/#arranque', 'Arranque 360', 'Todo montado de una vez y pagas una sola vez', 'moneda', 'pre'),
+  ('/servicios/', 'Servicios', 'Mesa, Tienda y Presencia, más complementos', 'catalogo', 'serv'),
+  ('/#arranque', 'Presencia 360', 'Todo montado de una vez, de contado o en 3 cuotas', 'moneda', 'pre'),
   ('/como-trabajamos/', 'Cómo trabajamos', 'Diagnóstico gratis y precio fijo por escrito', 'ruta', 'pro'),
   ('/laboratorio/', 'Laboratorio', 'Proyectos en obra, a la vista', 'plantillas', 'lab'),
   ('/#preguntas', 'Preguntas', 'Lo que nos preguntan antes de empezar', 'pregunta', 'faq'),
@@ -168,7 +168,7 @@ FOOTER = f'''<footer>
       <a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram de dtorh">{I('instagram')}@dtorh.click</a>
       <a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook de dtorh">{I('facebook')}/dtorh.click</a>
     </div>
-    <div class="pie-serv"><a href="/servicios/arranque-360/">Arranque 360</a><a href="/servicios/perfil-de-empresa-google/">Google completo</a><a href="/servicios/pagina-web-con-catalogo/">Web con catálogo</a><a href="/servicios/whatsapp-business-catalogo/">WhatsApp que vende</a><a href="/servicios/mejorar-pagina-web/">Web más rápida</a><a href="/servicios/renovar-pagina-web/">Web renovada</a><a href="/servicios/instagram-facebook-negocio/">Redes en orden</a></div>
+    <div class="pie-serv"><a href="/servicios/carta-digital-restaurantes/">Carta digital</a><a href="/servicios/tienda-virtual-con-inventario/">Tienda</a><a href="/servicios/arranque-360/">Presencia 360</a><a href="/servicios/asistente-ia-whatsapp/">Asistente IA</a><a href="/servicios/perfil-de-empresa-google/">Google completo</a><a href="/servicios/pagina-web-con-catalogo/">Web con catálogo</a><a href="/servicios/whatsapp-business-catalogo/">WhatsApp que vende</a><a href="/servicios/mejorar-pagina-web/">Web más rápida</a><a href="/servicios/renovar-pagina-web/">Web renovada</a><a href="/servicios/instagram-facebook-negocio/">Redes en orden</a></div>
     <p class="fine">{{ Los datos que nos compartas se usan solo para contactarte y preparar una propuesta. Puedes pedir que los eliminemos cuando quieras escribiendo a dtorh.ofc@gmail.com. Ley 1581 de 2012. <a href="/privacidad/">Privacidad y cookies</a> }}</p>
     <div class="base"><span>© <span id="anio">2026</span> dtorh™ · Estudio digital · Barranquilla, Colombia</span><a href="#top">Volver arriba ↑</a></div>
   </div>
@@ -192,7 +192,7 @@ SCRIPTS = ('<script src="/assets/lenis.min.js?v=1.3.26" defer></script>\n'
   + '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "c61f2bddfe9c47a0b9a67eb3e39e592b"}\'></script>\n')
 
 LD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://dtorh.click/#org","name":"dtorh","alternateName":"dtorh estudio digital","url":"https://dtorh.click/","image":"https://dtorh.click/og.jpg","logo":"https://dtorh.click/icon-512.png","description":"Estudio digital en Barranquilla: ficha de Google y Maps, página web con catálogo, WhatsApp Business y redes para negocios pequeños, montados en 14 días, con pago único.","telephone":"+57 302 413 5572","email":"dtorh.ofc@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressRegion":"Atlántico","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Barranquilla"},{"@type":"City","name":"Santa Marta"},{"@type":"City","name":"Cartagena"},{"@type":"Country","name":"Colombia"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/dtorh.click/","https://www.facebook.com/dtorh.click/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de dtorh","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Arranque 360","url":"https://dtorh.click/servicios/arranque-360/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google completo","url":"https://dtorh.click/servicios/perfil-de-empresa-google/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web con catálogo","url":"https://dtorh.click/servicios/pagina-web-con-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp que vende","url":"https://dtorh.click/servicios/whatsapp-business-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web más rápida","url":"https://dtorh.click/servicios/mejorar-pagina-web/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Redes en orden","url":"https://dtorh.click/servicios/instagram-facebook-negocio/"}}]}}
+{"@context":"https://schema.org","@type":"Organization","@id":"https://dtorh.click/#org","name":"dtorh","alternateName":"dtorh estudio digital","url":"https://dtorh.click/","image":"https://dtorh.click/og.jpg","logo":"https://dtorh.click/icon-512.png","description":"Estudio digital 100 % en línea: carta digital para restaurantes, web con caja e inventario para comercios, y ficha de Google, web, WhatsApp Business y redes para negocios pequeños. Todo a nombre del negocio, de contado o en 3 cuotas sin interés.","telephone":"+57 302 413 5572","email":"dtorh.ofc@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressRegion":"Atlántico","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Barranquilla"},{"@type":"City","name":"Santa Marta"},{"@type":"City","name":"Cartagena"},{"@type":"Country","name":"Colombia"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/dtorh.click/","https://www.facebook.com/dtorh.click/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de dtorh","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Carta digital","url":"https://dtorh.click/servicios/carta-digital-restaurantes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tienda","url":"https://dtorh.click/servicios/tienda-virtual-con-inventario/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Presencia 360","url":"https://dtorh.click/servicios/arranque-360/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Asistente IA","url":"https://dtorh.click/servicios/asistente-ia-whatsapp/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google completo","url":"https://dtorh.click/servicios/perfil-de-empresa-google/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web con catálogo","url":"https://dtorh.click/servicios/pagina-web-con-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp que vende","url":"https://dtorh.click/servicios/whatsapp-business-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web más rápida","url":"https://dtorh.click/servicios/mejorar-pagina-web/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Redes en orden","url":"https://dtorh.click/servicios/instagram-facebook-negocio/"}}]}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://dtorh.click/#web","url":"https://dtorh.click/","name":"dtorh","inLanguage":"es-CO","publisher":{"@id":"https://dtorh.click/#org"}}
@@ -351,7 +351,7 @@ HOME = f'''<body class="tono-noche">
             <p class="lead">Lo que hoy anotas en un papel queda guardado y te avisa solo.</p>
             <ul class="lista"><li>{I('hoja')}Clientes ordenados en una hoja, con aviso</li><li>{I('estrella')}Reseñas en Google con un QR</li><li>{I('chat')}Guion para responderlas</li></ul>
             <a class="btn ghost" href="{form('servicio-sistemas', necesita='whatsapp,resenas')}">Ver qué se automatiza <span class="ar">→</span></a>
-            <p class="detalle">Detalle: <a href="/servicios/arranque-360/">Arranque 360, todo junto</a></p>
+            <p class="detalle">Detalle: <a href="/servicios/arranque-360/">Presencia 360, todo junto</a></p>
           </div>
         </div>
       </div>
@@ -402,7 +402,7 @@ HOME = f'''<body class="tono-noche">
 <section class="sec" id="arranque" data-tono="claro">
   <div class="wrap">
     <div class="cab">
-      <span class="brace rv" data-parada="izq">Arranque 360</span>
+      <span class="brace rv" data-parada="izq">Presencia 360</span>
       <h2 class="rv">Todo montado de una vez. <em>Pagas una sola vez.</em></h2>
       <p class="lead rv">Un solo paquete con principio y fin. Te lo entregamos funcionando y queda a tu nombre.</p>
     </div>
@@ -424,7 +424,8 @@ HOME = f'''<body class="tono-noche">
           <ul>
             <li>{I('reporte')}Diagnóstico de 3 hallazgos sin costo</li>
             <li>{I('moneda')}Precio fijo y por escrito antes de empezar</li>
-            <li>{I('moneda')}50% para empezar, 50% al entregar</li>
+            <li>{I('moneda')}De contado (50 % y 50 %) o en 3 cuotas sin interés</li>
+            <li>{I('moneda')}Pagas con Bre-B desde cualquier banco, o con tarjeta, PSE o Nequi</li>
             <li>{I('escudo')}Alojamiento de la web gratis y a tu nombre (el dominio lo pagas tú, a su precio)</li>
           </ul>
           <div class="garantia">{I('escudo')}<span><b>Garantía</b><span id="garTxt">{VARIANTES['local']['garantia']}</span></span></div>
@@ -560,7 +561,7 @@ HOME = f'''<body class="tono-noche">
       <h2 class="rv">Lo que nos preguntan antes de empezar.</h2>
     </div>
     <div class="faq">
-      <div class="qa rv">{I('moneda')}<h3>¿Tengo que pagar cada mes?</h3><p>No. El Arranque 360 se paga una vez y lo que montamos queda a tu nombre, aunque no volvamos a trabajar juntos. Si después quieres que lo mantengamos al día (cambios de precios, revisiones y reseñas), hay un plan mensual opcional que se cotiza aparte.</p></div>
+      <div class="qa rv">{I('moneda')}<h3>¿Tengo que pagar cada mes?</h3><p>No. Presencia 360 se paga una vez, de contado o en 3 cuotas sin interés, y lo que montamos queda a tu nombre, aunque no volvamos a trabajar juntos. Si después quieres que lo mantengamos al día (cambios de precios, revisiones y reseñas), hay un plan mensual opcional que se cotiza aparte.</p></div>
       <div class="qa rv">{I('redes')}<h3>¿Ustedes manejan mis redes?</h3><p>No. Te dejamos las cuentas listas, 10 plantillas y el calendario de los primeros 30 días. Publicas tú o quien tú digas.</p></div>
       <div class="qa rv">{I('reloj')}<h3>¿Cuánto tiempo me toca dedicarle?</h3><p>Casi nada. Nos mandas tres cosas: la verificación que pida Google (un código o un video corto del local), las fotos y la lista de productos con precios. El resto lo hacemos nosotros.</p></div>
       <div class="qa rv">{I('web')}<h3>Vendo solo por internet, sin local. ¿Me sirve?</h3><p>Sí. Te montamos la web con catálogo, el WhatsApp que vende y las redes. La ficha de Google Maps no aplica, porque Google solo la da a negocios que atienden en persona; por eso cotizas solo lo que te sirve.</p></div>

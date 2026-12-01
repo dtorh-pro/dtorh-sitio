@@ -1,50 +1,62 @@
 {
  "/": {
-  "h": "4996616d641909c2d654b3387fd678869565ad7a",
-  "f": "2026-11-30"
+  "h": "1bd4c269798f68997cc7ee0d2c8088556e2240bc",
+  "f": "2026-12-01"
  },
  "/servicios/": {
-  "h": "ef042ad4fe1ce5e93806a00f936064c8c08945a4",
-  "f": "2026-11-30"
+  "h": "12c4d48b5a0387cd4eef006e4372df173ce2f584",
+  "f": "2026-12-01"
  },
  "/como-trabajamos/": {
-  "h": "09596068caae44e32a915a21b845c38fcba68880",
-  "f": "2026-11-30"
+  "h": "c34c906b9415dab3d830fbf7f8d500cd24840761",
+  "f": "2026-12-01"
  },
  "/laboratorio/": {
-  "h": "853909495866726a2b7d41c87a38b72706b4210c",
-  "f": "2026-11-30"
+  "h": "536a94c2c7ffe2bdf094a8c4b7a65e674caf6aef",
+  "f": "2026-12-01"
  },
  "/privacidad/": {
-  "h": "f8f3c27218aa07de889c2bf8af9ae41b0625471c",
-  "f": "2026-11-30"
+  "h": "a95a71e0012cd9351c5821675990b6d8bfaadf63",
+  "f": "2026-12-01"
  },
  "/servicios/arranque-360/": {
-  "h": "3341bf3a151300055f813404cec31753d2ed2ab2",
-  "f": "2026-11-30"
+  "h": "f73590fa900de393713150d54a73c4e19dd3b806",
+  "f": "2026-12-01"
  },
  "/servicios/perfil-de-empresa-google/": {
-  "h": "b4e67c30102c1f92d22e5fd05b81500de366424e",
-  "f": "2026-11-30"
+  "h": "9523c4484d8ac5e298dc7e000edf62c9c419c6e9",
+  "f": "2026-12-01"
  },
  "/servicios/pagina-web-con-catalogo/": {
-  "h": "cab6db7835c92cc705c54bd3d75a851cac15523b",
-  "f": "2026-11-30"
+  "h": "f2a77433e3ee13ea4aba2e6fb3a9f03718cc65ba",
+  "f": "2026-12-01"
  },
  "/servicios/whatsapp-business-catalogo/": {
-  "h": "2113dd953f509fb5c9174c4faa5b15f7d9bb0fc0",
-  "f": "2026-11-30"
+  "h": "2a3f6051eca94b1234ec09e9d6c2bb7c6f5103ce",
+  "f": "2026-12-01"
  },
  "/servicios/mejorar-pagina-web/": {
-  "h": "a76ad79f39a463c8e7b57504f56b52a0cca2f958",
-  "f": "2026-11-30"
+  "h": "e40482bd3ee4c18cc0ff6e818408aaaa90c580c4",
+  "f": "2026-12-01"
  },
  "/servicios/instagram-facebook-negocio/": {
-  "h": "82bcc4be6be21f08813b59c0d3e5dd2f34c5ff23",
-  "f": "2026-11-30"
+  "h": "d11d7306ed9cf2f2f8c83d63aee29dcd536ae30b",
+  "f": "2026-12-01"
  },
  "/servicios/renovar-pagina-web/": {
-  "h": "1a1344bbe2ed91b25a698a8215ce8c2e264be311",
-  "f": "2026-11-30"
+  "h": "0717a50a0adfcc63f4713ff38a593a37b564e2f7",
+  "f": "2026-12-01"
+ },
+ "/servicios/carta-digital-restaurantes/": {
+  "h": "fb9cc72a9250480ec1a89c1429b6f4b4ddfc525a",
+  "f": "2026-12-01"
+ },
+ "/servicios/tienda-virtual-con-inventario/": {
+  "h": "e9d7e397ab91bc2ee8750867dea25dfcafbdad97",
+  "f": "2026-12-01"
+ },
+ "/servicios/asistente-ia-whatsapp/": {
+  "h": "8020426b97b8761596fcce1d41c960a7cfbd8e39",
+  "f": "2026-12-01"
  }
 }

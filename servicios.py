@@ -21,19 +21,43 @@ def faq_ld(faqs):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
 
 SERVICIOS = [
-  dict(slug='arranque-360', id='360', icono='rayo', nombre='Arranque 360',
-    titulo='Arranque 360: Google, web, WhatsApp y redes en 14 días',
+  dict(slug='carta-digital-restaurantes', id='carta', grupo='mesa', icono='qr', nombre='Carta digital',
+    titulo='Carta digital para restaurantes con pedidos por WhatsApp',
+    desc='Carta digital con el estilo de tu restaurante, QR para las mesas y pedidos que llegan armados a tu WhatsApp, sin comisión de apps. Lista en 5 días.',
+    h1='Tu carta en el celular del cliente, y el pedido directo a tu WhatsApp.',
+    lead='Una carta con el tema y los colores de tu restaurante, que se lee bien en el celular y arma el pedido solo. Sin descargar apps y sin comisión por pedido. Lista en 5 días.',
+    plazo='5 días', tipo='Carta digital para restaurantes',
+    para=['Tu carta es un PDF o una foto que en el celular toca agrandar.', 'Te piden por apps de domicilio y te quedas sin una parte de cada pedido.', 'Cambias precios o platos y tienes que reimprimir la carta.', 'Tienes restaurante, comida rápida, café o bar.'],
+    incluye=['Carta interactiva con el tema y los colores de tu restaurante', 'Pedido armado que llega a tu WhatsApp, para domicilio, recoger o mesa', 'Versión imprimible con QR y un QR por mesa', 'Cambios de precios y platos durante la licencia', 'Licencias de 3, 6 o 12 meses, o mes a mes sin permanencia'],
+    faqs=[('¿El cliente tiene que descargar algo?', 'No. Escanea el QR o abre el enlace y la carta se abre en su navegador.'),
+          ('¿Cobran comisión por pedido?', 'No. El pedido llega a tu WhatsApp y el cliente te paga directo, por ejemplo con Bre-B. No hay comisión por pedido.'),
+          ('¿Y si quiero también la caja y la pantalla de pedidos?', 'Existe Mesa completa: la carta, una pantalla con los pedidos de la carta y de las mesas, y la caja con cierre del día, todo a tu nombre y sin licencia que renovar.'),
+          ('¿Cómo se paga?', 'La carta se paga por licencia de 3, 6 o 12 meses, o mes a mes sin permanencia. Mesa completa se paga una sola vez. Pagas con Bre-B desde cualquier banco o billetera, o con tarjeta, PSE o Nequi.')]),
+  dict(slug='tienda-virtual-con-inventario', id='tienda', grupo='tienda', icono='tienda', nombre='Tienda',
+    titulo='Web con catálogo, caja e inventario para tu negocio',
+    desc='Tu web con catálogo y tu caja conectadas: un solo inventario para la tienda física y la de internet, pedidos web apartados y control desde el celular. En 15 días.',
+    h1='Tu web y tu caja conectadas: un solo inventario para todo.',
+    lead='La web con tu catálogo y un panel de ventas en tu mismo dominio: caja, inventario con alertas, pedidos de la web apartados y roles para tu equipo. A tu nombre y sin mensualidad de plataforma. Lista en 15 días.',
+    plazo='15 días', tipo='Tienda en línea con punto de venta e inventario',
+    para=['Vendes en local y por internet, y el inventario nunca cuadra.', 'Llevas la caja en un cuaderno o en una hoja de cálculo.', 'Pagas mes a mes un programa de caja que no se conecta con tu web.', 'Quieres saber qué se vende más y qué se está acabando, desde el celular.'],
+    incluye=['Web con catálogo adaptada a celular, con tus productos, fotos y precios', 'Panel de ventas en tu propio dominio: caja con lector de código de barras, medios de pago y cálculo de cambio', 'Inventario con alertas y auditoría a ciegas que aprueba el dueño', 'Pedidos de la web que llegan apartados y se cobran con un clic', 'Roles con PIN para dueño y vendedores, tablero de ventas y descarga para Excel', 'Todo en una cuenta a tu nombre, sin mensualidad de plataforma, y una capacitación de 1 hora'],
+    faqs=[('¿Tengo que pagar una mensualidad por el programa?', 'No. El panel queda en una cuenta a tu nombre, en el plan gratis del proveedor. Si quieres soporte y respaldo mensual, existe el plan opcional Al día.'),
+          ('¿Hace facturación electrónica de la DIAN?', 'No. La sigues haciendo con tu proveedor de facturación; el panel queda como tu control de ventas e inventario.'),
+          ('¿Mis vendedores ven todo?', 'No. El vendedor solo cobra, consulta el inventario y hace conteos; el dueño es el único que ve el tablero, cambia precios y aprueba ajustes.'),
+          ('¿Cómo se paga?', 'Puedes pagar de contado (50 % para empezar y 50 % al entregar) o en 3 cuotas sin interés (40 % para empezar, 30 % al entregar y 30 % a los 30 días), con Bre-B desde cualquier banco o billetera, o con tarjeta, PSE o Nequi.')]),
+  dict(slug='arranque-360', id='360', grupo='presencia', icono='rayo', nombre='Presencia 360',
+    titulo='Presencia 360: Google, web, WhatsApp y redes en 14 días',
     desc='Ficha de Google, página web con catálogo, WhatsApp Business, redes y reseñas para tu negocio, montados de una vez en 14 días. Pago único.',
     h1='Todo lo que tu negocio necesita en internet, montado de una vez.',
     lead='Para el negocio al que le falta más de una pieza: que lo encuentren en Google, que vean qué vende y que le escriban. En 14 días, con pago único y todo a tu nombre.',
     plazo='14 días', tipo='Presencia digital para negocios',
     para=['Tienes local o vendes en tu ciudad y casi nadie te encuentra buscando en Google.', 'Te falta más de una cosa: la ficha de Google, una página propia, el catálogo de WhatsApp o tus redes en orden.', 'Quieres resolverlo una sola vez, sin pagar mensualidades.', 'Si vendes solo por internet, armamos el paquete sin la ficha de Google Maps (Google solo la da a negocios que atienden en persona) y cotizas solo lo que te sirve.'],
     incluye=['Página web propia con catálogo, botón de WhatsApp, mapa y horario', 'Ficha de Google Business completa, con fotos y horario', 'Apple Maps, Waze y Bing', 'WhatsApp Business con catálogo, respuestas automáticas y QR para el local', 'Formulario de clientes conectado a una hoja, con aviso', 'Instagram y Facebook en orden, 10 plantillas y calendario de 30 días', 'Sistema de reseñas con QR y guion para responderlas', 'Reporte de entrega y una ronda de ajustes'],
-    faqs=[('¿Qué diferencia hay entre el Arranque 360 y contratar las piezas por separado?', 'El Arranque 360 junta todas las piezas en un solo montaje y un solo plazo de 14 días. Si a tu negocio le falta solo una o dos cosas, te cotizamos solo esas: no tienes que tomar el paquete completo.'),
-          ('¿Hay que pagar mensualidad?', 'No. Es un pago único: 50 % para empezar y 50 % al entregar. La web queda alojada sin costo y todo queda a tu nombre. El dominio no está incluido: lo compras tú directamente con el proveedor, a tu nombre y a su precio. Si después quieres que la mantengamos al día, hay un plan mensual opcional que se cotiza aparte.'),
+    faqs=[('¿Qué diferencia hay entre Presencia 360 y contratar las piezas por separado?', 'Presencia 360 junta todas las piezas en un solo montaje y un solo plazo de 14 días. Si a tu negocio le falta solo una o dos cosas, te cotizamos solo esas: no tienes que tomar el paquete completo.'),
+          ('¿Hay que pagar mensualidad?', 'No. Es un solo pago por el montaje. Puedes pagar de contado (50 % para empezar y 50 % al entregar) o en 3 cuotas sin interés (40 % para empezar, 30 % al entregar y 30 % a los 30 días), con Bre-B desde cualquier banco o billetera, o con tarjeta, PSE o Nequi. La web queda alojada sin costo y todo queda a tu nombre. El dominio no está incluido: lo compras tú directamente con el proveedor, a tu nombre y a su precio. Si después quieres que la mantengamos al día, hay un plan mensual opcional que se cotiza aparte.'),
           ('¿Desde cuándo cuentan los 14 días?', 'Desde que confirmamos el anticipo y tenemos tu material: fotos, lista de productos con precios y la verificación que pida Google (un código o un video corto del local).'),
           ('¿Y si no funciona lo que me entregan?', 'Si en el plazo acordado no está funcionando lo que te entregamos, te devolvemos el anticipo completo.')]),
-  dict(slug='perfil-de-empresa-google', id='google', icono='pin', nombre='Google completo',
+  dict(slug='perfil-de-empresa-google', grupo='complemento', id='google', icono='pin', nombre='Google completo',
     titulo='Ficha de Google para tu negocio, completa y verificada',
     desc='Creamos o reclamamos la ficha de Google de tu negocio y la dejamos completa: fotos, horario, servicios y WhatsApp. También Apple Maps, Waze y Bing. En 7 días.',
     h1='Que al buscarte en Google y en el mapa aparezcas completo.',
@@ -45,7 +69,7 @@ SERVICIOS = [
           ('¿Cuánto tarda la verificación de Google?', 'Depende de Google: puede pedir un video del negocio, una llamada, un correo o una carta, y sus tiempos no los controlamos. Nosotros dejamos todo listo y te acompañamos en el paso que te pida.'),
           ('Alguien ya creó una ficha de mi negocio. ¿Se puede recuperar?', 'Sí. Se pide la propiedad de la ficha a Google y, cuando la aprueba, queda a tu nombre.'),
           ('¿Me prometen salir de primeros en Google?', 'No. Nadie puede prometer eso con honestidad. Lo que sí hacemos es dejar tu ficha completa y verificada, que es lo que Google usa para mostrar negocios cercanos.')]),
-  dict(slug='pagina-web-con-catalogo', id='web', icono='web', nombre='Web con catálogo',
+  dict(slug='pagina-web-con-catalogo', grupo='complemento', id='web', icono='web', nombre='Web con catálogo',
     titulo='Página web con catálogo para negocios, con pago único',
     desc='Página web propia para celular con hasta 30 productos, botón de WhatsApp, mapa y horario. Alojamiento sin mensualidad a tu nombre. Lista en 10 días.',
     h1='Una página propia donde ven qué vendes y te escriben de una.',
@@ -57,7 +81,7 @@ SERVICIOS = [
           ('¿La página sirve para cobrar en línea?', 'Esta web muestra tu catálogo y lleva el pedido a tu WhatsApp. Si necesitas cobrar en línea con tarjeta o PSE, lo cotizamos aparte.'),
           ('¿Qué tengo que enviar?', 'Fotos de tus productos, la lista con precios (puede ser una foto de tu menú) y tus datos. Todo se envía desde un enlace, por partes y desde el celular.'),
           ('Ya tengo una web vieja. ¿Me sirve este servicio?', 'Si ya tienes web, no te vendemos otra: revisamos si basta con hacerla más rápida o si conviene renovarla con tu mismo contenido y tu mismo dominio.')]),
-  dict(slug='whatsapp-business-catalogo', id='whatsapp', icono='chat', nombre='WhatsApp que vende',
+  dict(slug='whatsapp-business-catalogo', grupo='complemento', id='whatsapp', icono='chat', nombre='WhatsApp que vende',
     titulo='WhatsApp Business con catálogo para tu negocio',
     desc='Tu WhatsApp Business con catálogo de fotos y precios, mensajes de bienvenida y ausencia, respuestas rápidas y QR para el mostrador. Listo en 5 días.',
     h1='Que vean tus productos y precios sin preguntar, y reciban una respuesta enseguida.',
@@ -69,7 +93,7 @@ SERVICIOS = [
           ('¿Esto es un bot de inteligencia artificial?', 'No. Usamos la aplicación gratuita WhatsApp Business: mensajes automáticos de bienvenida y ausencia, respuestas rápidas y catálogo. Tú sigues respondiendo como siempre, pero más rápido.'),
           ('¿Cuántos productos caben en el catálogo?', 'Cargamos los que nos envíes en tu lista con precios. Si son muchos, los organizamos por categorías.'),
           ('¿Sirve si no tengo página web?', 'Sí. El catálogo vive dentro de WhatsApp. Si además quieres página web, la cotizamos junto.')]),
-  dict(slug='mejorar-pagina-web', id='webaldia', icono='ajustes', nombre='Web más rápida',
+  dict(slug='mejorar-pagina-web', grupo='complemento', id='webaldia', icono='ajustes', nombre='Web más rápida',
     titulo='Mejorar tu página web: rápida en celular y lista para Google',
     desc='Arreglamos tu web actual: velocidad en celular, WhatsApp y contacto visibles, descripción para Google y SEO básico, con medición antes y después. En 7 días.',
     h1='Arreglamos la web que ya tienes para que cargue rápido y te escriban.',
@@ -80,7 +104,7 @@ SERVICIOS = [
     faqs=[('¿Cómo saben que mi web está lenta?', 'La medimos con Google PageSpeed, la herramienta oficial de Google, en versión celular. Te mostramos el resultado antes de empezar y después de terminar.'),
           ('¿Necesitan las claves de mi web?', 'Sí, el acceso al lugar donde está tu web. Te decimos exactamente cuál y lo devuelves o lo cambias al terminar.'),
           ('¿Y si mi web no tiene arreglo?', 'Si después de revisarla conviene más renovarla, te lo decimos con la medición en la mano y tú decides. La Web renovada ya incluye la velocidad: no pagas las dos.')]),
-  dict(slug='renovar-pagina-web', id='rediseno', icono='web', nombre='Web renovada',
+  dict(slug='renovar-pagina-web', grupo='complemento', id='rediseno', icono='web', nombre='Web renovada',
     titulo='Renovar tu página web: diseño nuevo, rápida y con tu mismo dominio',
     desc='Rediseñamos la web que ya tienes: diseño moderno para celular, tu contenido reorganizado, botón de WhatsApp y velocidad medida, sin perder tu dominio ni lo que ya tienes en Google. En 10 días.',
     h1='Tu web de siempre, con cara nueva y pensada para que te escriban.',
@@ -91,8 +115,8 @@ SERVICIOS = [
     faqs=[('¿En qué se diferencia de Web más rápida?', 'Web más rápida arregla la web que ya tienes sin cambiar cómo se ve. Web renovada le cambia la cara: diseño nuevo, contenido mejor organizado y la velocidad incluida.'),
           ('¿Pierdo mi dominio o mi posición en Google?', 'No. Conservas tu dominio y dejamos las direcciones viejas apuntando a las nuevas, para que Google y quien tenga guardado un enlace lleguen bien.'),
           ('¿Sirve si mi web tiene tienda con pagos en línea?', 'Si cobras en línea con tarjeta o PSE, o tienes reservas con pago, lo revisamos y lo cotizamos aparte.'),
-          ('¿Tengo que pagar algo todos los meses?', 'No. Es un pago único: 50 % para empezar y 50 % al entregar. El alojamiento queda gratis a tu nombre; el dominio lo sigues renovando tú con tu proveedor.')]),
-  dict(slug='instagram-facebook-negocio', id='redes', icono='redes', nombre='Redes en orden',
+          ('¿Tengo que pagar algo todos los meses?', 'No. Es un solo pago por el trabajo. Puedes pagar de contado (50 % para empezar y 50 % al entregar) o en 3 cuotas sin interés (40 % para empezar, 30 % al entregar y 30 % a los 30 días), con Bre-B desde cualquier banco o billetera, o con tarjeta, PSE o Nequi. El alojamiento queda gratis a tu nombre; el dominio lo sigues renovando tú con tu proveedor.')]),
+  dict(slug='instagram-facebook-negocio', grupo='complemento', id='redes', icono='redes', nombre='Redes en orden',
     titulo='Instagram y Facebook para tu negocio, en orden',
     desc='Tu Instagram y Facebook diciendo qué vendes, dónde quedas y cómo comprar: bio, destacados, página, 10 plantillas y calendario de 30 días. En 7 días.',
     h1='Que tu Instagram y tu Facebook digan qué vendes, dónde quedas y cómo comprar.',
@@ -103,6 +127,18 @@ SERVICIOS = [
     faqs=[('¿Ustedes publican por mí todos los meses?', 'No. Dejamos tus perfiles en orden, las plantillas y el calendario del primer mes para que tú publiques. No es un servicio mensual.'),
           ('¿Me consiguen seguidores?', 'No compramos ni prometemos seguidores. Ordenamos tus perfiles para que quien ya llega entienda qué vendes y te escriba.'),
           ('¿En qué programa quedan las plantillas?', 'En una herramienta gratuita de diseño, editables desde el celular.')]),
+
+  dict(slug='asistente-ia-whatsapp', id='asistente', grupo='complemento', icono='chat', nombre='Asistente IA',
+    titulo='Asistente con IA para el WhatsApp y el Instagram de tu negocio',
+    desc='Un asistente que responde tu WhatsApp e Instagram con tus productos y precios reales, toma pedidos y te pasa lo que necesita una persona. Montaje en 10 días.',
+    h1='Que nadie se quede sin respuesta, ni siquiera de noche.',
+    lead='Un asistente que atiende tu WhatsApp e Instagram con tu carta, tu catálogo o tu inventario reales. Toma pedidos y citas, y te pasa la conversación cuando hace falta una persona. Montaje en 10 días.',
+    plazo='10 días', tipo='Asistente virtual para WhatsApp',
+    para=['Se te quedan mensajes sin contestar mientras atiendes o fuera de horario.', 'Respondes las mismas preguntas de precio, horario y domicilio todo el día.', 'Quieres que te lleguen los pedidos ordenados, no sueltos en el chat.'],
+    incluye=['Montaje en tu mismo número de WhatsApp: sigues usando tu app', 'Respuestas solo con tu información real; si no sabe, te pasa la conversación', 'Pedidos y citas que te llegan con aviso', 'Ajustes y revisión mensual de las conversaciones'],
+    faqs=[('¿Puede inventar precios o prometer cosas?', 'No. Responde solo con la información que tú nos das. Si le preguntan algo que no sabe, te pasa la conversación.'),
+          ('¿Tengo que cambiar de número?', 'No. Se conecta a tu mismo número y sigues usando la app de WhatsApp Business en tu celular.'),
+          ('¿Tiene mensualidad?', 'Sí. Lleva un pago por el montaje y una mensualidad que cubre ajustes y revisión. Meta cobra aparte, en tu cuenta, los mensajes que pasen de los 1.000 gratis del mes.')]),
 ]
 
 def paso(n, t, d):
@@ -112,7 +148,7 @@ PASOS = [('Pides tus 3 hallazgos gratis', 'Nos cuentas qué vendes y revisamos c
          ('Te mostramos qué te falta', 'Recibes una propuesta privada con lo que encontramos, su prueba y solo los servicios que necesitas.'),
          ('Aceptas y nos envías tu material', 'Desde el mismo enlace: fotos, lista de productos y horario, por partes y desde el celular.'),
          ('Montamos en el plazo acordado', 'Te avisamos cada avance. El plazo corre desde que tenemos el anticipo y tu material.'),
-         ('Te entregamos todo a tu nombre', 'Recibes los accesos y un reporte de entrega. Pagas el 50 % restante al entregar.')]
+         ('Te entregamos todo a tu nombre', 'Recibes los accesos y un reporte de entrega. Pagas el saldo al entregar, o la cuota que corresponda si elegiste 3 cuotas.')]
 
 def faqs_html(faqs):
     return ''.join(f'<details class="sv-faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in faqs)
@@ -143,7 +179,7 @@ def cuerpo_servicio(s):
 <section class="sv-bloque"><div class="wrap sv-wrap">
   <h2>Qué incluye</h2>
   <ul class="sv-lista sv-inc">{''.join(f'<li>{I("check")}{x}</li>' for x in s["incluye"])}</ul>
-  <div class="sv-datos"><span>{I('reloj')}Listo en {s["plazo"]}</span><span>{I('moneda')}Pago único: 50 % al empezar y 50 % al entregar</span><span>{I('escudo')}Si no funciona en el plazo, te devolvemos el anticipo</span><span>{I('llave')}Todo queda a tu nombre</span></div>
+  <div class="sv-datos"><span>{I('reloj')}Listo en {s["plazo"]}</span><span>{I('moneda')}De contado o en 3 cuotas sin interés</span><span>{I('escudo')}Si no funciona en el plazo, te devolvemos el anticipo</span><span>{I('llave')}Todo queda a tu nombre</span></div>
 </div></section>
 <section class="sv-bloque"><div class="wrap sv-wrap">
   <h2>Cómo trabajamos</h2>
@@ -182,6 +218,12 @@ for s in SERVICIOS:
     open(f'servicios/{s["slug"]}/index.html', 'w').write(html)
     PAGINAS.append((f'/servicios/{s["slug"]}/', '0.9'))
 
+GRUPOS = [('mesa', 'Mesa', 'Para restaurantes, comida rápida, cafés y bares'), ('tienda', 'Tienda', 'Para comercios con producto: tiendas, mercados, reposterías, ópticas'),
+          ('presencia', 'Presencia', 'Para servicios y profesionales: belleza, salud, talleres, gimnasios'), ('complemento', 'Complementos', 'Se suman a cualquier sistema, o se toman solos')]
+def tarjeta(s):
+    return f'<a class="sv-card" href="/servicios/{s["slug"]}/"><span class="sv-ic">{I(s["icono"])}</span><h3 class="sv-card-t">{s["nombre"]}</h3><p>{s["lead"]}</p><small>Listo en {s["plazo"]} →</small></a>'
+GRUPOS_HTML = ''.join(f'<div class="sv-grupo"><h2 class="sv-grupo-t">{n}</h2><p class="sv-grupo-p">{d}</p><div class="sv-grid">' + ''.join(tarjeta(s) for s in SERVICIOS if s.get('grupo') == g) + '</div></div>' for g, n, d in GRUPOS)
+
 # ── /servicios/ (índice) ──
 HUB = f'''<body class="tono-claro sv">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -191,13 +233,12 @@ HUB = f'''<body class="tono-claro sv">
 <section class="sec sv-hero" data-tono="claro"><div class="wrap sv-wrap">
   <div class="sv-migas" role="navigation" aria-label="Estás en"><a href="/">Inicio</a> › <span>Servicios</span></div>
   <span class="brace">Servicios de dtorh</span>
-  <h1>Solo lo que a tu negocio le falta en internet.</h1>
-  <p class="lead">Ficha de Google, página web con catálogo, WhatsApp Business y redes. Por piezas o todo junto en el Arranque 360. Pago único y todo a tu nombre.</p>
+  <h1>Tu negocio funcionando en internet, a tu nombre.</h1>
+  <p class="lead">Tres sistemas según tu tipo de negocio, más complementos que se suman cuando hacen falta. Todo a tu nombre, sin mensualidad de plataforma, de contado o en 3 cuotas sin interés.</p>
   <div class="sv-cta"><a class="btn lime" href="{form('servicios')}">{I('reporte')}Cotiza gratis con tus 3 hallazgos</a></div>
 </div></section>
-<section class="sv-bloque"><div class="wrap sv-wrap"><div class="sv-grid">
-{''.join(f'<a class="sv-card" href="/servicios/{s["slug"]}/"><span class="sv-ic">{I(s["icono"])}</span><h2 class="sv-card-t">{s["nombre"]}</h2><p>{s["lead"]}</p><small>Listo en {s["plazo"]} →</small></a>' for s in SERVICIOS)}
-</div>
+<section class="sv-bloque"><div class="wrap sv-wrap">
+{GRUPOS_HTML}
 <p class="sv-nota">¿No sabes cuál necesitas? <a href="{form('servicios-nosabe')}">Pide tus 3 hallazgos gratis</a> y te decimos qué te falta, con pruebas.</p>
 </div></section>
 </main>
@@ -207,12 +248,12 @@ HUB = f'''<body class="tono-claro sv">
 </html>
 '''
 os.makedirs('servicios', exist_ok=True)
-open('servicios/index.html', 'w').write(head('Servicios de presencia digital para negocios | dtorh', 'Ficha de Google, página web con catálogo, WhatsApp Business y redes para negocios en Barranquilla y Colombia. Por piezas o todo junto, con pago único.', BASE + '/servicios/',
+open('servicios/index.html', 'w').write(head('Servicios de dtorh: carta digital, tienda con inventario y presencia en Google | dtorh', 'Carta digital para restaurantes, web con caja e inventario para comercios, y Google, web, WhatsApp y redes para servicios. A tu nombre, de contado o en 3 cuotas sin interés.', BASE + '/servicios/',
   ld({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{BASE}/servicios/{s["slug"]}/', 'name': s['nombre']} for i, s in enumerate(SERVICIOS)]}, migas([('Inicio', '/'), ('Servicios', '/servicios/')]))) + HUB)
 
 # ── /como-trabajamos/ ──
 FAQ_CT = [('¿Atienden solo en Barranquilla?', 'No. dtorh está en Barranquilla, pero trabajamos en remoto con negocios de toda Colombia: el diagnóstico, la propuesta, el envío de material y la entrega se hacen por internet y WhatsApp.'),
-          ('¿Cuánto cuesta?', 'Depende de lo que le falte a tu negocio. Primero te enviamos tus 3 hallazgos gratis y luego una propuesta con precio fijo por escrito. Pagas 50 % al empezar y 50 % al entregar. La mensualidad solo existe si después eliges el plan opcional de mantenimiento.'),
+          ('¿Cuánto cuesta?', 'Depende de lo que le falte a tu negocio. Primero te enviamos tus 3 hallazgos gratis y luego una propuesta con precio fijo por escrito. Pagas de contado o en 3 cuotas sin interés, principalmente por Bre-B. La mensualidad solo existe si después eliges el plan opcional de mantenimiento.'),
           ('¿Qué pasa si no entregan a tiempo?', 'Si en el plazo acordado no está funcionando lo que te entregamos, te devolvemos el anticipo completo. El plazo corre desde que tenemos el anticipo y tu material.'),
           ('¿A nombre de quién quedan las cuentas?', 'A tu nombre: ficha de Google, dominio, perfiles y contenidos. Al terminar te entregamos los accesos.')]
 CT = f'''<body class="tono-claro sv">
@@ -233,7 +274,7 @@ CT = f'''<body class="tono-claro sv">
 </div></section>
 <section class="sv-bloque"><div class="wrap sv-wrap">
   <h2>Lo que vas a tener</h2>
-  <div class="sv-datos"><span>{I('reporte')}Diagnóstico gratis con pruebas</span><span>{I('hoja')}Precio fijo por escrito</span><span>{I('moneda')}50 % al empezar, 50 % al entregar</span><span>{I('escudo')}Garantía de devolución del anticipo</span><span>{I('llave')}Todo a tu nombre</span><span>{I('web')}Alojamiento de la web sin costo</span></div>
+  <div class="sv-datos"><span>{I('reporte')}Diagnóstico gratis con pruebas</span><span>{I('hoja')}Precio fijo por escrito</span><span>{I('moneda')}De contado o en 3 cuotas sin interés</span><span>{I('escudo')}Garantía de devolución del anticipo</span><span>{I('llave')}Todo a tu nombre</span><span>{I('web')}Alojamiento de la web sin costo</span></div>
 </div></section>
 <section class="sv-bloque"><div class="wrap sv-wrap">
   <h2>Servicios</h2>

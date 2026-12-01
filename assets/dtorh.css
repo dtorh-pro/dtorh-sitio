@@ -842,4 +842,5 @@ html:not(.js) h1 span > i{transform:none}
 .sv-otro:hover,.sv-card:hover{border-color:var(--lime);transform:translateY(-2px)}
 .sv-otro .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;flex:0 0 24px}.sv-otro small{display:block;color:var(--ash);font-size:13px}
 .sv-card{flex-direction:column;align-items:flex-start;padding:20px}.sv-card b,.sv-card .sv-card-t{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.25}.sv-card p{margin:0;color:var(--ash);font-size:15px;line-height:1.5}.sv-card small{color:var(--lime);font-weight:500}
+.sv-grupo{margin:0 0 34px}.sv-grupo-t{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:-.02em;font-weight:600}.sv-grupo-p{margin:4px 0 14px;color:var(--ash);font-size:15.5px}
 .sv-ic .ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7}
