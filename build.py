@@ -206,6 +206,17 @@ def persona(nombre, alt=''):
     a = f' alt="{alt}"' if alt else ' alt="" aria-hidden="true"'
     return f'<img src="/img/personas/{nombre}.svg"{a} loading="lazy" decoding="async" width="850" height="1200">'
 
+# Ilustraciones del estudio (4-dic-2026): generadas con Adobe Firefly Image 5 (modelo de Adobe,
+# uso comercial), estilo sticker de trazo grueso en violeta, magenta y cian. Recortadas y en WebP.
+ILUS = {'mesa': (640, 543), 'tienda': (640, 770), 'presencia': (640, 592), 'cliente-busca': (640, 561), 'duena': (640, 620), 'cliente-feliz': (640, 538), 'perdido': (640, 623)}
+def sticker(nombre, cls='', alt='', sizes='(max-width:700px) 46vw, 300px', eager=False):
+    w, h = ILUS[nombre]
+    a = f' alt="{alt}"' if alt else ' alt="" aria-hidden="true"'
+    carga = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="stk {cls}" src="/img/ilus/{nombre}.webp" srcset="/img/ilus/{nombre}-360.webp 360w, /img/ilus/{nombre}.webp 640w" '
+            f'sizes="{sizes}"{a} {carga} decoding="async" width="{w}" height="{h}">')
+
+
 
 # ── Arranque 360 adaptable: el portafolio cambia según cómo atiende el negocio ──
 # Regla de Google (verificada 24-nov-2026, support.google.com/business/answer/13763036):
@@ -301,7 +312,7 @@ def sistemas_html(url_presencia='/#arranque'):
     for s in SISTEMAS_V:
         u = url_presencia if s['k'] == 'presencia' else s['url']
         h += (f'<a class="sis sis-{s["k"]} rv" href="{u}" style="--c:{s["c"]}">'
-              f'<div class="sis-vis" aria-hidden="true">{_sis_vis(s["k"])}</div>'
+              f'<div class="sis-vis" aria-hidden="true">{_sis_vis(s["k"])}{sticker(s["k"], "sis-stk", sizes="(max-width:900px) 34vw, 200px")}</div>'
               f'<div class="sis-txt"><span class="sis-para">{I(s["ico"])}{s["para"]}</span>'
               f'<h3>{s["nombre"]}</h3><p>{s["frase"]}</p>'
               f'<ul>' + ''.join(f'<li>{x}</li>' for x in s['puntos']) + '</ul>'
@@ -369,7 +380,7 @@ HOME = f'''<body class="tono-noche">
       </div>
     </div>
     <div class="escena rv" aria-hidden="true">
-      <div class="esc-av" data-par=".08">{avatar('cliente_busca','#e3f1ff')}<span class="globo">{I('buscar')}“postres cerca de mí”</span></div>
+      <div class="esc-av" data-par=".08"><span class="disco" style="--d:var(--cyan)"></span>{sticker('cliente-busca', sizes='(max-width:700px) 56vw, 270px')}<span class="globo">{I('buscar')}“postres cerca de mí”</span></div>
       <div class="telefono" data-par="-.12">
         <div class="pantalla">
           <div class="g-top"><div class="g-barra">{I('buscar')}postres cerca de mí</div><div class="g-tabs"><b>Todo</b><span>Maps</span><span>Imágenes</span></div></div>
@@ -697,9 +708,9 @@ HOME = f'''<body class="tono-noche">
   <div class="mapita" aria-hidden="true"></div>
   <div class="wrap">
     <div class="enlace rv" aria-hidden="true">
-      <div class="lado">{avatar('duena_senala','#efe7ff')}<small>Tu negocio</small></div>
+      <div class="lado"><span class="stk-caja"><span class="disco" style="--d:var(--lime)"></span>{sticker('duena', sizes='(max-width:700px) 34vw, 170px')}</span><small>Tu negocio</small></div>
       <div class="via"><span class="punteo"></span><span class="nodo n1">{I('pin')}</span><span class="nodo n2">{I('chat')}</span><span class="nodo n3">{I('estrella')}</span><span class="viajero"></span></div>
-      <div class="lado">{avatar('cliente_feliz','#e3f1ff')}<small>Tu próximo cliente</small></div>
+      <div class="lado"><span class="stk-caja"><span class="disco" style="--d:var(--lime-2)"></span>{sticker('cliente-feliz', sizes='(max-width:700px) 34vw, 170px')}</span><small>Tu próximo cliente</small></div>
     </div>
     <span class="brace rv" data-parada="der">Siguiente paso</span>
     <h2 class="rv">Cuéntanos qué vendes. Te mostramos qué le falta.</h2>
