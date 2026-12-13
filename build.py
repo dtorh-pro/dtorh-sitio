@@ -759,10 +759,11 @@ OBRA = f'''<div class="obra" aria-hidden="true">
 # Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
 MUESTRA = [  # una sola imagen por proyecto (28-nov-2026: repetir se ve pobre; se va llenando con proyectos nuevos)
   ('fit-portada', 'FIT Snack Market', 'https://fitsnackmarket.com/'),
-  ('carta-velada', 'Ejemplo · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
   ('cual-inicio', 'Cuál', 'https://cual.click/'),
-  ('carta-brasa', 'Ejemplo · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
-  ('carta-manana', 'Ejemplo · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
+  ('la-belle-portada', 'La Belle Beauty Studio', 'https://desarrollador.click/proyectos/la-belle-beauty-studio/'),
+  ('carta-velada', 'Muestra · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
+  ('carta-brasa', 'Muestra · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
+  ('carta-manana', 'Muestra · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
 ]
 MANIF = [('Diseñamos', ''), ('a', 'ac'), ('la', 'ac'), ('medida', 'ac'), ('y', ''), ('rápido.', ''), ('Cada', ''), ('negocio', ''), ('sale', ''), ('con', ''), ('su', ''), ('propia', ''), ('página,', ''), ('su', ''), ('dominio', ''), ('y', ''), ('a', 'ac'), ('su', 'ac'), ('nombre.', 'ac'), ('Se', ''), ('entrega', ''), ('listo', 'ac'), ('para', 'ac'), ('vender.', 'ac')]
 MUESTRARIO = '''<section class="mu oscura" id="muestrario" data-nav="oscuro" aria-label="Muestrario de proyectos">
@@ -788,7 +789,7 @@ LABP = f'''<body class="tono-claro">
     <div>
       <span class="brace rv">Laboratorio dtorh™</span>
       <h1><span><i>Proyectos en obra,</i></span><span><i><em>a la vista.</em></i></span></h1>
-      <p class="lead rv">Aquí ves lo que estamos construyendo para cada negocio: qué necesita, qué le estamos montando y en qué etapa va. Sin maquillaje.</p>
+      <p class="lead rv">Aquí ves las páginas de negocios reales, las que ya están en línea y las que van en obra, y las muestras de los productos de dtorh. Sin maquillaje.</p>
       <div class="etapas-ley rv"><span><s class="e1"></s>Diagnóstico</span><span><s class="e2"></s>Diseño</span><span><s class="e3"></s>Desarrollo</span><span><s class="e4"></s>Lanzamiento</span></div>
     </div>
     {OBRA}
@@ -808,55 +809,65 @@ LABP = f'''<body class="tono-claro">
 /* ---- laboratorio: para agregar un proyecto, sumar un objeto a esta lista ----
    etapa: 0 Diagnóstico · 1 Diseño · 2 Desarrollo · 3 Lanzamiento · 4 En línea */
 var PROYECTOS = [
-  {{ nombre: 'Fit Snack Market', tipo: 'Tienda en línea', rubro: 'Snacks saludables · Barranquilla', etapa: 4,
+  {{ grupo: 'negocio', nombre: 'Fit Snack Market', tipo: 'Tienda en línea', rubro: 'Snacks saludables · Barranquilla', etapa: 4,
     resumen: 'Portada ilustrada, catálogo con más de 100 productos reales y pedido sumado por WhatsApp.',
     piezas: ['Catálogo con fotos', 'Granel por gramo', 'Pedido por WhatsApp'],
     url: 'https://fitsnackmarket.com/', img: '/img/lab/fit-portada.webp' }},
-  {{ nombre: 'La Belle Beauty Studio', tipo: 'Página web', rubro: 'Salón de belleza · Barranquilla', etapa: 2,
+  {{ grupo: 'negocio', nombre: 'Cuál', tipo: 'Comparador', rubro: 'Celulares y tecnología · Colombia', etapa: 4,
+    resumen: 'Compara dos celulares ronda por ronda, con fotos reales y los precios de hoy en tiendas de Colombia.',
+    piezas: ['Precios de hoy', 'Ficha lado a lado', 'Veredicto con IA'],
+    url: 'https://cual.click/', img: '/img/lab/cual-inicio.webp' }},
+  {{ grupo: 'negocio', nombre: 'La Belle Beauty Studio', tipo: 'Página web', rubro: 'Salón de belleza · Barranquilla', etapa: 2,
     resumen: 'Web de un beauty studio: video de la dueña en su salón, resultados reales frente al muro dorado y citas por WhatsApp.',
     piezas: ['Video de la dueña', 'Resultados reales', 'Citas por WhatsApp'],
     url: 'https://desarrollador.click/proyectos/la-belle-beauty-studio/', img: '/img/lab/la-belle-portada.webp' }},
-  {{ nombre: 'Salitre', tipo: 'Carta digital', rubro: 'Ejemplo · gourmet', etapa: 2,
+  {{ grupo: 'muestra', nombre: 'Salitre', tipo: 'Carta digital', rubro: 'Carta gourmet', etapa: 4,
     resumen: 'Carta de noche con recomendación del chef, reservas y pedido directo al WhatsApp.',
     piezas: ['Reservas', 'QR por mesa', 'Pedido por WhatsApp'],
     url: 'https://desarrollador.click/dtorhdemo/carta-gourmet/', img: '/img/lab/carta-velada.webp' }},
-  {{ nombre: 'Fogón Smash', tipo: 'Carta digital', rubro: 'Ejemplo · comida rápida', etapa: 2,
+  {{ grupo: 'muestra', nombre: 'Fogón Smash', tipo: 'Carta digital', rubro: 'Carta de comida rápida', etapa: 4,
     resumen: 'Combos, adiciones y domicilio por zona, con el pedido listo en WhatsApp.',
     piezas: ['Combos', 'Domicilio por zona', 'QR por mesa'],
     url: 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/', img: '/img/lab/carta-brasa.webp' }},
-  {{ nombre: 'Café Almendro', tipo: 'Carta digital', rubro: 'Ejemplo · café y brunch', etapa: 2,
+  {{ grupo: 'muestra', nombre: 'Café Almendro', tipo: 'Carta digital', rubro: 'Carta de café y brunch', etapa: 4,
     resumen: 'Saluda según la hora, muestra la pizarra del día y recibe pedidos para recoger o a domicilio.',
     piezas: ['Pizarra del día', 'Para recoger', 'Bre-B y Nequi'],
-    url: 'https://desarrollador.click/dtorhdemo/carta-cafe/', img: '/img/lab/carta-manana.webp' }},
-  {{ nombre: 'Cuál', tipo: 'Comparador', rubro: 'Celulares y tecnología · Colombia', etapa: 4,
-    resumen: 'Compara dos celulares ronda por ronda, con fotos reales y los precios de hoy en tiendas de Colombia.',
-    piezas: ['Precios de hoy', 'Ficha lado a lado', 'Veredicto con IA'],
-    url: 'https://cual.click/', img: '/img/lab/cual-inicio.webp' }}
+    url: 'https://desarrollador.click/dtorhdemo/carta-cafe/', img: '/img/lab/carta-manana.webp' }}
+];
+var GRUPOS = [
+  {{ id: 'negocio', filtro: 'Páginas de negocios', titulo: 'Páginas de negocios', texto: 'Webs de negocios reales: las que ya están en línea y las que van en obra.' }},
+  {{ id: 'muestra', filtro: 'Productos dtorh', titulo: 'Productos dtorh: muestras', texto: 'Cartas digitales de ejemplo, con negocios inventados, para que veas cómo queda la tuya.' }}
 ];
 var ETAPAS = ['Diagnóstico','Diseño','Desarrollo','Lanzamiento'];
 addEventListener('DOMContentLoaded', function(){{
   var tGrid = document.getElementById('tGrid'), tFil = document.getElementById('tFiltros'), actual = 'Todos';
-  var tipos = ['Todos'].concat(PROYECTOS.map(function(x){{ return x.tipo; }}).filter(function(v,i,a){{ return a.indexOf(v) === i; }}));
-  function estado(x){{ return x.etapa >= 4 ? 'En línea' : 'En ' + ETAPAS[x.etapa].toLowerCase(); }}
+  var tipos = ['Todos'].concat(GRUPOS.map(function(g){{ return g.filtro; }}));
+  function estado(x){{ return x.grupo === 'muestra' ? 'Muestra' : x.etapa >= 4 ? 'En línea' : 'En ' + ETAPAS[x.etapa].toLowerCase(); }}
+  function grupoDe(tp){{ return GRUPOS.filter(function(g){{ return g.filtro === tp; }})[0]; }}
   function pintar(){{
     tFil.innerHTML = tipos.length < 3 ? '' : tipos.map(function(tp){{
-      var n = tp === 'Todos' ? PROYECTOS.length : PROYECTOS.filter(function(x){{ return x.tipo === tp; }}).length;
+      var g = grupoDe(tp), n = tp === 'Todos' ? PROYECTOS.length : PROYECTOS.filter(function(x){{ return x.grupo === g.id; }}).length;
       return '<button type="button" data-t="' + tp + '" aria-pressed="' + (tp === actual) + '">' + tp + '<i>' + n + '</i></button>';
     }}).join('');
-    tGrid.innerHTML = PROYECTOS.filter(function(x){{ return actual === 'Todos' || x.tipo === actual; }}).map(function(x){{
+    function tarjeta(x){{
       var vivo = x.etapa >= 4, paso = Math.min(x.etapa + 1, 4);
       var marcas = ETAPAS.map(function(e,i){{ return '<i class="' + (i < x.etapa || vivo ? 'ok' : i === x.etapa ? 'ya' : '') + '"></i>'; }}).join('');
       return '<a class="t-card" href="' + x.url + '" target="_blank" rel="noopener">' +
         '<div class="t-shot" data-w="1280" data-vivo="' + x.url + '"><img class="t-img" src="' + x.img + '" alt="Vista de ' + x.nombre + '" width="800" height="500" loading="lazy" decoding="async"></div>' +
         '<div class="t-txt"><div class="t-fila"><span class="t-tipo">' + x.tipo + '</span>' +
-        '<span class="t-est' + (vivo ? ' vivo' : '') + '" title="' + (vivo ? 'En línea' : 'Etapa ' + paso + ' de 4: ' + ETAPAS[x.etapa]) + '"><span class="t-marcas" aria-hidden="true">' + marcas + '</span>' + estado(x) + '</span></div>' +
+        (x.grupo === 'muestra' ? '<span class="t-est t-muestra" title="Ejemplo de producto dtorh, no es un negocio real">' + estado(x) + '</span></div>' :
+        '<span class="t-est' + (vivo ? ' vivo' : '') + '" title="' + (vivo ? 'En línea' : 'Etapa ' + paso + ' de 4: ' + ETAPAS[x.etapa]) + '"><span class="t-marcas" aria-hidden="true">' + marcas + '</span>' + estado(x) + '</span></div>') +
         '<h3>' + x.nombre + '</h3><span class="t-rubro">' + x.rubro + '</span><p>' + x.resumen + '</p>' +
         '<div class="t-pie"><span class="t-tags">' + x.piezas.join(' · ') + '</span><span class="t-ver" aria-hidden="true">↗</span></div></div></a>';
-    }}).join('') +
-    '<a class="t-card t-next" href="{form('laboratorio')}">' +
+    }}
+    var SIGUE = '<a class="t-card t-next" href="{form('laboratorio')}">' +
       '<span class="mas">{I('mas').replace("'", "")}</span><h3>Tu negocio puede ser el siguiente proyecto</h3>' +
       '<p>Cuéntanos qué vendes. Te mostramos 3 cosas que le faltan en internet antes de pedirte nada.</p><span class="t-ver">Pedir mis 3 hallazgos →</span>' +
       '<span class="t-mapita" aria-hidden="true"><i></i><i></i><i></i><i class="tu">{I('pin').replace("'", "")}</i></span></a>';
+    tGrid.innerHTML = GRUPOS.filter(function(g){{ return actual === 'Todos' || g.filtro === actual; }}).map(function(g){{
+      return '<div class="t-grupo"><h2>' + g.titulo + '</h2><p>' + g.texto + '</p></div>' +
+        PROYECTOS.filter(function(x){{ return x.grupo === g.id; }}).map(tarjeta).join('') + (g.id === 'negocio' ? SIGUE : '');
+    }}).join('');
     if (window.dtorhEscalar) window.dtorhEscalar();
     vivos();
   }}
@@ -880,7 +891,7 @@ addEventListener('DOMContentLoaded', function(){{
 </body>
 </html>
 '''
-trab = head('Laboratorio: proyectos web en obra para negocios | dtorh™', 'Proyectos en obra de dtorh, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va. Estudio digital en Barranquilla.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '">') + LABP
+trab = head('Laboratorio: proyectos web en obra para negocios | dtorh™', 'Proyectos en obra de dtorh, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va. Estudio digital en Barranquilla.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '"><style>.t-grupo{grid-column:1/-1;margin-top:clamp(16px,3vw,40px)}.t-grupo:first-child{margin-top:0}.t-grupo h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}.t-grupo p{color:var(--ash);margin:0;max-width:60ch}.t-est.t-muestra{color:#7e3dff;border:1px solid currentColor;border-radius:9999px;padding:3px 10px}</style>') + LABP
 os.makedirs('laboratorio', exist_ok=True)
 open('laboratorio/index.html','w').write(trab)
 PRIV = f'''<body class="tono-claro">
