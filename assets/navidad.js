@@ -91,7 +91,7 @@
   var bancos = {};
   function banco(nombre){
     if (bancos[nombre]) return bancos[nombre];
-    var b = { imgs:[], pedido:false };
+    var b = { imgs:[], pedido:false, listos:0 };
     b.cargar = function(){
       if (b.pedido) return; b.pedido = true;
       // Primero cuadros salteados (0, 24, 47, 12, 36...) para que cualquier punto tenga uno cercano pronto
@@ -100,7 +100,7 @@
       if (!visto[N - 1]) orden.splice(1, 0, N - 1);
       orden.forEach(function(i){
         var im = new Image(); im.decoding = 'async';
-        im.onload = function(){ sucio = true; };
+        im.onload = im.onerror = function(){ sucio = true; if (++b.listos === N) siguienteBanco(); };
         im.src = '/img/navidad/cuadros/' + nombre + '/' + (i < 10 ? '0' : '') + i + '.webp';
         b.imgs[i] = im;
       });
@@ -114,6 +114,11 @@
       return null;
     };
     return bancos[nombre] = b;
+  }
+
+  // Cuando termina un banco, se baja el siguiente de la historia en segundo plano
+  function siguienteBanco(){
+    for (var k = 0; k < escenas.length; k++) if (!escenas[k].banco.pedido){ escenas[k].banco.cargar(); return; }
   }
 
   // Escenas en orden; el final reutiliza la casa (último cuadro de la portada)
