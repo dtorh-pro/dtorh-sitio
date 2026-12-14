@@ -1,25 +1,32 @@
-/* Hallmark · reviewer only (dtorh method: web-impacto-dtorh) · custom direction: Nochebuena de barrio (noche azul, verde pino, rojo y oro, bombillos de colores) · genre playful · signature: la guirnalda de bombillos que la persona enciende, que tiembla y se apaga con el apagón y que vuelve a encender con sus dedos al final */
+/* Hallmark · reviewer only (dtorh method: web-impacto-dtorh) · custom direction: Nochebuena de barrio con la paleta de las Navidades de los 90 y 2000 (rojo carmesí, verde acebo, oro de escarcha, blanco nieve, bombillos C9 de colores) · genre playful · signature: la guirnalda de bombillos que la persona enciende, que tiembla y se apaga con el apagón y que vuelve a encender con sus dedos al final */
+/* critique v7: every control is a Christmas object (the switch carries its own chasing bulbs, the music button calls with rings and dances while it plays, the scroll hint is a string of bulbs falling down, each scene hangs its own ornament); lighting up flashes the whole screen and the transformer blows with sparks, a flash and a shake */
 /* critique: one full-screen stage for the whole story; each Flow scene is a film strip driven by the finger and dissolves into the next; on wide screens the portrait frame melts into a soft copy of itself, so there is no frame; David's exact sentences sit inside the scene, word by word, never in a box; snow falls over every scene and reacts to the scroll */
 /* waive 58: the h1 is the story title David wrote, kept word for word · waive 26b: no disabled controls on the page */
 
+@font-face{font-family:"Mountains of Christmas";src:url("/fonts/mountains-of-christmas-700.woff2") format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-variable.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
 :root{
-  --noche:#0b1420;
-  --noche-2:#122233;
-  --pino:#123528;
-  --pino-borde:#2c5a45;
-  --rojo:#c33a2f;
-  --oro:#e6b85c;
-  --crema:#f7eedb;
-  --sombra:#05090f;
-  --b-rojo:#e5483d;
-  --b-verde:#43b065;
-  --b-oro:#f4c74f;
-  --b-azul:#4a86dd;
-  --b-apagado:#2b3542;
-  --cable:#1d2a22;
+  --noche:#0a1f16;
+  --noche-2:#12301f;
+  --pino:#165b33;
+  --pino-borde:#2f7d4f;
+  --rojo:#c8102e;
+  --oro:#ffc72c;
+  --crema:#fff9ec;
+  --sombra:#04100a;
+  --b-rojo:#e3242b;
+  --b-verde:#00a651;
+  --b-oro:#ffb81c;
+  --b-azul:#1e73d8;
+  --b-apagado:#2a3a31;
+  --b-azul-claro:#dfe9ff;
+  --nieve:#fbfdff;
+  --cable:#183d27;
   --f:"Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --n:"Mountains of Christmas", "Nunito", "Trebuchet MS", serif;
+  --oro-oscuro:#a8740f;
+  --velo:rgba(10,31,22,.86);
   --t-1:clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
   --t-2:clamp(1.1875rem, 1.08rem + .5vw, 1.5rem);
   --t-3:clamp(1.9rem, 1.4rem + 2.4vw, 3.25rem);
@@ -34,7 +41,7 @@ html{background:var(--noche);color-scheme:dark}
 body{margin:0;background:var(--noche);color:var(--crema);font-family:var(--f);font-size:var(--t-1);line-height:1.55;-webkit-font-smoothing:antialiased}
 img,canvas{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,.feliz,.hora{font-family:var(--f);font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1,h2,.feliz,.hora{font-family:var(--n);font-weight:700;line-height:1.05;letter-spacing:0;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 p{margin:0}
 
 /* La guirnalda */
@@ -68,15 +75,17 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .avance{display:none}
 .cine .avance{position:fixed;z-index:30;left:16px;right:16px;bottom:max(12px, env(safe-area-inset-bottom));display:flex;gap:8px;pointer-events:none}
 .avance span{flex:1;height:4px;border-radius:2px;background:var(--noche-2);overflow:hidden;position:relative}
+.is-vivo .avance span{pointer-events:auto;cursor:pointer;overflow:visible;background-clip:content-box}
+.is-vivo .avance span::before{content:"";position:absolute;left:0;right:0;top:-18px;bottom:-10px}
+.avance span:focus-visible{outline:3px solid var(--oro);outline-offset:4px;transition:none}
+.is-vivo .avance span::after{border-radius:2px}
 .avance span::after{content:"";position:absolute;inset:0;background:var(--oro);transform:scaleX(var(--p,0));transform-origin:left}
 
 /* Marca y sonido */
 .marca{position:absolute;z-index:31;top:48px;left:12px;font-weight:900;font-size:1.0625rem;text-decoration:none;padding:12px 8px;color:var(--crema)}
 .marca i,.firma i{font-style:normal;font-size:.6em;vertical-align:super}
-.sonido{position:fixed;z-index:31;top:48px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:var(--noche);color:var(--oro);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease, color .2s ease, transform .15s ease}
-.sonido svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sonido .nota-off{display:none}
-.sonido[aria-pressed="false"] .nota-off{display:inline}
+.sonido{position:fixed;z-index:31;top:44px;right:12px;width:56px;height:56px;border-radius:50%;border:1px solid var(--oro);background:var(--noche);color:var(--oro);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease, color .2s ease, transform .15s ease}
+.sonido svg{display:block}
 .sonido:hover{background:var(--oro);color:var(--noche)}
 .sonido:active{transform:scale(.94)}
 .sonido:focus-visible,.marca:focus-visible,.boton:focus-visible,.vela:focus-visible,.firma:focus-visible{outline:3px solid var(--oro);outline-offset:3px;transition:none}
@@ -94,14 +103,11 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .cartel{width:100%;height:auto}
 .texto{position:relative;z-index:2;max-width:38rem;margin:-48px 16px 0;padding:24px 24px 28px;background:var(--pino);border:1px solid var(--oro);border-radius:16px;box-shadow:0 8px 0 var(--sombra)}
 @media (min-width:572px){.texto{margin:-48px auto 0}}
-.numero{display:inline-block;padding:4px 16px;margin-bottom:12px;border-radius:999px;background:var(--rojo);color:var(--crema);font-size:1rem;font-weight:800}
 .texto h2{font-size:var(--t-3);color:var(--crema);margin-bottom:16px}
 .frases{display:grid;gap:12px}
 .frase{font-size:var(--t-2);line-height:1.5;font-weight:600;color:var(--crema);text-wrap:pretty}
 .portada .texto{background:var(--noche)}
-.antetitulo{color:var(--oro);font-weight:800;margin-bottom:12px}
 .portada h1{font-size:var(--t-4);color:var(--crema);margin-bottom:20px}
-.pista{margin-top:16px;font-weight:600}
 .hora{display:none}
 .vela{display:none}
 
@@ -109,7 +115,7 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .final{position:relative;min-height:100svh;display:flex;align-items:flex-start;padding:120px 20px 96px;isolation:isolate;overflow:hidden}
 .final-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.55}
 .final-texto{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:38rem}
-.feliz{font-size:var(--t-5);color:var(--oro);line-height:.95;text-shadow:0 4px 0 var(--sombra)}
+.feliz{position:relative;font-size:var(--t-5);color:var(--oro);line-height:.95;text-shadow:0 3px 0 var(--oro-oscuro), 0 6px 0 var(--rojo)}
 .sigue{font-size:var(--t-2);font-weight:600;color:var(--crema);text-shadow:0 2px 0 var(--sombra)}
 .sigue span{display:block;font-weight:800;color:var(--oro)}
 .pie{display:flex;justify-content:center;padding:32px 16px 64px;background:var(--noche)}
@@ -124,11 +130,11 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .cine .escena{--pasos:3;height:calc((var(--pasos) + 1) * 85svh + 100svh);padding:0}
 .cine .pantalla{position:sticky;top:0;height:100svh;overflow:hidden}
 .cine .lienzo,.cine .final-fondo{display:none}
+.cine:not(.is-vivo) .texto,.cine:not(.is-vivo) .final-texto > *{opacity:1;transform:none}
 
 /* El texto vive dentro de la escena: sin caja, letra grande con sombra sólida */
 .cine .texto{position:absolute;left:20px;right:20px;bottom:calc(48px + env(safe-area-inset-bottom));margin:0;padding:0;background:none;border:0;box-shadow:none;max-width:none;transition:opacity .5s ease}
 .cine .con-texto .texto{opacity:1}
-.cine .numero{display:block;padding:0;margin-bottom:8px;background:none;color:var(--oro);font-size:1.0625rem;font-weight:800;text-shadow:0 2px 0 var(--sombra)}
 .cine .texto h2{font-size:clamp(2rem, 1.4rem + 2.6vw, 3.5rem);color:var(--crema);margin-bottom:16px;text-shadow:0 3px 0 var(--sombra)}
 .cine .frases{display:grid}
 .cine .frase{grid-area:1 / 1;font-size:clamp(1.3rem, 1.1rem + .9vw, 2rem);line-height:1.38;font-weight:700;color:var(--crema);text-shadow:0 2px 0 var(--sombra), 0 3px 12px var(--sombra)}
@@ -142,18 +148,15 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .is-vivo .portada.sale .texto{opacity:0}
 .is-vivo .hora{opacity:0;transform:scale(1.4)}
 .is-vivo .vela{opacity:0}
-.is-vivo .final-texto > *:not(.relumbre){opacity:0;transform:translateY(20px)}
 
 /* Si el script no llegó a correr, todo el texto se ve */
-.cine:not(.is-vivo) .texto,.cine:not(.is-vivo) .final-texto > *{opacity:1;transform:none}
 .cine:not(.is-vivo) .frase{grid-area:auto}
 .cine:not(.is-vivo) .frases{gap:8px}
 
 /* Portada: el título en el cielo, sobre la casa */
 .cine .portada .texto{top:104px;bottom:auto;opacity:1}
 .cine .portada h1{text-shadow:0 4px 0 var(--sombra)}
-.cine .portada .antetitulo,.cine .portada .pista{text-shadow:0 2px 0 var(--sombra)}
-.cine .portada .pista{font-size:1.125rem}
+
 
 /* La hora del apagón cae grande en el cielo */
 .cine .hora{display:block;position:absolute;z-index:2;left:20px;right:20px;top:112px;font-size:var(--t-4);color:var(--crema);text-shadow:0 4px 0 var(--sombra);transform-origin:left top;transition:opacity .3s ease, transform .5s cubic-bezier(.2,.9,.2,1)}
@@ -169,16 +172,7 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
 .vela svg .cirio{fill:var(--crema)}
 @keyframes late{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 
-/* Final: sobre la casa, sin marco */
-.cine .final{background:none;align-items:flex-end;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.cine .final-texto > *:not(.relumbre){transition:opacity .6s ease, transform .6s ease}
-.cine .final.prendido .final-texto > *:not(.relumbre){opacity:1;transform:none}
-.cine .final.prendido .sigue{transition-delay:.3s}
-.cine .final.prendido .compartir{transition-delay:.6s}
-.cine .relumbre{animation:late-b 1.2s ease-in-out infinite}
-.cine .final.prendido .relumbre{display:none}
 .cine .pie{position:relative;z-index:1}
-@keyframes late-b{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 
 /* Computador: la escena llena la pantalla; el texto a la izquierda, dentro de la noche */
 @media (min-width:960px){
@@ -195,10 +189,136 @@ html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
   .cine .portada h1{font-size:min(var(--t-4), 11svh)}
   .cine .vela{left:max(48px, calc((100% - 1280px) / 2));top:50%;transform:translateY(-50%);width:min(380px, 36vw);padding:28px 24px;font-size:1.375rem}
   .cine .pide-vela .vela{animation:late-d 1.2s ease-in-out infinite}
-  .cine .final{align-items:center;padding:96px max(48px, calc((100% - 1280px) / 2))}
 }
 @keyframes late-d{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.04)}}
 
+/* ---- v7: los controles también son Navidad ---- */
+/* Adornos de cada escena (reemplazan "Escena 1, 2...") */
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.3,1.6);opacity:0}}
+@keyframes corre{0%,49%{opacity:1}50%,100%{opacity:.45}}
+
+/* Destello al encender y al explotar el transformador */
+.destello{display:none}
+.cine .destello{display:block;position:fixed;inset:0;z-index:40;background:var(--crema);opacity:0;pointer-events:none}
+.cine .destello.frio{background:var(--b-azul-claro)}
+
+@keyframes onda-s{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes llama{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-6deg)}}
+@keyframes baila{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+/* Pista para bajar: una tira de bombillos que cae */
+
+/* Final: sobre la casa; al volver a encender, la guirnalda juega como las series de los 90 y cae escarcha */
+.is-vivo .final-texto > *:not(.relumbre){opacity:0;transform:translateY(20px)}
+.cine .final{background:none;align-items:flex-end;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.cine .final-texto > *:not(.relumbre){transition:opacity .6s ease, transform .6s ease}
+.cine .final.prendido .final-texto > *:not(.relumbre){opacity:1;transform:none}
+.cine .final.prendido .sigue{transition-delay:.3s}
+.cine .final.prendido .compartir{transition-delay:.6s}
+.cine .relumbre{animation:late-b 1.2s ease-in-out infinite}
+.cine .final.prendido .relumbre{display:none}
+@keyframes late-b{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* La guirnalda en "serie musical", como las de los noventa */
+.serie-1 .guirnalda i.on{animation:serie-a .7s steps(1,end) infinite}
+.serie-1 .guirnalda i.on:nth-child(odd){animation-delay:-.35s}
+.serie-2 .guirnalda i.on{animation:serie-b 1.2s steps(1,end) infinite}
+.serie-2 .guirnalda i.on:nth-child(4n+2){animation-delay:-.3s}
+.serie-2 .guirnalda i.on:nth-child(4n+3){animation-delay:-.6s}
+.serie-2 .guirnalda i.on:nth-child(4n){animation-delay:-.9s}
+.serie-3 .guirnalda i.on{animation:serie-a .45s steps(1,end) infinite}
+@keyframes serie-a{0%{opacity:1}50%{opacity:.2}}
+@keyframes serie-b{0%,24%{opacity:1}25%,100%{opacity:.2}}
+
+
+/* Música: una grabadora de casete de los 90; ondas para llamar, y al sonar giran los carretes y salen notas */
+.sonido .radio{overflow:visible;transform-origin:50% 100%}
+.sonido .asa{fill:none;stroke:var(--oro);stroke-width:2.5;stroke-linecap:round}
+.sonido .cuerpo{fill:var(--rojo);stroke:var(--oro);stroke-width:1.5}
+.sonido .parlante{fill:var(--noche);stroke:var(--oro);stroke-width:1.5}
+.sonido .cono{fill:var(--oro);transform-box:fill-box;transform-origin:center}
+.sonido .casete{fill:var(--crema)}
+.sonido .carrete{fill:none;stroke:var(--noche);stroke-width:1.2;transform-box:fill-box;transform-origin:center}
+.sonido .tecla{stroke:var(--oro);stroke-width:2;stroke-linecap:round}
+.sonido .notas{position:absolute;left:4px;top:-22px;width:40px;height:30px;overflow:visible;opacity:0;pointer-events:none}
+.sonido .nota{fill:var(--oro);stroke:var(--oro);stroke-width:2;stroke-linecap:round}
+.sonido path.nota{fill:none}
+.sonido:hover .cuerpo{fill:var(--b-rojo)}
+.sonido:hover{background:var(--noche-2)}
+.cine .sonido[aria-pressed="false"]::before,.cine .sonido[aria-pressed="false"]::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--oro);pointer-events:none;animation:onda-s 2s ease-out infinite}
+.cine .sonido[aria-pressed="false"]::after{animation-delay:-1s}
+.cine .sonido[aria-pressed="false"] .radio{animation:llama 2.4s ease-in-out infinite}
+.cine .sonido[aria-pressed="true"] .carrete{animation:gira 1.2s linear infinite}
+.cine .sonido[aria-pressed="true"] .cono{animation:late .5s ease-in-out infinite alternate}
+.cine .sonido[aria-pressed="true"] .notas{animation:notas 2.4s ease-out infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes late{to{transform:scale(1.35)}}
+@keyframes notas{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+/* Botones navideños: borde de bastón de caramelo que corre, moño dorado y acebo */
+.navidad{position:relative;overflow:visible;min-height:64px;padding:16px 32px;background:var(--pino);color:var(--crema);border:0;font-family:var(--n);font-weight:700;font-size:clamp(1.375rem, 1.2rem + .6vw, 1.625rem);line-height:1.1;letter-spacing:0;gap:12px;isolation:isolate}
+.navidad:hover{background:var(--noche-2);color:var(--crema)}
+.navidad .texto-boton{position:relative}
+.navidad .baston{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.navidad .baston rect{fill:none;stroke-width:6}
+.navidad .b-base{stroke:var(--nieve)}
+.navidad .b-raya{stroke:var(--b-rojo);stroke-dasharray:12 12}
+.navidad .mono{position:absolute;left:50%;top:-24px;width:56px;height:34px;margin-left:-28px;overflow:visible;pointer-events:none;transform-origin:50% 45%}
+.navidad .lazo,.navidad .cola{fill:var(--oro);stroke:var(--oro-oscuro);stroke-width:1.5;stroke-linejoin:round}
+.navidad .nudo{fill:var(--oro-oscuro)}
+.navidad .acebo{position:absolute;left:-14px;top:-18px;width:48px;height:34px;pointer-events:none}
+.acebo .hoja,.divisor .hoja,.cascabel .hoja{fill:var(--b-verde)}
+.acebo .baya,.divisor .baya,.cascabel .baya{fill:var(--b-rojo)}
+.encender{margin:28px 0 12px}
+.cine .navidad .b-raya{animation:caramelo .9s linear infinite}
+.cine .navidad:hover .b-raya,.cine .navidad:focus-visible .b-raya{animation-duration:.35s}
+.cine .navidad .mono{animation:mono 2.6s ease-in-out infinite}
+.cine .encender{animation:respira 2.2s ease-in-out infinite}
+.cine .navidad:active{animation:none;transform:scale(.95)}
+.cine .encender.abriendo .mono{animation:desata .3s ease-in forwards}
+@keyframes caramelo{to{stroke-dashoffset:-24}}
+@keyframes mono{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}60%{transform:rotate(0)}}
+@keyframes desata{to{transform:translateY(-16px) scale(1.4);opacity:0}}
+
+/* Aviso de deslizar: una cinta roja de regalo y un cascabel que baja */
+.pista{display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);margin:16px auto 0;padding:8px;color:var(--crema);text-decoration:none;min-height:44px}
+.pista .cinta{display:block;padding:8px 28px;background:var(--rojo);color:var(--crema);font-family:var(--n);font-weight:700;font-size:clamp(1.125rem, 1rem + .4vw, 1.3125rem);line-height:1.2;text-align:center;clip-path:polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%)}
+.pista:hover .cinta{background:var(--b-rojo)}
+.pista:focus-visible{outline:3px solid var(--oro);outline-offset:3px;transition:none}
+.pista .cascabel{overflow:visible;transform-origin:50% 0}
+.pista .campana{fill:var(--oro);stroke:var(--oro-oscuro);stroke-width:1.5}
+.pista .ranura{stroke:var(--oro-oscuro);stroke-width:2;stroke-linecap:round}
+.pista .badajo{fill:var(--oro-oscuro)}
+.cine .pista{position:absolute;z-index:3;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));margin:0;transform:translateX(-50%);transition:opacity .4s ease}
+.cine .pista .cascabel{animation:cascabel 1.6s ease-in-out infinite}
+.is-vivo .portada.sale .pista{opacity:0;pointer-events:none}
+@keyframes cascabel{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(6px) rotate(14deg)}50%{transform:translateY(10px) rotate(0)}75%{transform:translateY(6px) rotate(-14deg)}}
+
+/* Final: tarjetero sobre la casa, acebo en "Feliz Navidad" y WhatsApp que timbra */
+.cine .final-texto{position:relative;padding:32px 24px 28px;width:min(100%, 34rem)}
+.cine .final-texto::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;background:var(--velo);border:2px solid var(--oro);box-shadow:inset 0 0 0 6px var(--velo), inset 0 0 0 8px var(--rojo);opacity:0;transition:opacity .6s ease}
+.cine .final.prendido .final-texto::before{opacity:1}
+.final-texto{isolation:isolate}
+.feliz .acebo-feliz{position:absolute;left:-20px;top:-44px;width:60px;height:42px}
+.divisor{display:block;width:min(240px, 70%);height:24px;overflow:visible}
+.divisor .linea{fill:none;stroke:var(--oro);stroke-width:2;stroke-linecap:round}
+.compartir{gap:12px;padding:16px 28px}
+.compartir .b-base{stroke:var(--oro)}
+.compartir .b-raya{stroke:var(--nieve)}
+.compartir .wa{flex:none;overflow:visible}
+.compartir .globo{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.compartir .fono{fill:currentColor}
+.cine .final.prendido .compartir{animation:respira 2.2s ease-in-out .9s infinite}
+.cine .compartir .wa{animation:timbra 2.6s ease-in-out infinite}
+@keyframes timbra{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-16deg)}80%{transform:rotate(14deg)}86%{transform:rotate(-10deg)}92%{transform:rotate(6deg)}}
+
+@media (min-width:960px){
+  .cine .final{align-items:center;padding:96px max(48px, calc((100% - 1280px) / 2))}
+  .cine .pista{left:max(48px, calc((100% - 1280px) / 2));bottom:56px;transform:none;align-items:flex-start;padding:8px 0}
+  .cine .pista .cascabel{margin-left:24px}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .guirnalda i{animation:none}
+  .guirnalda i,.navidad,.navidad .b-raya,.navidad .mono,.sonido::before,.sonido::after,.sonido .radio,.encender,.compartir,.sonido .carrete,.sonido .cono,.sonido .notas,.pista .cascabel,.compartir .wa{animation:none}
 }

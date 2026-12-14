@@ -23,7 +23,7 @@
 <script>(function(r){r.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('cine')})(document.documentElement)</script>
 <link rel="preload" href="/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/navidad/cuadros/portada/00.webp" as="image">
-<link rel="stylesheet" href="/assets/navidad.css?v=32">
+<link rel="stylesheet" href="/assets/navidad.css?v=38">
 </head>
 <body>
 
@@ -35,10 +35,12 @@
 
 <a class="marca" href="/" aria-label="dtorh, ir al inicio">dtorh<i>™</i></a>
 <button class="sonido" type="button" hidden aria-pressed="false" aria-label="Poner la música">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="nota-off" d="M4 4l16 16"/></svg>
+  <svg class="radio" viewBox="0 0 48 38" width="40" height="32" aria-hidden="true"><path class="asa" d="M13 10V5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v5"/><rect class="cuerpo" x="1.5" y="10" width="45" height="26" rx="5"/><circle class="parlante" cx="11.5" cy="23" r="7"/><circle class="cono" cx="11.5" cy="23" r="2.6"/><circle class="parlante" cx="36.5" cy="23" r="7"/><circle class="cono" cx="36.5" cy="23" r="2.6"/><rect class="casete" x="19" y="16" width="10" height="9" rx="1.5"/><g class="carrete"><circle cx="22" cy="20.5" r="1.8"/><path d="M22 18.7v3.6M20.2 20.5h3.6"/></g><g class="carrete"><circle cx="26" cy="20.5" r="1.8"/><path d="M26 18.7v3.6M24.2 20.5h3.6"/></g><path class="tecla" d="M20 30h8"/></svg>
+  <svg class="notas" viewBox="0 0 40 30" aria-hidden="true"><path class="nota" d="M8 22V8l8-2v13"/><circle class="nota" cx="6" cy="22" r="2.5"/><circle class="nota" cx="14" cy="19" r="2.5"/><path class="nota n2" d="M30 18V6"/><circle class="nota n2" cx="28" cy="18" r="2.5"/><path class="nota n2" d="M30 6c3 1 5 3 4 6"/></svg>
 </button>
 <audio id="musica" src="/img/navidad/musica.m4a" preload="none" loop></audio>
 
+<div class="destello" aria-hidden="true"></div>
 <div class="escenario-fijo" aria-hidden="true"><canvas class="cine-lienzo"></canvas><canvas class="cine-nieve"></canvas></div>
 
 <main id="historia">
@@ -47,11 +49,10 @@
     <div class="pantalla">
       <div class="lienzo"><img class="cartel" src="/img/navidad/cuadros/portada/00.webp" width="540" height="960" alt="La casa de los Morales en Nochebuena, con bombillos de colores y la ventana encendida."></div>
       <div class="texto portada-texto">
-        <p class="antetitulo">Una historia de Navidad, parte 1</p>
         <h1 id="titulo">Cuando se apagó el mundo y nos volvimos a ver</h1>
-        <button class="boton encender" type="button" hidden>Encender la Navidad</button>
-        <p class="pista">Súbele el volumen y desliza hacia abajo</p>
+        <button class="boton navidad encender" type="button" hidden><svg class="baston" aria-hidden="true"><rect class="b-base" width="100%" height="100%" rx="30"/><rect class="b-raya" width="100%" height="100%" rx="30"/></svg><svg class="mono" viewBox="0 0 64 38" aria-hidden="true"><path class="cola" d="M29 18l-9 17 6-2 4 4 2-19z"/><path class="cola" d="M35 18l9 17-6-2-4 4-2-19z"/><path class="lazo" d="M32 17C22 2 5 4 7 14s19 7 25 3z"/><path class="lazo" d="M32 17c10-15 27-13 25-3s-19 7-25 3z"/><circle class="nudo" cx="32" cy="17" r="4.5"/></svg><svg class="acebo" viewBox="0 0 48 34" aria-hidden="true"><path class="hoja" d="M24 20C16 8 6 6 1 10c4 1 5 4 3 7 4-1 7 1 7 4 4-3 9-3 13-1z"/><path class="hoja" d="M24 20c8-12 18-14 23-10-4 1-5 4-3 7-4-1-7 1-7 4-4-3-9-3-13-1z"/><circle class="baya" cx="20" cy="22" r="4"/><circle class="baya" cx="28" cy="22" r="4"/><circle class="baya" cx="24" cy="27" r="4"/></svg><span class="texto-boton">Encender la Navidad</span></button>
       </div>
+      <a class="pista" href="#escena-1"><span class="cinta">Súbele el volumen y desliza hacia abajo</span><svg class="cascabel" viewBox="0 0 40 44" width="40" height="44" aria-hidden="true"><path class="hoja" d="M20 8C15 2 8 2 5 5c3 0 4 2 3 4 3-1 5 0 5 2 2-2 5-2 7-3z"/><path class="hoja" d="M20 8c5-6 12-6 15-3-3 0-4 2-3 4-3-1-5 0-5 2-2-2-5-2-7-3z"/><circle class="baya" cx="20" cy="9" r="3"/><path class="campana" d="M20 12c-7 0-10 6-10 12v6l-4 5h28l-4-5v-6c0-6-3-12-10-12z"/><path class="ranura" d="M12 29h16"/><circle class="badajo" cx="20" cy="38" r="3.5"/></svg></a>
     </div>
   </section>
 
@@ -59,7 +60,6 @@
     <div class="pantalla">
       <div class="lienzo"><img class="cartel" src="/img/navidad/escena-1-poster.jpg" width="540" height="960" loading="lazy" alt="Papá, mamá y Mateo en el sofá junto al árbol, cada uno mirando su pantalla."></div>
       <div class="texto">
-        <p class="numero">Escena 1</p>
         <h2 id="t1">Tres desconocidos bajo el mismo techo</h2>
         <div class="frases">
           <p class="frase">En casa de los Morales el árbol brillaba con fuerza, pero ellos parecían sombras.</p>
@@ -76,7 +76,6 @@
       <div class="lienzo"><img class="cartel" src="/img/navidad/cuadros/apagon/30.webp" width="540" height="960" loading="lazy" alt="Un transformador chispea y las luces del barrio se apagan de golpe."></div>
       <p class="hora" aria-hidden="true">24 de diciembre, 8:00 p. m.</p>
       <div class="texto">
-        <p class="numero">Escena 2</p>
         <h2 id="t2">El apocalipsis doméstico</h2>
         <div class="frases">
           <p class="frase">El 24 de diciembre a las 8:00 p. m., un transformador explotó y el barrio entero quedó a oscuras.</p>
@@ -107,7 +106,6 @@
     <div class="pantalla">
       <div class="lienzo"><img class="cartel" src="/img/navidad/escena-3-poster.jpg" width="540" height="960" loading="lazy" alt="En la cocina, papá bate crema y la harina le cae encima, Mateo sostiene una linterna con la barbilla y mamá se ríe mientras prueba la salsa."></div>
       <div class="texto">
-        <p class="numero">Escena 3</p>
         <h2 id="t3">La batalla en la cocina</h2>
         <div class="frases">
           <p class="frase">Sin Google ni domicilios, cocinar se volvió un deporte extremo.</p>
@@ -123,7 +121,6 @@
     <div class="pantalla">
       <div class="lienzo"><img class="cartel" src="/img/navidad/escena-4-poster.jpg" width="540" height="960" loading="lazy" alt="Los tres en la alfombra bajo una manta, a la luz de dos velas, mirando fotos viejas y riéndose juntos."></div>
       <div class="texto">
-        <p class="numero">Escena 4</p>
         <h2 id="t4">El álbum que no necesita batería</h2>
         <div class="frases">
           <p class="frase">Cuando se sentaron a comer en el suelo, iluminados apenas por dos velas, el bullicio del mundo desapareció.</p>
@@ -139,10 +136,11 @@
   <section class="final" id="final" aria-label="Final">
     <img class="final-fondo" src="/img/navidad/cuadros/portada/47.webp" width="540" height="960" loading="lazy" alt="">
     <div class="final-texto">
-      <button class="boton relumbre" type="button" hidden>Toca para volver a encender las luces</button>
-      <p class="feliz">Feliz Navidad</p>
+      <button class="boton navidad relumbre" type="button" hidden><svg class="baston" aria-hidden="true"><rect class="b-base" width="100%" height="100%" rx="30"/><rect class="b-raya" width="100%" height="100%" rx="30"/></svg><svg class="mono" viewBox="0 0 64 38" aria-hidden="true"><path class="cola" d="M29 18l-9 17 6-2 4 4 2-19z"/><path class="cola" d="M35 18l9 17-6-2-4 4-2-19z"/><path class="lazo" d="M32 17C22 2 5 4 7 14s19 7 25 3z"/><path class="lazo" d="M32 17c10-15 27-13 25-3s-19 7-25 3z"/><circle class="nudo" cx="32" cy="17" r="4.5"/></svg><span class="texto-boton">Toca para volver a encender las luces</span></button>
+      <p class="feliz"><svg class="acebo acebo-feliz" viewBox="0 0 48 34" aria-hidden="true"><path class="hoja" d="M24 20C16 8 6 6 1 10c4 1 5 4 3 7 4-1 7 1 7 4 4-3 9-3 13-1z"/><path class="hoja" d="M24 20c8-12 18-14 23-10-4 1-5 4-3 7-4-1-7 1-7 4-4-3-9-3-13-1z"/><circle class="baya" cx="20" cy="22" r="4"/><circle class="baya" cx="28" cy="22" r="4"/><circle class="baya" cx="24" cy="27" r="4"/></svg>Feliz Navidad</p>
+      <svg class="divisor" viewBox="0 0 240 24" aria-hidden="true"><path class="linea" d="M4 12h86M150 12h86"/><path class="hoja" d="M120 12c-8-9-20-10-26-6 4 1 5 4 4 6 4-1 7 0 8 3 4-3 9-4 14-3z"/><path class="hoja" d="M120 12c8-9 20-10 26-6-4 1-5 4-4 6-4-1-7 0-8 3-4-3-9-4-14-3z"/><circle class="baya" cx="116" cy="14" r="3.5"/><circle class="baya" cx="124" cy="14" r="3.5"/><circle class="baya" cx="120" cy="18.5" r="3.5"/></svg>
       <p class="sigue">La noche terminó, pero algo despertó en esa sala… <span>Continúa en Año Nuevo.</span></p>
-      <a class="boton compartir" href="https://wa.me/?text=Cuando%20se%20apag%C3%B3%20el%20mundo%20y%20nos%20volvimos%20a%20ver.%20Una%20historia%20de%20Navidad%3A%20https%3A%2F%2Fdtorh.click%2Fnavidad%2F" rel="noopener">Compartir por WhatsApp</a>
+      <a class="boton navidad compartir" href="https://wa.me/?text=Cuando%20se%20apag%C3%B3%20el%20mundo%20y%20nos%20volvimos%20a%20ver.%20Una%20historia%20de%20Navidad%3A%20https%3A%2F%2Fdtorh.click%2Fnavidad%2F" rel="noopener"><svg class="baston" aria-hidden="true"><rect class="b-base" width="100%" height="100%" rx="30"/><rect class="b-raya" width="100%" height="100%" rx="30"/></svg><svg class="wa" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="globo" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path class="fono" d="M8.6 7.4c.3-.5.6-.5.9-.5h.7c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.9 1.6 2.1 2.7 3.7 3.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.6 0 .8-.3 1.6-1 2-.8.5-1.8.6-2.9.2-3.1-1.1-5.3-3.4-6.4-6.4-.4-1.2-.3-2.4.2-3.5z"/></svg><span class="texto-boton">Compartir por WhatsApp</span></a>
     </div>
   </section>
 
@@ -154,7 +152,6 @@
 
 <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger-3.15.1.min.js" defer></script>
-<script src="/assets/lenis.min.js" defer></script>
-<script src="/assets/navidad.js?v=32" defer></script>
+<script src="/assets/navidad.js?v=38" defer></script>
 </body>
 </html>
