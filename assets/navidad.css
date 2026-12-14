@@ -1,0 +1,204 @@
+/* Hallmark · reviewer only (dtorh method: web-impacto-dtorh) · custom direction: Nochebuena de barrio (noche azul, verde pino, rojo y oro, bombillos de colores) · genre playful · signature: la guirnalda de bombillos que la persona enciende, que tiembla y se apaga con el apagón y que vuelve a encender con sus dedos al final */
+/* critique: one full-screen stage for the whole story; each Flow scene is a film strip driven by the finger and dissolves into the next; on wide screens the portrait frame melts into a soft copy of itself, so there is no frame; David's exact sentences sit inside the scene, word by word, never in a box; snow falls over every scene and reacts to the scroll */
+/* waive 58: the h1 is the story title David wrote, kept word for word · waive 26b: no disabled controls on the page */
+
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-variable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+
+:root{
+  --noche:#0b1420;
+  --noche-2:#122233;
+  --pino:#123528;
+  --pino-borde:#2c5a45;
+  --rojo:#c33a2f;
+  --oro:#e6b85c;
+  --crema:#f7eedb;
+  --sombra:#05090f;
+  --b-rojo:#e5483d;
+  --b-verde:#43b065;
+  --b-oro:#f4c74f;
+  --b-azul:#4a86dd;
+  --b-apagado:#2b3542;
+  --cable:#1d2a22;
+  --f:"Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --t-1:clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --t-2:clamp(1.1875rem, 1.08rem + .5vw, 1.5rem);
+  --t-3:clamp(1.9rem, 1.4rem + 2.4vw, 3.25rem);
+  --t-4:clamp(2.4rem, 1.6rem + 4.4vw, 5rem);
+  --t-5:clamp(3.4rem, 1.8rem + 8vw, 8.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{overflow-x:clip}
+html{background:var(--noche);color-scheme:dark}
+body{margin:0;background:var(--noche);color:var(--crema);font-family:var(--f);font-size:var(--t-1);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,.feliz,.hora{font-family:var(--f);font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0}
+
+/* La guirnalda */
+.guirnalda{position:fixed;z-index:30;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-around;padding:0 8px;pointer-events:none}
+.guirnalda::before{content:"";position:absolute;left:0;right:0;top:-14px;height:28px;border-bottom:2px solid var(--cable);border-radius:0 0 50% 50% / 0 0 100% 100%}
+.guirnalda i{position:relative;width:12px;height:17px;margin-top:8px;border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;background:var(--b-apagado);transition:background-color .2s ease}
+.guirnalda i::before{content:"";position:absolute;left:3px;top:-5px;width:6px;height:6px;border-radius:1px;background:var(--cable)}
+.guirnalda i::after{content:"";position:absolute;left:3px;top:4px;width:3px;height:5px;border-radius:2px;background:var(--crema);opacity:0}
+.guirnalda i:nth-child(4n+2){margin-top:12px}
+.guirnalda i:nth-child(4n+3){margin-top:16px}
+.guirnalda i:nth-child(4n){margin-top:12px}
+.guirnalda i:nth-child(n+13){display:none}
+.guirnalda i.on{background:var(--b-rojo)}
+.guirnalda i.on:nth-child(4n+2){background:var(--b-verde)}
+.guirnalda i.on:nth-child(4n+3){background:var(--b-oro)}
+.guirnalda i.on:nth-child(4n){background:var(--b-azul)}
+.guirnalda i.on::after{opacity:.55}
+html:not(.cine) .guirnalda i{background:var(--b-rojo)}
+html:not(.cine) .guirnalda i:nth-child(4n+2){background:var(--b-verde)}
+html:not(.cine) .guirnalda i:nth-child(4n+3){background:var(--b-oro)}
+html:not(.cine) .guirnalda i:nth-child(4n){background:var(--b-azul)}
+.cine .guirnalda i.on{animation:titila 2.6s steps(1,end) infinite}
+.cine .guirnalda i.on:nth-child(3n+1){animation-delay:-.9s}
+.cine .guirnalda i.on:nth-child(3n+2){animation-delay:-1.7s}
+@keyframes titila{0%,100%{opacity:1}50%{opacity:.6}}
+.tiembla .guirnalda i.on{animation:tiembla .16s steps(1,end) infinite}
+.tiembla .guirnalda i.on:nth-child(odd){animation-duration:.23s}
+@keyframes tiembla{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* Barra de avance: inicio, escena 1, 2, 3 y 4 */
+.avance{display:none}
+.cine .avance{position:fixed;z-index:30;left:16px;right:16px;bottom:max(12px, env(safe-area-inset-bottom));display:flex;gap:8px;pointer-events:none}
+.avance span{flex:1;height:4px;border-radius:2px;background:var(--noche-2);overflow:hidden;position:relative}
+.avance span::after{content:"";position:absolute;inset:0;background:var(--oro);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* Marca y sonido */
+.marca{position:absolute;z-index:31;top:48px;left:12px;font-weight:900;font-size:1.0625rem;text-decoration:none;padding:12px 8px;color:var(--crema)}
+.marca i,.firma i{font-style:normal;font-size:.6em;vertical-align:super}
+.sonido{position:fixed;z-index:31;top:48px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:var(--noche);color:var(--oro);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease, color .2s ease, transform .15s ease}
+.sonido svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sonido .nota-off{display:none}
+.sonido[aria-pressed="false"] .nota-off{display:inline}
+.sonido:hover{background:var(--oro);color:var(--noche)}
+.sonido:active{transform:scale(.94)}
+.sonido:focus-visible,.marca:focus-visible,.boton:focus-visible,.vela:focus-visible,.firma:focus-visible{outline:3px solid var(--oro);outline-offset:3px;transition:none}
+
+/* Botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 28px;border-radius:999px;background:var(--oro);color:var(--noche);font-family:var(--f);font-size:var(--t-2);font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s ease, transform .15s ease}
+.boton:hover{background:var(--crema)}
+.boton:active{transform:scale(.96)}
+
+/* Escenas sin cine (sin JavaScript o con "reducir movimiento"): imagen y texto completo */
+.escena{position:relative;padding:0 0 56px}
+.pantalla{position:relative}
+.lienzo{position:relative;max-width:540px;margin:0 auto;background:var(--noche-2)}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%}
+.cartel{width:100%;height:auto}
+.texto{position:relative;z-index:2;max-width:38rem;margin:-48px 16px 0;padding:24px 24px 28px;background:var(--pino);border:1px solid var(--oro);border-radius:16px;box-shadow:0 8px 0 var(--sombra)}
+@media (min-width:572px){.texto{margin:-48px auto 0}}
+.numero{display:inline-block;padding:4px 16px;margin-bottom:12px;border-radius:999px;background:var(--rojo);color:var(--crema);font-size:1rem;font-weight:800}
+.texto h2{font-size:var(--t-3);color:var(--crema);margin-bottom:16px}
+.frases{display:grid;gap:12px}
+.frase{font-size:var(--t-2);line-height:1.5;font-weight:600;color:var(--crema);text-wrap:pretty}
+.portada .texto{background:var(--noche)}
+.antetitulo{color:var(--oro);font-weight:800;margin-bottom:12px}
+.portada h1{font-size:var(--t-4);color:var(--crema);margin-bottom:20px}
+.pista{margin-top:16px;font-weight:600}
+.hora{display:none}
+.vela{display:none}
+
+/* Final */
+.final{position:relative;min-height:100svh;display:flex;align-items:flex-start;padding:120px 20px 96px;isolation:isolate;overflow:hidden}
+.final-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.55}
+.final-texto{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:38rem}
+.feliz{font-size:var(--t-5);color:var(--oro);line-height:.95;text-shadow:0 4px 0 var(--sombra)}
+.sigue{font-size:var(--t-2);font-weight:600;color:var(--crema);text-shadow:0 2px 0 var(--sombra)}
+.sigue span{display:block;font-weight:800;color:var(--oro)}
+.pie{display:flex;justify-content:center;padding:32px 16px 64px;background:var(--noche)}
+.firma{font-weight:900;font-size:1.25rem;text-decoration:none;padding:12px}
+
+
+/* ===== Cine: un solo escenario a pantalla completa; las escenas se funden una en otra ===== */
+.escenario-fijo{display:none}
+.cine .escenario-fijo{display:block;position:fixed;inset:0;z-index:0;background:var(--noche)}
+.escenario-fijo canvas{position:absolute;inset:0;width:100%;height:100%}
+.cine main{position:relative;z-index:1}
+.cine .escena{--pasos:3;height:calc((var(--pasos) + 1) * 85svh + 100svh);padding:0}
+.cine .pantalla{position:sticky;top:0;height:100svh;overflow:hidden}
+.cine .lienzo,.cine .final-fondo{display:none}
+
+/* El texto vive dentro de la escena: sin caja, letra grande con sombra sólida */
+.cine .texto{position:absolute;left:20px;right:20px;bottom:calc(48px + env(safe-area-inset-bottom));margin:0;padding:0;background:none;border:0;box-shadow:none;max-width:none;transition:opacity .5s ease}
+.cine .con-texto .texto{opacity:1}
+.cine .numero{display:block;padding:0;margin-bottom:8px;background:none;color:var(--oro);font-size:1.0625rem;font-weight:800;text-shadow:0 2px 0 var(--sombra)}
+.cine .texto h2{font-size:clamp(2rem, 1.4rem + 2.6vw, 3.5rem);color:var(--crema);margin-bottom:16px;text-shadow:0 3px 0 var(--sombra)}
+.cine .frases{display:grid}
+.cine .frase{grid-area:1 / 1;font-size:clamp(1.3rem, 1.1rem + .9vw, 2rem);line-height:1.38;font-weight:700;color:var(--crema);text-shadow:0 2px 0 var(--sombra), 0 3px 12px var(--sombra)}
+.cine .frase .p{display:inline-block;transition:opacity .45s ease, transform .45s ease;transition-delay:calc(var(--i) * 40ms)}
+.cine .frase.actual .p{opacity:1;transform:none}
+@media (min-width:600px) and (max-width:959px){.cine .escena .texto{max-width:36rem;bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* Estados ocultos: solo cuando navidad.js ya corrió (.is-vivo) */
+.is-vivo .texto{opacity:0}
+.is-vivo .frase .p{opacity:0;transform:translateY(.5em)}
+.is-vivo .portada.sale .texto{opacity:0}
+.is-vivo .hora{opacity:0;transform:scale(1.4)}
+.is-vivo .vela{opacity:0}
+.is-vivo .final-texto > *:not(.relumbre){opacity:0;transform:translateY(20px)}
+
+/* Si el script no llegó a correr, todo el texto se ve */
+.cine:not(.is-vivo) .texto,.cine:not(.is-vivo) .final-texto > *{opacity:1;transform:none}
+.cine:not(.is-vivo) .frase{grid-area:auto}
+.cine:not(.is-vivo) .frases{gap:8px}
+
+/* Portada: el título en el cielo, sobre la casa */
+.cine .portada .texto{top:104px;bottom:auto;opacity:1}
+.cine .portada h1{text-shadow:0 4px 0 var(--sombra)}
+.cine .portada .antetitulo,.cine .portada .pista{text-shadow:0 2px 0 var(--sombra)}
+.cine .portada .pista{font-size:1.125rem}
+
+/* La hora del apagón cae grande en el cielo */
+.cine .hora{display:block;position:absolute;z-index:2;left:20px;right:20px;top:112px;font-size:var(--t-4);color:var(--crema);text-shadow:0 4px 0 var(--sombra);transform-origin:left top;transition:opacity .3s ease, transform .5s cubic-bezier(.2,.9,.2,1)}
+.cine .apagon.golpe .hora{opacity:1;transform:none}
+
+/* La vela */
+.cine .vela{position:absolute;z-index:3;left:50%;top:30svh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:min(260px, 80vw);padding:20px;border-radius:20px;border:2px solid var(--oro);background:var(--noche);color:var(--crema);font-family:var(--f);font-size:1.125rem;font-weight:800;text-align:center;cursor:pointer;pointer-events:none;transition:opacity .35s ease, background-color .2s ease}
+.cine .pide-vela .vela{opacity:1;pointer-events:auto;animation:late 1.2s ease-in-out infinite}
+.is-vivo .encendida .vela{opacity:0;pointer-events:none;animation:none}
+.vela:hover{background:var(--noche-2)}
+.vela svg .llama{fill:var(--b-oro)}
+.vela svg .mecha{stroke:var(--crema);stroke-width:2}
+.vela svg .cirio{fill:var(--crema)}
+@keyframes late{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+
+/* Final: sobre la casa, sin marco */
+.cine .final{background:none;align-items:flex-end;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.cine .final-texto > *:not(.relumbre){transition:opacity .6s ease, transform .6s ease}
+.cine .final.prendido .final-texto > *:not(.relumbre){opacity:1;transform:none}
+.cine .final.prendido .sigue{transition-delay:.3s}
+.cine .final.prendido .compartir{transition-delay:.6s}
+.cine .relumbre{animation:late-b 1.2s ease-in-out infinite}
+.cine .final.prendido .relumbre{display:none}
+.cine .pie{position:relative;z-index:1}
+@keyframes late-b{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* Computador: la escena llena la pantalla; el texto a la izquierda, dentro de la noche */
+@media (min-width:960px){
+  .guirnalda{height:52px}
+  .guirnalda i{width:14px;height:20px}
+  .guirnalda i:nth-child(n+13){display:block}
+  .marca{left:24px;top:52px}
+  .sonido{right:24px;top:56px}
+  .cine .avance{left:max(32px, calc((100% - 1180px) / 2));right:max(32px, calc((100% - 1180px) / 2))}
+  .cine .texto{left:max(48px, calc((100% - 1280px) / 2));right:auto;width:min(34rem, 40vw);bottom:auto;top:50%;transform:translateY(-50%)}
+  .cine .portada .texto{top:50%;width:min(46rem, 48vw)}
+  .cine .hora{left:max(48px, calc((100% - 1280px) / 2));right:auto;width:min(60rem, 60vw);top:14svh;font-size:min(var(--t-4), 9svh)}
+  .cine .apagon .texto{top:auto;bottom:9svh;transform:none}
+  .cine .portada h1{font-size:min(var(--t-4), 11svh)}
+  .cine .vela{left:max(48px, calc((100% - 1280px) / 2));top:50%;transform:translateY(-50%);width:min(380px, 36vw);padding:28px 24px;font-size:1.375rem}
+  .cine .pide-vela .vela{animation:late-d 1.2s ease-in-out infinite}
+  .cine .final{align-items:center;padding:96px max(48px, calc((100% - 1280px) / 2))}
+}
+@keyframes late-d{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.04)}}
+
+@media (prefers-reduced-motion:reduce){
+  .guirnalda i{animation:none}
+}

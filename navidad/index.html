@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuando se apagó el mundo y nos volvimos a ver · Una historia de Navidad</title>
+<meta name="description" content="El 24 de diciembre a las 8:00 p. m. se fue la luz en casa de los Morales. Una historia de Navidad en cuatro escenas.">
+<meta property="og:title" content="Cuando se apagó el mundo y nos volvimos a ver">
+<meta property="og:description" content="Una historia de Navidad en cuatro escenas. Súbele el volumen y ábrela con calma.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dtorh.click/navidad/">
+<meta property="og:site_name" content="dtorh™">
+<meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://dtorh.click/img/navidad/og-navidad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La casa de los Morales de noche, llena de bombillos de colores, con la ventana encendida">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1420">
+<link rel="canonical" href="https://dtorh.click/navidad/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(r){r.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('cine')})(document.documentElement)</script>
+<link rel="preload" href="/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/navidad/cuadros/portada/00.webp" as="image">
+<link rel="stylesheet" href="/assets/navidad.css?v=32">
+</head>
+<body>
+
+<div class="guirnalda" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="avance" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<a class="marca" href="/" aria-label="dtorh, ir al inicio">dtorh<i>™</i></a>
+<button class="sonido" type="button" hidden aria-pressed="false" aria-label="Poner la música">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="nota-off" d="M4 4l16 16"/></svg>
+</button>
+<audio id="musica" src="/img/navidad/musica.m4a" preload="none" loop></audio>
+
+<div class="escenario-fijo" aria-hidden="true"><canvas class="cine-lienzo"></canvas><canvas class="cine-nieve"></canvas></div>
+
+<main id="historia">
+
+  <section class="escena portada" id="portada" data-cuadros="portada" data-pasos="2" aria-labelledby="titulo">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/cuadros/portada/00.webp" width="540" height="960" alt="La casa de los Morales en Nochebuena, con bombillos de colores y la ventana encendida."></div>
+      <div class="texto portada-texto">
+        <p class="antetitulo">Una historia de Navidad, parte 1</p>
+        <h1 id="titulo">Cuando se apagó el mundo y nos volvimos a ver</h1>
+        <button class="boton encender" type="button" hidden>Encender la Navidad</button>
+        <p class="pista">Súbele el volumen y desliza hacia abajo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="escena-1" data-cuadros="escena-1" data-pasos="4" aria-labelledby="t1">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/escena-1-poster.jpg" width="540" height="960" loading="lazy" alt="Papá, mamá y Mateo en el sofá junto al árbol, cada uno mirando su pantalla."></div>
+      <div class="texto">
+        <p class="numero">Escena 1</p>
+        <h2 id="t1">Tres desconocidos bajo el mismo techo</h2>
+        <div class="frases">
+          <p class="frase">En casa de los Morales el árbol brillaba con fuerza, pero ellos parecían sombras.</p>
+          <p class="frase">Estaban a dos metros de distancia y a años luz de encontrarse:</p>
+          <p class="frase">papá contestando correos a escondidas, mamá perdida en pantallas ajenas y Mateo librando batallas en su Nintendo.</p>
+          <p class="frase">Se querían mucho, sí… pero hacía tiempo que no se miraban de verdad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena apagon" id="apagon" data-cuadros="apagon" data-pasos="2" aria-labelledby="t2">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/cuadros/apagon/30.webp" width="540" height="960" loading="lazy" alt="Un transformador chispea y las luces del barrio se apagan de golpe."></div>
+      <p class="hora" aria-hidden="true">24 de diciembre, 8:00 p. m.</p>
+      <div class="texto">
+        <p class="numero">Escena 2</p>
+        <h2 id="t2">El apocalipsis doméstico</h2>
+        <div class="frases">
+          <p class="frase">El 24 de diciembre a las 8:00 p. m., un transformador explotó y el barrio entero quedó a oscuras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena oscuro" id="escena-2" data-cuadros="escena-2" data-pasos="5" data-vela="14" aria-label="Escena 2, continuación">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/cuadros/escena-2/30.webp" width="540" height="960" loading="lazy" alt="La sala a oscuras: papá alza el teléfono buscando señal; luego se enciende una vela y la luz cálida llena la sala."></div>
+      <button class="vela" type="button" hidden>
+        <svg viewBox="0 0 48 64" width="44" height="58" aria-hidden="true"><path class="llama" d="M24 6c6 9 9 15 9 21a9 9 0 0 1-18 0c0-6 3-12 9-21z"/><path class="mecha" d="M24 36v8"/><rect class="cirio" x="15" y="44" width="18" height="18" rx="3"/></svg>
+        <span>Toca la vela para que vuelva la luz</span>
+      </button>
+      <div class="texto">
+        <div class="frases">
+          <p class="frase">No fue un apagón; fue una crisis existencial.</p>
+          <p class="frase">Papá agitaba el teléfono en el aire buscando señal como si fuera una varita mágica,</p>
+          <p class="frase">mamá entró en pánico porque la receta del pavo estaba en una pestaña cerrada</p>
+          <p class="frase">y Mateo miraba su Switch apagada como si hubiera perdido un duelo de honor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="escena-3" data-cuadros="escena-3" data-pasos="4" aria-labelledby="t3">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/escena-3-poster.jpg" width="540" height="960" loading="lazy" alt="En la cocina, papá bate crema y la harina le cae encima, Mateo sostiene una linterna con la barbilla y mamá se ríe mientras prueba la salsa."></div>
+      <div class="texto">
+        <p class="numero">Escena 3</p>
+        <h2 id="t3">La batalla en la cocina</h2>
+        <div class="frases">
+          <p class="frase">Sin Google ni domicilios, cocinar se volvió un deporte extremo.</p>
+          <p class="frase">Papá intentó montar crema a mano y terminó con el brazo acalambrado y la camisa nevada;</p>
+          <p class="frase">Mateo actuó como ingeniero de iluminación sosteniendo una linterna con la barbilla mientras rescataba las galletas quemadas;</p>
+          <p class="frase">y mamá, entre ataque y ataque de risa, inventó una salsa secreta que nadie sabrá repetir jamás.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="escena-4" data-cuadros="escena-4" data-pasos="5" aria-labelledby="t4">
+    <div class="pantalla">
+      <div class="lienzo"><img class="cartel" src="/img/navidad/escena-4-poster.jpg" width="540" height="960" loading="lazy" alt="Los tres en la alfombra bajo una manta, a la luz de dos velas, mirando fotos viejas y riéndose juntos."></div>
+      <div class="texto">
+        <p class="numero">Escena 4</p>
+        <h2 id="t4">El álbum que no necesita batería</h2>
+        <div class="frases">
+          <p class="frase">Cuando se sentaron a comer en el suelo, iluminados apenas por dos velas, el bullicio del mundo desapareció.</p>
+          <p class="frase">Empezaron a recordar las Navidades de antes:</p>
+          <p class="frase">cuando Mateo cabía en el regazo de ambos,</p>
+          <p class="frase">cuando no hacían falta filtros para guardar un recuerdo</p>
+          <p class="frase">y cuando una sola mirada bastaba para entenderse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="final" aria-label="Final">
+    <img class="final-fondo" src="/img/navidad/cuadros/portada/47.webp" width="540" height="960" loading="lazy" alt="">
+    <div class="final-texto">
+      <button class="boton relumbre" type="button" hidden>Toca para volver a encender las luces</button>
+      <p class="feliz">Feliz Navidad</p>
+      <p class="sigue">La noche terminó, pero algo despertó en esa sala… <span>Continúa en Año Nuevo.</span></p>
+      <a class="boton compartir" href="https://wa.me/?text=Cuando%20se%20apag%C3%B3%20el%20mundo%20y%20nos%20volvimos%20a%20ver.%20Una%20historia%20de%20Navidad%3A%20https%3A%2F%2Fdtorh.click%2Fnavidad%2F" rel="noopener">Compartir por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <a class="firma" href="/">dtorh<i>™</i></a>
+</footer>
+
+<script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger-3.15.1.min.js" defer></script>
+<script src="/assets/lenis.min.js" defer></script>
+<script src="/assets/navidad.js?v=30" defer></script>
+</body>
+</html>
