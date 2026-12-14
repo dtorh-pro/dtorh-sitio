@@ -94,12 +94,16 @@
     var b = { imgs:[], pedido:false };
     b.cargar = function(){
       if (b.pedido) return; b.pedido = true;
-      for (var i = 0; i < N; i++){
+      // Primero cuadros salteados (0, 24, 47, 12, 36...) para que cualquier punto tenga uno cercano pronto
+      var orden = [], visto = {};
+      [24, 12, 6, 3, 1].forEach(function(paso){ for (var q = 0; q < N; q += paso) if (!visto[q]){ visto[q] = 1; orden.push(q); } });
+      if (!visto[N - 1]) orden.splice(1, 0, N - 1);
+      orden.forEach(function(i){
         var im = new Image(); im.decoding = 'async';
         im.onload = function(){ sucio = true; };
         im.src = '/img/navidad/cuadros/' + nombre + '/' + (i < 10 ? '0' : '') + i + '.webp';
         b.imgs[i] = im;
-      }
+      });
     };
     b.cuadro = function(f){
       for (var d = 0; d < N; d++){
