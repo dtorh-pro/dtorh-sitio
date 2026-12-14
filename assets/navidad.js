@@ -180,7 +180,17 @@
       // Celular y tableta: la escena llena la pantalla como antes, pero nunca recorta más de un 5 % por lado
       var es1 = Math.max(cw / iw, Math.min(ch / ih, cw / iw * 1.12)), w1 = Math.round(iw * es1), h1 = Math.round(ih * es1);
       var x1 = Math.round((cw - w1) / 2), y1 = Math.round((ch - h1) * .45);
-      if (h1 < ch){ ambiente(im, cw, ch); ctx.drawImage(fundida(im, w1, h1, true), x1, y1); }
+      // En el final, la ventana de la familia sube para que el texto quede debajo y no encima
+      if (e.fijo) y1 = Math.round(Math.min(y1, ch * .02 - h1 * .18));
+      // Primero la escena: cuando entra el texto, la imagen sube lo justo para que las frases
+      // queden debajo de los personajes y no encima (nunca más de un 18 % de la imagen)
+      if (!e.fijo && e.id !== 'portada' && lectura > .01){
+        var tx = e.texto || (e.texto = e.sec.querySelector('.texto'));
+        var zona = tx ? (tx.offsetHeight + 72) * dpr : 0;
+        var sube = Math.min(h1 * .18, Math.max(0, y1 + h1 - (ch - zona)));
+        y1 = Math.round(y1 - sube * lectura);
+      }
+      if (h1 < ch || y1 + h1 < ch){ ambiente(im, cw, ch); ctx.drawImage(fundida(im, w1, h1, true), x1, y1); }
       else ctx.drawImage(im, x1, y1, w1, h1);
       e.mapa = { x:x1, y:y1, w:w1, h:h1 };
     } else {
@@ -198,9 +208,10 @@
     if (fuerza <= .01) return;
     var cw = lienzo.width, ch = lienzo.height, g;
     if (cw / ch < .82){
-      g = ctx.createLinearGradient(0, ch * .42, 0, ch);
-      g.addColorStop(0, 'rgba(6,12,9,0)'); g.addColorStop(.5, 'rgba(6,12,9,' + (.7 * fuerza) + ')'); g.addColorStop(1, 'rgba(6,12,9,' + (.9 * fuerza) + ')');
-      ctx.fillStyle = g; ctx.fillRect(0, ch * .42, cw, ch * .58);
+      // Sombra solo donde va el texto, abajo; la escena queda con su luz
+      g = ctx.createLinearGradient(0, ch * .6, 0, ch);
+      g.addColorStop(0, 'rgba(6,12,9,0)'); g.addColorStop(.45, 'rgba(6,12,9,' + (.55 * fuerza) + ')'); g.addColorStop(1, 'rgba(6,12,9,' + (.85 * fuerza) + ')');
+      ctx.fillStyle = g; ctx.fillRect(0, ch * .6, cw, ch * .4);
     } else {
       g = ctx.createLinearGradient(0, 0, cw * .55, 0);
       g.addColorStop(0, 'rgba(6,12,9,' + (.75 * fuerza) + ')'); g.addColorStop(1, 'rgba(6,12,9,0)');
@@ -218,7 +229,8 @@
     if (i !== activo.i || alfa !== activo.alfa){ activo.i = i; activo.alfa = alfa; sucio = true; }
     for (var j = Math.max(0, i - 1); j <= Math.min(escenas.length - 1, i + 2); j++) escenas[j].banco.cargar();
     var a = escenas[i];
-    lecturaMeta = (a.conTexto || a.fijo || a.id === 'portada') ? 1 : 0;
+    // En el final, primero la escena sola; la sombra para leer llega cuando aparece el texto
+    lecturaMeta = (a.conTexto || (a.fijo && final && final.classList.contains('prendido')) || a.id === 'portada') ? 1 : 0;
   }
 
   function dibujar(){
@@ -268,6 +280,11 @@
         estado.apagonCuadro = f; guirnalda();
       } else if (velaEn !== null){
         var enVela = k >= pasos;
+        if (vela.lista && !enVela && p < 1){
+          // De regreso: la escena vuelve a la oscuridad y la vela se puede prender otra vez
+          if (vela.tw) vela.tw.kill();
+          vela.lista = false; vela.f = velaEn; sec.classList.remove('encendida');
+        }
         conTexto = k >= 1 && !enVela;
         sec.classList.toggle('pide-vela', enVela && !vela.lista);
         frases.forEach(function(fr, i){ fr.classList.toggle('actual', i === Math.min(k - 1, frases.length - 1)); });
@@ -290,7 +307,7 @@
       var prender = function(){
         if (vela.lista) return;
         vela.lista = true; sec.classList.add('encendida'); sec.classList.remove('pide-vela');
-        gsap.to(vela, { f:N - 1, duration:3.2, ease:'power1.inOut', onUpdate:function(){ aplicar(progreso[id] || 0); } });
+        vela.tw = gsap.to(vela, { f:N - 1, duration:3.2, ease:'power1.inOut', onUpdate:function(){ aplicar(progreso[id] || 0); } });
       };
       boton.addEventListener('click', prender);
       e.prender = prender;
@@ -299,8 +316,7 @@
     ScrollTrigger.create({
       trigger:sec, start:'top top', end:'bottom bottom',
       onUpdate:function(t){ aplicar(t.progress); },
-      onLeave:function(){ if (e.prender) e.prender(); },
-      snap:{ snapTo:puntos, directional:true, duration:{ min:.3, max:.8 }, delay:tactil ? .06 : .14, ease:'power2.inOut', inertia:false }
+      onLeave:function(){ if (e.prender) e.prender(); }
     });
   });
 
@@ -312,7 +328,12 @@
       var y0 = e.sec.offsetTop, rango = e.sec.offsetHeight - H;
       e.puntos.forEach(function(p){ ys.push(Math.round(y0 + p * rango)); });
     });
-    if (final) ys.push(final.offsetTop);
+    if (final){
+      ys.push(final.offsetTop);
+      // Si el final es más alto que la pantalla, su parte de abajo también es una parada
+      var fondo = ScrollTrigger.maxScroll(window);
+      if (fondo > final.offsetTop + 24) ys.push(fondo);
+    }
     return ys.filter(function(y, i){ return i === 0 || Math.abs(y - ys[i - 1]) > 4; });
   }
   document.addEventListener('keydown', function(ev){
@@ -431,7 +452,53 @@
     }
     pintarChispas();
   }
-  ScrollTrigger.create({ start:0, end:'max', onUpdate:function(t){ vel = Math.max(-1, Math.min(1, t.getVelocity() / 3000)); calcularActivo(); } });
+  // Un solo imán para toda la historia: hacia abajo va a la frase siguiente, hacia arriba a la anterior,
+  // y nunca deja la pantalla entre dos escenas ni después del final.
+  var volver = document.querySelector('.volver'), relojVolver = null;
+  function mostrarVolver(si){
+    if (!volver) return;
+    volver.classList.toggle('ver', si);
+    clearTimeout(relojVolver);
+    if (si) relojVolver = setTimeout(function(){ volver.classList.remove('ver'); }, 3500);
+  }
+  ScrollTrigger.create({
+    start:0, end:'max',
+    onUpdate:function(t){
+      vel = Math.max(-1, Math.min(1, t.getVelocity() / 3000)); calcularActivo();
+      var y = window.scrollY;
+      if (t.direction < 0 && y > H * 1.2 && (!final || y < final.offsetTop - H * .5)) mostrarVolver(true);
+      else if (t.direction > 0 || y < H * .6) mostrarVolver(false);
+    },
+    snap:{
+      snapTo:function(v, t){
+        var max = ScrollTrigger.maxScroll(window); if (!max) return v;
+        var ys = pasosGlobales(), y = v * max, dir = t.direction, meta = null, i;
+        if (dir > 0){ for (i = 0; i < ys.length; i++) if (ys[i] >= y - 2){ meta = ys[i]; break; } }
+        else { for (i = ys.length - 1; i >= 0; i--) if (ys[i] <= y + 2){ meta = ys[i]; break; } }
+        if (meta === null) meta = dir > 0 ? ys[ys.length - 1] : 0;
+        return Math.min(1, meta / max);
+      },
+      duration:{ min:.3, max:.8 }, delay:tactil ? .06 : .14, ease:'power2.inOut', inertia:false
+    }
+  });
+
+  // Volver al inicio: un fundido corto a la noche, salto arriba y la historia queda lista para empezar
+  function alInicio(ev){
+    if (ev) ev.preventDefault();
+    mostrarVolver(false);
+    var velo = document.querySelector('.destello');
+    velo.classList.add('noche');
+    gsap.to(velo, { opacity:1, duration:.35, ease:'power1.in', onComplete:function(){
+      if (reiniciarFinal) reiniciarFinal();
+      window.scrollTo({ top:0, behavior:'instant' });
+      ScrollTrigger.update();
+      gsap.to(velo, { opacity:0, duration:.6, delay:.15, ease:'power1.out', onComplete:function(){ velo.classList.remove('noche'); } });
+    } });
+  }
+  if (volver){ volver.hidden = false; volver.addEventListener('click', alInicio); }
+  var otraVez = document.querySelector('.otra-vez');
+  if (otraVez) otraVez.addEventListener('click', alInicio);
+  var reiniciarFinal = null;
 
   var serie = 0, relojSerie = null;
   function cambiarSerie(){
@@ -446,11 +513,18 @@
     var completar = function(){
       if (final.classList.contains('prendido')) return;
       toques = 4; estado.luzFinal = 1; guirnalda();
-      final.classList.add('prendido');
+      final.classList.add('prendido'); sucio = true; calcularActivo();
       // Como las series musicales de los 90: la guirnalda cambia de juego y cae escarcha
       escarchaHasta = performance.now() + 7000;
       cambiarSerie();
       if (!relojSerie) relojSerie = setInterval(cambiarSerie, 3600);
+    };
+    var textoRelumbre = relumbre.querySelector('.texto-boton').textContent;
+    reiniciarFinal = function(){
+      clearTimeout(espera); espera = null; toques = 0;
+      final.classList.remove('prendido'); estado.luzFinal = 0; guirnalda();
+      relumbre.querySelector('.texto-boton').textContent = textoRelumbre;
+      clearInterval(relojSerie); relojSerie = null; raiz.classList.remove('serie-1', 'serie-2', 'serie-3');
     };
     relumbre.addEventListener('click', function(){
       toques++;
