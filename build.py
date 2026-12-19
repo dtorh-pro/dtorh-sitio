@@ -764,10 +764,10 @@ PUNTOS = [
 ]
 def caso_html(c):
     if not CASO_FIT_PUBLICO: return ''
-    pts = ''.join(f'<span class="hs{" der" if float(x[:-1]) > 80 else ""}" style="--x:{x};--y:{y}"><b>{n:02d}</b><span>{t}</span></span>' for n, (x, y, t, _) in enumerate(PUNTOS, 1))
-    anat = ''.join(f'<div class="an rv"><span class="an-n">{{ {n:02d} }}</span><h3>{t}</h3><p>{d}</p></div>' for n, (_, _, t, d) in enumerate(PUNTOS, 1))
-    anat += '<div class="an rv"><span class="an-n">{ 04 }</span><h3>Ficha de Google</h3><p>Dirección, horario y fotos en Google Maps, aprobada en diciembre de 2026.</p></div>'
-    mets = ''.join(f'<div class="cm rv"><b>{a}</b><span>{b}</span></div>' for a, b in c['datos'])
+    pts = ''.join(f'<span class="lb-punto{" der" if float(x[:-1]) > 80 else ""}" style="--x:{x};--y:{y}"><b>{n:02d}</b><span>{t}</span></span>' for n, (x, y, t, _) in enumerate(PUNTOS, 1))
+    anat = ''.join(f'<div class="lb-pieza rv"><span class="lb-pieza-n">{{ {n:02d} }}</span><h3>{t}</h3><p>{d}</p></div>' for n, (_, _, t, d) in enumerate(PUNTOS, 1))
+    anat += '<div class="lb-pieza rv"><span class="lb-pieza-n">{ 04 }</span><h3>Ficha de Google</h3><p>Dirección, horario y fotos en Google Maps, aprobada en diciembre de 2026.</p></div>'
+    mets = ''.join(f'<div class="lb-cifra rv"><b>{a}</b><span>{b}</span></div>' for a, b in c['datos'])
     antes = f'<p class="caso-antes rv"><b>Antes</b>{c["antes"]}</p>' if c['antes'] else ''
     voz = (f'<blockquote class="caso-voz rv"><p>“{c["testimonio"]}”</p><cite>{c["firma"]}</cite></blockquote>' if c['testimonio'] else '')
     fila = lambda k, v: f'<div><dt>{{ {k} }}</dt><dd>{v}</dd></div>'
@@ -789,18 +789,18 @@ def caso_html(c):
     </div>
     <div class="anat-lista">{anat}</div>
     <div class="caso-pie">
-      <dl class="ficha rv">
+      <dl class="lb-ficha rv">
         {fila('cliente', c["nombre"])}
         {fila('rubro', c["rubro"])}
         {fila('dónde', c["donde"])}
         {fila('entregado', c["entrega"])}
         {fila('a nombre de', 'El cliente: dominio, ficha y cuentas')}
       </dl>
-      <div class="comprueba rv">
-        <span class="comprueba-t">Compruébalo tú</span>
+      <div class="lb-comprueba rv">
+        <span class="lb-comprueba-t">Compruébalo tú</span>
         <a href="{c["url"]}" target="_blank" rel="noopener">{I("web")}<span><b>Abre la web</b>{c["sitio"]}</span><i aria-hidden="true">↗</i></a>
         <a href="{c["mapa"]}" target="_blank" rel="noopener">{I("mapa")}<span><b>Búscala en Google Maps</b>La ficha que montamos</span><i aria-hidden="true">↗</i></a>
-        <span class="comprueba-dir">{I("pin")}<span><b>Pasa por la tienda</b>{c["donde"]}</span></span>
+        <span class="lb-comprueba-dir">{I("pin")}<span><b>Pasa por la tienda</b>{c["donde"]}</span></span>
       </div>
     </div>
     {voz}
@@ -821,7 +821,7 @@ METODO = f'''<section class="sec metodo" id="metodo" data-tono="claro">
       <h2 class="rv">Cuatro estaciones.</h2>
       <p class="lead rv">Así pasa tu negocio por el taller, desde que nos escribes hasta que lo recibes funcionando.</p>
     </div>
-    <ol class="estaciones">''' + ''.join(f'''<li class="est rv" style="--c:var(--{c})"><span class="est-n">{{ {n:02d} }}</span><span class="ico">{I(ic)}</span><h3>{t}</h3><p>{d}</p></li>''' for n, ((t, ic, d), c) in enumerate(zip(ESTACIONES, ['cyan', 'lime', 'lime-2', 'verde']), 1)) + '''</ol>
+    <ol class="estaciones">''' + ''.join(f'''<li class="lb-est rv" style="--c:var(--{c})"><span class="lb-est-n">{{ {n:02d} }}</span><span class="ico">{I(ic)}</span><h3>{t}</h3><p>{d}</p></li>''' for n, ((t, ic, d), c) in enumerate(zip(ESTACIONES, ['cyan', 'lime', 'lime-2', 'verde']), 1)) + '''</ol>
   </div>
 </section>'''
 
