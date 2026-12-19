@@ -43,6 +43,29 @@ SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 def I(n, cls='ic', extra=''):
     return f'<svg class="{cls}" aria-hidden="true"{extra}><use href="#i-{n}"/></svg>'
 
+# El plano del estudio: una web que se arma por piezas, con cotas y llaves. Es la firma del Laboratorio.
+# 19-dic-2026: ilustra el método del taller (antes decía "Construyendo · etapa 3 de 4", como si fuera un proyecto real).
+def obra(clase=''):
+    return f'''<div class="obra {clase}" aria-hidden="true">
+      <div class="ob-marco">
+        <div class="ob-barra"><i></i><i></i><i></i><b>{I('pin','ic mini')}tu-negocio.com</b></div>
+        <div class="ob-lienzo">
+          <span class="ob-b b1"></span>
+          <span class="ob-b b2"></span><span class="ob-b b2b"></span>
+          <span class="ob-b b3">{I('tienda')}</span>
+          <span class="ob-b b4">{I('catalogo')}</span><span class="ob-b b5">{I('camara')}</span><span class="ob-b b6">{I('estrella')}</span>
+          <span class="ob-b b7"></span>
+        </div>
+      </div>
+      <span class="cota cx"><i></i>1280 px<i></i></span>
+      <span class="cota cy"><i></i>pantalla<i></i></span>
+      <span class="ob-tag t1">{{ catálogo }}</span>
+      <span class="ob-tag t2">{{ botón WhatsApp }}</span>
+      <span class="ob-tag t3">{{ ficha en Maps }}</span>
+      <span class="ob-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
+      <span class="ob-estado"><s></s>Así se arma cada web en el taller</span>
+    </div>'''
+
 IG = 'https://www.instagram.com/dtorh.click/'
 FB = 'https://www.facebook.com/dtorh.click/'
 WA = 'https://wa.me/573024135572?text='
@@ -101,7 +124,7 @@ MENU = [
   ('/servicios/', 'Servicios', 'Mesa, Tienda y Presencia, más complementos', 'catalogo', 'serv'),
   ('/#arranque', 'Presencia 360', 'Todo montado de una vez, de contado o en 3 cuotas', 'moneda', 'pre'),
   ('/como-trabajamos/', 'Cómo trabajamos', 'Diagnóstico gratis y precio fijo por escrito', 'ruta', 'pro'),
-  ('/laboratorio/', 'Laboratorio', 'Proyectos en obra, a la vista', 'plantillas', 'lab'),
+  ('/laboratorio/', 'Laboratorio', 'El taller del estudio: trabajos, productos y muestras', 'plantillas', 'lab'),
   ('/#preguntas', 'Preguntas', 'Lo que nos preguntan antes de empezar', 'pregunta', 'faq'),
 ]
 
@@ -356,7 +379,6 @@ HOME = f'''<body class="tono-noche">
     <span><s class="s2"></s>Negocio que existe, pero nadie ve</span>
     <span><s class="s3"></s>Cliente buscando</span>
   </div>
-  <div class="contador" aria-hidden="true"><b id="cuenta">0</b>clientes llegaron a un negocio visible</div>
   <div class="foco" aria-hidden="true">
     <div class="foco-centro">
       <div class="foco-marca"><span class="foco-anillo"></span><span class="foco-pin"></span></div>
@@ -584,42 +606,21 @@ HOME = f'''<body class="tono-noche">
   </div>
 </section>
 
-<!-- 6 · TRABAJOS -->
-<section class="sec trab" id="laboratorio" data-tono="claro">
+<!-- 6 · LABORATORIO (19-dic-2026: el taller del estudio, en la noche) -->
+<section class="sec trab oscura" id="laboratorio" data-tono="noche" data-nav="oscuro">
   <div class="wrap trab-grid">
     <div>
       <span class="brace rv" data-parada="izq">Laboratorio</span>
-      <h2 class="rv">Lo que estamos construyendo.</h2>
-      <p class="lead rv">Proyectos en obra, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va.</p>
+      <h2 class="rv">El taller del estudio, <em>a la vista.</em></h2>
+      <p class="lead rv">Tiendas, cartas digitales y herramientas propias, cada una con su identidad. Entra y ábrelas: todo lo que ves funciona.</p>
       <a class="btn lime rv" href="/laboratorio/">Entrar al laboratorio <span class="ar">→</span></a>
     </div>
-    <div class="armado rv" aria-hidden="true">
-      <div class="am-web" data-par="-.05">
-        <div class="am-barra"><i></i><i></i><i></i><span>{I('pin','ic mini')}tu-negocio.com</span></div>
-        <div class="am-cuerpo">
-          <div class="am-nav"><b></b><span></span><span></span><span></span><em></em></div>
-          <div class="am-hero"><div><b></b><b class="c"></b><span></span><em></em></div><span class="am-foto">{I('tienda')}</span></div>
-          <div class="am-grid">
-            <span><i style="--t:#e3f1ff">{I('catalogo')}</i><b></b><small></small></span>
-            <span><i style="--t:#efe7ff">{I('camara')}</i><b></b><small></small></span>
-            <span><i style="--t:#fbe4ff">{I('estrella')}</i><b></b><small></small></span>
-          </div>
-        </div>
-      </div>
-      <div class="am-movil" data-par=".1">
-        <div class="am-chat"><span class="yo"></span><span class="el"><i></i></span><span class="yo c"></span></div>
-        <em>{I('whatsapp')}</em>
-      </div>
-      <span class="am-tile t1" data-par=".16" style="--ac:var(--cyan)">{I('pin')}</span>
-      <span class="am-tile t2" data-par=".22">{I('rayo')}</span>
-      <span class="am-tile t3" data-par=".12" style="--ac:#e7a20a">{I('estrella')}</span>
-      <span class="am-estado" data-par=".08"><s></s>En obra · listo en 14 días</span>
-    </div>
+    {obra('rv')}
   </div>
 </section>
 
 <!-- 7 · PRUEBA -->
-<section class="sec" id="prueba" data-tono="claro" style="padding-top:0">
+<section class="sec" id="prueba" data-tono="claro">
   <div class="wrap">
     <div class="card rv">
       <div class="prueba-grid">
@@ -736,31 +737,98 @@ home = head('Google, página web y WhatsApp para tu negocio | dtorh™ Barranqui
 open('index.html','w').write(home)
 
 # ======================= LABORATORIO =======================
-OBRA = f'''<div class="obra" aria-hidden="true">
-      <div class="ob-marco">
-        <div class="ob-barra"><i></i><i></i><i></i><b>{I('pin','ic mini')}tu-negocio.com</b></div>
-        <div class="ob-lienzo">
-          <span class="ob-b b1"></span>
-          <span class="ob-b b2"></span><span class="ob-b b2b"></span>
-          <span class="ob-b b3">{I('tienda')}</span>
-          <span class="ob-b b4">{I('catalogo')}</span><span class="ob-b b5">{I('camara')}</span><span class="ob-b b6">{I('estrella')}</span>
-          <span class="ob-b b7"></span>
-        </div>
+# 19-dic-2026: el Laboratorio muestra solo lo que se puede comprobar (caso con ficha, enlaces y dirección).
+# Inspirado en las páginas de caso de los estudios premiados (ficha resumen, sitio en vivo, créditos) y en la
+# guía de confianza de Nielsen Norman Group (calidad, decir todo de entrada, contenido al día, enlaces afuera).
+# Para que salga el caso de FIT Snack, el cliente debe dar permiso (estado del estudio). Sin permiso: CASO_FIT_PUBLICO = False.
+CASO_FIT_PUBLICO = False
+CASO_FIT = dict(
+  nombre='FIT Snack Market', rubro='Tienda de snacks saludables', donde='C.C. Miramar Plaza, 2.º piso · Barranquilla',
+  monto='Tienda en línea con catálogo y ficha de Google', entrega='Diciembre de 2026', sitio='fitsnackmarket.com',
+  url='https://fitsnackmarket.com/',
+  mapa='https://www.google.com/maps/search/?api=1&query=FIT+Snack+Market+Miramar+Plaza+Barranquilla',
+  hizo=['Catálogo con más de 100 productos reales, con fotos y buscador por nombre, marca o antojo',
+        'Bolsa a granel por gramo, con el total a la vista mientras eliges',
+        'Pedido que llega sumado al WhatsApp de la tienda, para recoger a la hora que digas',
+        'Ficha de Google con dirección, horario y fotos, aprobada en diciembre de 2026'],
+  datos=[('100+', 'productos con buscador'), ('3', 'pasos para pedir'), ('0', 'apps que descargar')],
+  antes='',        # por completar: cómo vendía la tienda antes (solo lo comprobable)
+  testimonio='',   # por completar: frase del cliente, con su permiso
+  firma='',        # por completar: quién la dice (cargo, sin datos personales que no autorice)
+)
+# Puntos del plano sobre la captura real (x, y en % de la imagen) y lo que se comprueba en cada uno
+PUNTOS = [
+  ('72%', '8%', 'Buscador', 'Más de 100 productos reales, por nombre, marca o antojo.'),
+  ('93%', '8%', 'Bolsa', 'Suma el pedido, también a granel por gramo, y lo manda escrito al WhatsApp.'),
+  ('13%', '37%', 'Abierto ahora', 'El horario de la tienda, a la vista apenas entras.'),
+]
+def caso_html(c):
+    if not CASO_FIT_PUBLICO: return ''
+    pts = ''.join(f'<span class="hs{" der" if float(x[:-1]) > 80 else ""}" style="--x:{x};--y:{y}"><b>{n:02d}</b><span>{t}</span></span>' for n, (x, y, t, _) in enumerate(PUNTOS, 1))
+    anat = ''.join(f'<div class="an rv"><span class="an-n">{{ {n:02d} }}</span><h3>{t}</h3><p>{d}</p></div>' for n, (_, _, t, d) in enumerate(PUNTOS, 1))
+    anat += '<div class="an rv"><span class="an-n">{ 04 }</span><h3>Ficha de Google</h3><p>Dirección, horario y fotos en Google Maps, aprobada en diciembre de 2026.</p></div>'
+    mets = ''.join(f'<div class="cm rv"><b>{a}</b><span>{b}</span></div>' for a, b in c['datos'])
+    antes = f'<p class="caso-antes rv"><b>Antes</b>{c["antes"]}</p>' if c['antes'] else ''
+    voz = (f'<blockquote class="caso-voz rv"><p>“{c["testimonio"]}”</p><cite>{c["firma"]}</cite></blockquote>' if c['testimonio'] else '')
+    fila = lambda k, v: f'<div><dt>{{ {k} }}</dt><dd>{v}</dd></div>'
+    return f'''<section class="caso oscura" id="casos" data-tono="noche" data-nav="oscuro">
+  <div class="plano" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="caso-cab">
+      <span class="brace rv">Caso 01 · cliente real</span>
+      <h2 class="rv">{c["nombre"]}. <em>Está en línea: compruébalo.</em></h2>
+      <p class="lead rv">Snacks saludables, frutos secos a granel y café de barra en el C.C. Miramar Plaza de Barranquilla. Este es el plano de lo que montamos.</p>
+      {antes}
+    </div>
+    <div class="anat rv">
+      <a class="navegador" href="{c["url"]}" target="_blank" rel="noopener" aria-label="Abrir la web de {c["nombre"]}">
+        <span class="barra-n"><i></i><i></i><i></i><span>{c["sitio"]}</span></span>
+        <span class="vista"><img src="/img/lab/fit-portada.webp" alt="Portada de la web de {c["nombre"]}" width="800" height="500" loading="lazy" decoding="async">{pts}</span>
+      </a>
+      <span class="cota cx" aria-hidden="true"><i></i>1280 px · en vivo<i></i></span>
+    </div>
+    <div class="anat-lista">{anat}</div>
+    <div class="caso-pie">
+      <dl class="ficha rv">
+        {fila('cliente', c["nombre"])}
+        {fila('rubro', c["rubro"])}
+        {fila('dónde', c["donde"])}
+        {fila('entregado', c["entrega"])}
+        {fila('a nombre de', 'El cliente: dominio, ficha y cuentas')}
+      </dl>
+      <div class="comprueba rv">
+        <span class="comprueba-t">Compruébalo tú</span>
+        <a href="{c["url"]}" target="_blank" rel="noopener">{I("web")}<span><b>Abre la web</b>{c["sitio"]}</span><i aria-hidden="true">↗</i></a>
+        <a href="{c["mapa"]}" target="_blank" rel="noopener">{I("mapa")}<span><b>Búscala en Google Maps</b>La ficha que montamos</span><i aria-hidden="true">↗</i></a>
+        <span class="comprueba-dir">{I("pin")}<span><b>Pasa por la tienda</b>{c["donde"]}</span></span>
       </div>
-      <span class="cota cx"><i></i>1280 px<i></i></span>
-      <span class="cota cy"><i></i>pantalla<i></i></span>
-      <span class="ob-tag t1">{{ catálogo }}</span>
-      <span class="ob-tag t2">{{ botón WhatsApp }}</span>
-      <span class="ob-tag t3">{{ ficha en Maps }}</span>
-      <span class="ob-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
-      <span class="ob-estado"><s></s>Construyendo · etapa 3 de 4</span>
-    </div>'''
+    </div>
+    {voz}
+    <div class="caso-mets">{mets}</div>
+  </div>
+</section>'''
+
+ESTACIONES = [
+  ('Diagnóstico', 'buscar', 'Revisamos cómo te ve hoy un cliente en Google, WhatsApp y redes, y te mandamos 3 hallazgos, cada uno con su captura.'),
+  ('Concepto propio', 'plantillas', 'Te mostramos dos ideas en imagen antes de escribir código, y eliges cómo se ve tu negocio.'),
+  ('Construcción', 'telefono', 'Celular primero: se prueba con una mano, carga liviana y el pedido o la cita llegan a tu WhatsApp.'),
+  ('En línea', 'escudo', 'Todo queda a tu nombre, con reporte de entrega y una ronda de ajustes incluida.'),
+]
+METODO = f'''<section class="sec metodo" id="metodo" data-tono="claro">
+  <div class="wrap">
+    <div class="cab">
+      <span class="brace rv">Cómo trabaja el taller</span>
+      <h2 class="rv">Cuatro estaciones.</h2>
+      <p class="lead rv">Así pasa tu negocio por el taller, desde que nos escribes hasta que lo recibes funcionando.</p>
+    </div>
+    <ol class="estaciones">''' + ''.join(f'''<li class="est rv" style="--c:var(--{c})"><span class="est-n">{{ {n:02d} }}</span><span class="ico">{I(ic)}</span><h3>{t}</h3><p>{d}</p></li>''' for n, ((t, ic, d), c) in enumerate(zip(ESTACIONES, ['cyan', 'lime', 'lime-2', 'verde']), 1)) + '''</ol>
+  </div>
+</section>'''
 
 # Muestrario (28-nov-2026): capturas reales de los proyectos del taller y de cual.click (img/lab/). Sin demos de prospectos.
 MUESTRA = [  # una sola imagen por proyecto (28-nov-2026: repetir se ve pobre; se va llenando con proyectos nuevos)
   ('fit-portada', 'FIT Snack Market', 'https://fitsnackmarket.com/'),
   ('cual-inicio', 'Cuál', 'https://cual.click/'),
-  ('la-belle-portada', 'La Belle Beauty Studio', 'https://desarrollador.click/proyectos/la-belle-beauty-studio/'),
   ('carta-velada', 'Muestra · Salitre', 'https://desarrollador.click/dtorhdemo/carta-gourmet/'),
   ('carta-brasa', 'Muestra · Fogón Smash', 'https://desarrollador.click/dtorhdemo/carta-comida-rapida/'),
   ('carta-manana', 'Muestra · Café Almendro', 'https://desarrollador.click/dtorhdemo/carta-cafe/'),
@@ -788,14 +856,17 @@ LABP = f'''<body class="tono-claro">
   <div class="wrap lab-grid">
     <div>
       <span class="brace rv">Laboratorio dtorh™</span>
-      <h1><span><i>Proyectos en obra,</i></span><span><i><em>a la vista.</em></i></span></h1>
-      <p class="lead rv">Aquí ves las páginas de negocios reales, las que ya están en línea y las que van en obra, y las muestras de los productos de dtorh. Sin maquillaje.</p>
-      <div class="etapas-ley rv"><span><s class="e1"></s>Diagnóstico</span><span><s class="e2"></s>Diseño</span><span><s class="e3"></s>Desarrollo</span><span><s class="e4"></s>Lanzamiento</span></div>
+      <h1><span><i>El taller del estudio,</i></span><span><i><em>a la vista.</em></i></span></h1>
+      <p class="lead rv">Aquí se diseña y se construye cada negocio que pasa por dtorh™. Lo que ves abre y funciona: trabajos de clientes, productos propios y muestras.</p>
+      <div class="etapas-ley rv"><span><s class="e1"></s>Diagnóstico</span><span><s class="e2"></s>Concepto propio</span><span><s class="e3"></s>Construcción</span><span><s class="e4"></s>En línea</span></div>
+      <a class="btn lime rv lab-ir" href="#muestrario">Ver lo que sale del taller <span class="ar">→</span></a>
     </div>
-    {OBRA}
+    {obra()}
   </div>
 </section>
 {MUESTRARIO}
+{METODO}
+{caso_html(CASO_FIT)}
 <section class="t-body" data-tono="claro">
   <div class="wrap">
     <div class="t-filtros rv" id="tFiltros" role="group" aria-label="Filtrar proyectos"></div>
@@ -813,14 +884,10 @@ var PROYECTOS = [
     resumen: 'Portada ilustrada, catálogo con más de 100 productos reales y pedido sumado por WhatsApp.',
     piezas: ['Catálogo con fotos', 'Granel por gramo', 'Pedido por WhatsApp'],
     url: 'https://fitsnackmarket.com/', img: '/img/lab/fit-portada.webp' }},
-  {{ grupo: 'negocio', nombre: 'Cuál', tipo: 'Comparador', rubro: 'Celulares y tecnología · Colombia', etapa: 4,
+  {{ grupo: 'propio', nombre: 'Cuál', tipo: 'Comparador', rubro: 'Celulares y tecnología · Colombia', etapa: 4,
     resumen: 'Compara dos celulares ronda por ronda, con fotos reales y los precios de hoy en tiendas de Colombia.',
     piezas: ['Precios de hoy', 'Ficha lado a lado', 'Veredicto con IA'],
     url: 'https://cual.click/', img: '/img/lab/cual-inicio.webp' }},
-  {{ grupo: 'negocio', nombre: 'La Belle Beauty Studio', tipo: 'Página web', rubro: 'Salón de belleza · Barranquilla', etapa: 2,
-    resumen: 'Web de un beauty studio: video de la dueña en su salón, resultados reales frente al muro dorado y citas por WhatsApp.',
-    piezas: ['Video de la dueña', 'Resultados reales', 'Citas por WhatsApp'],
-    url: 'https://desarrollador.click/proyectos/la-belle-beauty-studio/', img: '/img/lab/la-belle-portada.webp' }},
   {{ grupo: 'muestra', nombre: 'Salitre', tipo: 'Carta digital', rubro: 'Carta gourmet', etapa: 4,
     resumen: 'Carta de noche con recomendación del chef, reservas y pedido directo al WhatsApp.',
     piezas: ['Reservas', 'QR por mesa', 'Pedido por WhatsApp'],
@@ -835,14 +902,15 @@ var PROYECTOS = [
     url: 'https://desarrollador.click/dtorhdemo/carta-cafe/', img: '/img/lab/carta-manana.webp' }}
 ];
 var GRUPOS = [
-  {{ id: 'negocio', filtro: 'Páginas de negocios', titulo: 'Páginas de negocios', texto: 'Webs de negocios reales: las que ya están en línea y las que van en obra.' }},
-  {{ id: 'muestra', filtro: 'Productos dtorh', titulo: 'Productos dtorh: muestras', texto: 'Cartas digitales de ejemplo, con negocios inventados, para que veas cómo queda la tuya.' }}
+  {{ id: 'negocio', filtro: 'Clientes', titulo: 'Trabajos de clientes', texto: 'Negocios reales que ya venden con lo que salió del taller. Abre su web o pasa por su local.' }},
+  {{ id: 'propio', filtro: 'Productos propios', titulo: 'Productos propios de dtorh™', texto: 'Herramientas que el estudio construye y mantiene por su cuenta, abiertas para cualquiera.' }},
+  {{ id: 'muestra', filtro: 'Muestras', titulo: 'Muestras de productos dtorh™', texto: 'Cartas digitales de ejemplo, con negocios inventados, para que veas cómo queda la tuya.' }}
 ];
 var ETAPAS = ['Diagnóstico','Diseño','Desarrollo','Lanzamiento'];
 addEventListener('DOMContentLoaded', function(){{
   var tGrid = document.getElementById('tGrid'), tFil = document.getElementById('tFiltros'), actual = 'Todos';
   var tipos = ['Todos'].concat(GRUPOS.map(function(g){{ return g.filtro; }}));
-  function estado(x){{ return x.grupo === 'muestra' ? 'Muestra' : x.etapa >= 4 ? 'En línea' : 'En ' + ETAPAS[x.etapa].toLowerCase(); }}
+  function estado(x){{ return x.grupo === 'muestra' ? 'Muestra' : x.grupo === 'propio' ? 'Producto propio' : x.etapa >= 4 ? 'En línea' : 'En ' + ETAPAS[x.etapa].toLowerCase(); }}
   function grupoDe(tp){{ return GRUPOS.filter(function(g){{ return g.filtro === tp; }})[0]; }}
   function pintar(){{
     tFil.innerHTML = tipos.length < 3 ? '' : tipos.map(function(tp){{
@@ -861,7 +929,7 @@ addEventListener('DOMContentLoaded', function(){{
         '<div class="t-pie"><span class="t-tags">' + x.piezas.join(' · ') + '</span><span class="t-ver" aria-hidden="true">↗</span></div></div></a>';
     }}
     var SIGUE = '<a class="t-card t-next" href="{form('laboratorio')}">' +
-      '<span class="mas">{I('mas').replace("'", "")}</span><h3>Tu negocio puede ser el siguiente proyecto</h3>' +
+      '<span class="mas">{I('mas').replace("'", "")}</span><h3>Tu negocio puede ser el siguiente en el taller</h3>' +
       '<p>Cuéntanos qué vendes. Te mostramos 3 cosas que le faltan en internet antes de pedirte nada.</p><span class="t-ver">Pedir mis 3 hallazgos →</span>' +
       '<span class="t-mapita" aria-hidden="true"><i></i><i></i><i></i><i class="tu">{I('pin').replace("'", "")}</i></span></a>';
     tGrid.innerHTML = GRUPOS.filter(function(g){{ return actual === 'Todos' || g.filtro === actual; }}).map(function(g){{
@@ -891,7 +959,7 @@ addEventListener('DOMContentLoaded', function(){{
 </body>
 </html>
 '''
-trab = head('Laboratorio: proyectos web en obra para negocios | dtorh™', 'Proyectos en obra de dtorh, a la vista: qué necesita cada negocio, qué le estamos montando y en qué etapa va. Estudio digital en Barranquilla.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '"><style>.t-grupo{grid-column:1/-1;margin-top:clamp(16px,3vw,40px)}.t-grupo:first-child{margin-top:0}.t-grupo h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}.t-grupo p{color:var(--ash);margin:0;max-width:60ch}.t-est.t-muestra{color:#7e3dff;border:1px solid currentColor;border-radius:9999px;padding:3px 10px}</style>') + LABP
+trab = head('Laboratorio: el taller de dtorh™, a la vista', 'El taller de dtorh, estudio digital en Barranquilla: cómo trabajamos en cuatro estaciones, trabajos de clientes como FIT Snack Market, productos propios y muestras que abren y funcionan.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '"><style>.t-grupo{grid-column:1/-1;margin-top:clamp(16px,3vw,40px)}.t-grupo:first-child{margin-top:0}.t-grupo h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}.t-grupo p{color:var(--ash);margin:0;max-width:60ch}.t-est.t-muestra{color:#7e3dff;border:1px solid currentColor;border-radius:9999px;padding:3px 10px}</style>') + LABP
 os.makedirs('laboratorio', exist_ok=True)
 open('laboratorio/index.html','w').write(trab)
 PRIV = f'''<body class="tono-claro">
