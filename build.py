@@ -252,7 +252,7 @@ CIERRE = [('reporte', 'Reporte de entrega'), ('ajustes', 'Una ronda de ajustes')
 _E2 = lambda qr: ('Te escriben', 'Ven tus precios sin preguntar y les responden enseguida, aunque estés ocupado.',
    [('catalogo','WhatsApp Business con catálogo'),('rayo','Respuestas automáticas'),('qr',qr),('hoja','Formulario que llena tu hoja de clientes')])
 _E3 = ('Te recomiendan', 'Tus redes muestran qué vendes y las reseñas buenas se vuelven tu mejor anuncio.',
-   [('redes','Instagram y Facebook en orden'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días'),('estrella','Reseñas en Google con un QR'),('chat','Guion para responderlas')])
+   [('redes','Perfil y bio de tus redes potenciados'),('web','Tus redes conectadas con tu web'),('estrella','Reseñas en Google con un QR'),('chat','Guion para responderlas')])
 VARIANTES = {
  'local': dict(boton='Tengo local', ico='tienda', etapas=[
    ('Te encuentran', 'Al buscarte apareces en Google y en el mapa, con horario, fotos y cómo llegar.',
@@ -271,8 +271,8 @@ VARIANTES = {
    ('Te encuentran', 'Te encuentran por tu propia web y llegan a ella desde tus redes.',
     [('web','Página web propia con catálogo'),('buscar','Descripción para Google y SEO básico'),('redes','Enlace a tu web desde tus redes')]),
    _E2('Enlace directo y QR para empaques'),
-   ('Te siguen', 'Tus redes muestran qué vendes, con un plan claro de qué publicar.',
-    [('redes','Instagram y Facebook en orden'),('plantillas','10 plantillas editables'),('calendario','Calendario de los primeros 30 días')])],
+   ('Te siguen', 'Tus redes muestran qué vendes y llevan a tu web.',
+    [('redes','Perfil y bio de tus redes potenciados'),('web','Tus redes conectadas con tu web')])],
    vis=dict(q='accesorios para celular', r='tunegocio.com', s='Catálogo con precios · WhatsApp'),
    nota='Sin local no aplica la ficha de Google Maps: Google solo la da a negocios que atienden en persona. Te mostramos en Google con tu propia web y vendes por WhatsApp y redes.',
    garantia='Si a los 14 días de recibir tus fotos y tu lista de productos no está funcionando tu catálogo de WhatsApp, te devolvemos el anticipo completo.'),
@@ -563,11 +563,11 @@ HOME = f'''<body class="tono-noche">
     </div>
     <div class="faq">
       <div class="qa rv">{I('moneda')}<h3>¿Tengo que pagar cada mes?</h3><p>No. Cada sistema tiene un precio fijo que pagas en dos partes: 50 % al empezar y 50 % al entregar. Lo que montamos queda a tu nombre, aunque no volvamos a trabajar juntos. Si después quieres que lo mantengamos al día, existe el plan opcional Al día.</p></div>
-      <div class="qa rv">{I('redes')}<h3>¿Ustedes manejan mis redes?</h3><p>No. Montamos el sistema para que te pidan o reserven, y te dejamos el enlace y el QR para ponerlo en tus redes. Publicas tú o quien tú digas.</p></div>
+      <div class="qa rv">{I('redes')}<h3>¿Ustedes manejan mis redes?</h3><p>No las manejamos día a día. Lo que sí va en cada sistema: si tu perfil lo requiere, potenciamos tu Instagram y tu Facebook con una bio clara, y sincronizamos tus redes con tu web para que quien llegue por ahí te pida o reserve. Publicas tú o quien tú digas.</p></div>
       <div class="qa rv">{I('reloj')}<h3>¿Cuánto tiempo me toca dedicarle?</h3><p>Casi nada. Nos mandas tres cosas: tu logo, las fotos y la lista de productos o servicios con precios. El resto lo hacemos nosotros.</p></div>
       <div class="qa rv">{I('web')}<h3>Vendo solo por internet, sin local. ¿Me sirve?</h3><p>Sí. Catálogo es justo para eso: tu web con tus productos y los pedidos directo a tu WhatsApp, sin necesidad de local.</p></div>
       <div class="qa rv">{I('tienda')}<h3>Todavía no he abierto. ¿Sirve?</h3><p>Sí. Dejamos el sistema montado antes de abrir, para que desde el primer día te puedan pedir o reservar.</p></div>
-      <div class="qa rv">{I('pregunta')}<h3>¿Hacen publicidad pagada o logos?</h3><p>No. Tampoco vendemos seguidores. Nos dedicamos a que te puedan pedir o reservar por internet, y lo hacemos completo.</p></div>
+      <div class="qa rv">{I('pregunta')}<h3>¿Hacen publicidad pagada?</h3><p>No. Tampoco vendemos seguidores. Nos dedicamos a que te puedan pedir o reservar por internet, y lo hacemos completo.</p></div>
       <div class="qa rv">{I('escudo')}<h3>¿Y si no quedo conforme?</h3><p>Incluye una ronda de ajustes. Y si en el plazo acordado no está funcionando lo que te entregamos, te devolvemos el anticipo completo.</p></div>
     </div>
   </div>
