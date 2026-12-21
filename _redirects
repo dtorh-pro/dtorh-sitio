@@ -8,3 +8,20 @@
 /fit-snack-market/*  https://fitsnackmarket.com/:splat  301
 /carta    https://desarrollador.click/dtorhdemo/carta/  301
 /carta/*  https://desarrollador.click/dtorhdemo/carta/:splat  301
+# 21-dic-2026: oferta por tipo de negocio (Pedidos, Catálogo, Citas). Las páginas de piezas sueltas ya no existen.
+/servicios/tienda-virtual-con-inventario/*  /servicios/pagina-web-con-catalogo/  301
+/servicios/tienda-virtual-con-inventario    /servicios/pagina-web-con-catalogo/  301
+/servicios/arranque-360/*                   /servicios/  301
+/servicios/arranque-360                     /servicios/  301
+/servicios/perfil-de-empresa-google/*       /servicios/  301
+/servicios/perfil-de-empresa-google         /servicios/  301
+/servicios/whatsapp-business-catalogo/*     /servicios/  301
+/servicios/whatsapp-business-catalogo       /servicios/  301
+/servicios/instagram-facebook-negocio/*     /servicios/  301
+/servicios/instagram-facebook-negocio       /servicios/  301
+/servicios/asistente-ia-whatsapp/*          /servicios/  301
+/servicios/asistente-ia-whatsapp            /servicios/  301
+/servicios/mejorar-pagina-web/*             /servicios/  301
+/servicios/mejorar-pagina-web               /servicios/  301
+/servicios/renovar-pagina-web/*             /servicios/  301
+/servicios/renovar-pagina-web               /servicios/  301

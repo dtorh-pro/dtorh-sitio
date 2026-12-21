@@ -120,9 +120,9 @@ def head(titulo, desc, url, extra=''):
 
 # Menú del estudio: (destino, nombre, descripción, ícono, clave de la página actual)
 MENU = [
-  ('/', 'Inicio', 'Tu negocio en internet, en 14 días', 'mapa', 'inicio'),
-  ('/servicios/', 'Servicios', 'Mesa, Tienda y Presencia, más complementos', 'catalogo', 'serv'),
-  ('/#arranque', 'Presencia 360', 'Todo montado de una vez, de contado o en 3 cuotas', 'moneda', 'pre'),
+  ('/', 'Inicio', 'Tu negocio vendiendo por internet', 'mapa', 'inicio'),
+  ('/servicios/', 'Servicios', 'Pedidos, Catálogo y Citas', 'catalogo', 'serv'),
+  ('/#arranque', 'Cómo pagas', 'Precio fijo: 50 % al empezar y 50 % al entregar', 'moneda', 'pre'),
   ('/como-trabajamos/', 'Cómo trabajamos', 'Diagnóstico gratis y precio fijo por escrito', 'ruta', 'pro'),
   ('/laboratorio/', 'Laboratorio', 'El taller del estudio: trabajos, productos y muestras', 'plantillas', 'lab'),
   ('/#preguntas', 'Preguntas', 'Lo que nos preguntan antes de empezar', 'pregunta', 'faq'),
@@ -191,7 +191,7 @@ FOOTER = f'''<footer>
       <a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram de dtorh">{I('instagram')}@dtorh.click</a>
       <a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook de dtorh">{I('facebook')}/dtorh.click</a>
     </div>
-    <div class="pie-serv"><a href="/servicios/carta-digital-restaurantes/">Carta digital</a><a href="/servicios/tienda-virtual-con-inventario/">Tienda</a><a href="/servicios/arranque-360/">Presencia 360</a><a href="/servicios/asistente-ia-whatsapp/">Asistente IA</a><a href="/servicios/perfil-de-empresa-google/">Google completo</a><a href="/servicios/pagina-web-con-catalogo/">Web con catálogo</a><a href="/servicios/whatsapp-business-catalogo/">WhatsApp que vende</a><a href="/servicios/mejorar-pagina-web/">Web más rápida</a><a href="/servicios/renovar-pagina-web/">Web renovada</a><a href="/servicios/instagram-facebook-negocio/">Redes en orden</a></div>
+    <div class="pie-serv"><a href="/servicios/carta-digital-restaurantes/">Pedidos</a><a href="/servicios/pagina-web-con-catalogo/">Catálogo</a><a href="/servicios/reservas-citas-en-linea/">Citas</a></div>
     <p class="fine">{{ Los datos que nos compartas se usan solo para contactarte y preparar una propuesta. Puedes pedir que los eliminemos cuando quieras escribiendo a dtorh.ofc@gmail.com. Ley 1581 de 2012. <a href="/privacidad/">Privacidad y cookies</a> }}</p>
     <div class="base"><span>© <span id="anio">2026</span> dtorh™ · Estudio digital · Colombia</span><a class="arriba" href="#top"><span>Volver arriba</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
   </div>
@@ -215,7 +215,7 @@ SCRIPTS = ('<script src="/assets/lenis.min.js?v=1.3.26" defer></script>\n'
   + '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "c61f2bddfe9c47a0b9a67eb3e39e592b"}\'></script>\n')
 
 LD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://dtorh.click/#org","name":"dtorh","alternateName":"dtorh estudio digital","url":"https://dtorh.click/","image":"https://dtorh.click/og.jpg","logo":"https://dtorh.click/icon-512.png","description":"Estudio digital 100 % en línea: carta digital para restaurantes, web con caja e inventario para comercios, y ficha de Google, web, WhatsApp Business y redes para negocios pequeños. Todo a nombre del negocio, de contado o en 3 cuotas sin interés.","telephone":"+57 302 413 5572","email":"dtorh.ofc@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressRegion":"Atlántico","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Barranquilla"},{"@type":"City","name":"Santa Marta"},{"@type":"City","name":"Cartagena"},{"@type":"Country","name":"Colombia"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/dtorh.click/","https://www.facebook.com/dtorh.click/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de dtorh","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Carta digital","url":"https://dtorh.click/servicios/carta-digital-restaurantes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tienda","url":"https://dtorh.click/servicios/tienda-virtual-con-inventario/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Presencia 360","url":"https://dtorh.click/servicios/arranque-360/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Asistente IA","url":"https://dtorh.click/servicios/asistente-ia-whatsapp/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google completo","url":"https://dtorh.click/servicios/perfil-de-empresa-google/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web con catálogo","url":"https://dtorh.click/servicios/pagina-web-con-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp que vende","url":"https://dtorh.click/servicios/whatsapp-business-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web más rápida","url":"https://dtorh.click/servicios/mejorar-pagina-web/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Redes en orden","url":"https://dtorh.click/servicios/instagram-facebook-negocio/"}}]}}
+{"@context":"https://schema.org","@type":"Organization","@id":"https://dtorh.click/#org","name":"dtorh","alternateName":"dtorh estudio digital","url":"https://dtorh.click/","image":"https://dtorh.click/og.jpg","logo":"https://dtorh.click/icon-512.png","description":"Estudio digital 100 % en línea: un sistema según el tipo de negocio. Pedidos por WhatsApp para restaurantes, web con catálogo para tiendas y reservas en línea para servicios. Todo a nombre del negocio, sin mensualidad, 50 % al empezar y 50 % al entregar.","telephone":"+57 302 413 5572","email":"dtorh.ofc@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressRegion":"Atlántico","addressCountry":"CO"},"areaServed":[{"@type":"Country","name":"Colombia"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/dtorh.click/","https://www.facebook.com/dtorh.click/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de dtorh","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pedidos","url":"https://dtorh.click/servicios/carta-digital-restaurantes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Catálogo","url":"https://dtorh.click/servicios/pagina-web-con-catalogo/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Citas","url":"https://dtorh.click/servicios/reservas-citas-en-linea/"}}]}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://dtorh.click/#web","url":"https://dtorh.click/","name":"dtorh","inLanguage":"es-CO","publisher":{"@id":"https://dtorh.click/#org"}}
@@ -306,18 +306,19 @@ VARIANTES_JSON = _json.dumps({k: dict(n=entregables(k), nota=v['nota'], garantia
 
 # ── Los 3 sistemas del portafolio (aprobado 1-dic-2026), para el inicio y /servicios/ ──
 SISTEMAS_V = [
- dict(k='mesa', nombre='Mesa', para='Restaurantes, comida rápida, cafés y bares', c='var(--lime-2)', ico='qr',
+ # 21-dic-2026 (David): un sistema por tipo de negocio. Sin precios en la web (decisión del 31-oct).
+ dict(k='mesa', nombre='Pedidos', para='Restaurantes, comidas rápidas, cafés y bares', c='var(--lime-2)', ico='qr',
    frase='Tu carta en el celular del cliente y el pedido directo a tu WhatsApp.',
-   puntos=['Carta con el estilo de tu restaurante', 'QR por mesa y pedidos sin comisión', 'Licencia de 3, 6 o 12 meses, o mes a mes'],
-   plazo='5 días', url='/servicios/carta-digital-restaurantes/', cta='Ver la carta digital'),
- dict(k='tienda', nombre='Tienda', para='Comercios con producto: tiendas, mercados, reposterías', c='var(--cyan)', ico='tienda',
-   frase='Tu web y tu caja conectadas: un solo inventario para todo.',
-   puntos=['Web con catálogo y pedidos apartados', 'Caja, inventario con alertas y roles', 'Sin mensualidad de plataforma'],
-   plazo='15 días', url='/servicios/tienda-virtual-con-inventario/', cta='Ver la tienda'),
- dict(k='presencia', nombre='Presencia 360', para='Servicios y profesionales: belleza, salud, talleres', c='var(--lime)', ico='mapa',
-   frase='Que te encuentren, te escriban y te recomienden. Todo montado de una vez.',
-   puntos=['Google y Maps, web y WhatsApp', 'Redes en orden y reseñas con QR', 'Un solo pago, todo a tu nombre'],
-   plazo='14 días', url='/#arranque', cta='Ver qué incluye'),
+   puntos=['Carta con el estilo de tu restaurante', 'QR para mesas y mostrador', 'Pedidos sin comisión de apps'],
+   plazo='7 días', url='/servicios/carta-digital-restaurantes/', cta='Ver Pedidos'),
+ dict(k='tienda', nombre='Catálogo', para='Tiendas, mercados y reposterías', c='var(--cyan)', ico='tienda',
+   frase='Tu tienda abierta en internet y los pedidos directo a tu WhatsApp.',
+   puntos=['Web con tus productos, fotos y precios', 'Pedido armado que llega a tu WhatsApp', 'Alojamiento a tu nombre, sin mensualidad'],
+   plazo='10 días', url='/servicios/pagina-web-con-catalogo/', cta='Ver Catálogo'),
+ dict(k='presencia', nombre='Citas', para='Salones, barberías, estética y consultorios', c='var(--lime)', ico='calendario',
+   frase='Que tus clientes reserven solos, a cualquier hora.',
+   puntos=['Reservas en línea las 24 horas', 'Recordatorio de la cita por WhatsApp', 'QR para pedir reseñas'],
+   plazo='10 días', url='/servicios/reservas-citas-en-linea/', cta='Ver Citas'),
 ]
 def _sis_vis(k):
     if k == 'mesa':
@@ -330,10 +331,10 @@ def _sis_vis(k):
                 '<div class="sk-alerta">Quedan 3 · Pedir más</div></div>')
     return ('<div class="sv-ui sv-pres"><div class="sp-mapa"><span class="sp-pin"></span><span class="sp-onda"></span></div>'
             '<div class="sp-fila"><b>Tu negocio</b><small><em>★ 4,9</em> · Abierto</small></div></div>')
-def sistemas_html(url_presencia='/#arranque'):
+def sistemas_html():
     h = ''
     for s in SISTEMAS_V:
-        u = url_presencia if s['k'] == 'presencia' else s['url']
+        u = s['url']
         h += (f'<a class="sis sis-{s["k"]} rv" href="{u}" style="--c:{s["c"]}">'
               f'<div class="sis-vis" aria-hidden="true">{_sis_vis(s["k"])}{sticker(s["k"], "sis-stk", sizes="(max-width:900px) 34vw, 200px")}</div>'
               f'<div class="sis-txt"><span class="sis-para">{I(s["ico"])}{s["para"]}</span>'
@@ -356,7 +357,7 @@ HOME = f'''<body class="tono-noche">
   <div class="wrap" id="heroTxt">
     <span class="brace rv">dtorh™ · Estudio digital · <span data-ciudad>Colombia</span></span>
     <h1><span><i>Tu negocio existe.</i></span><span><i><em>En internet, no.</em></i></span></h1>
-    <p class="lead rv">Montamos en 14 días lo que hace falta para que <b>te encuentren en Google y te escriban por WhatsApp</b>. Nosotros hacemos toda la parte técnica; tú sigues atendiendo tu negocio.</p>
+    <p class="lead rv">Montamos el sistema que tu negocio necesita para <b>recibir pedidos o citas por internet</b>: Pedidos para restaurantes, Catálogo para tiendas y Citas para servicios. Nosotros hacemos toda la parte técnica; tú sigues atendiendo tu negocio.</p>
     <form class="buscador rv" id="buscador">
       {I('buscar')}
       <input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="¿Qué vendes? Ej: postres, ropa, repuestos…" aria-label="¿Qué vendes?">
@@ -364,13 +365,13 @@ HOME = f'''<body class="tono-noche">
     </form>
     <div class="chips rv">
       <a class="chip" href="{form('hero')}">Quiero mis 3 hallazgos gratis</a>
-      <a class="chip" href="{form('hero-google', necesita='google')}">Que me encuentren en Google</a>
-      <a class="chip" href="{form('hero-apertura', apertura='pronto')}">Voy a abrir un negocio</a>
-      <a class="chip" href="{form('hero-enlinea', tipo='enlinea')}">Vendo solo en línea</a>
+      <a class="chip" href="{form('hero-pedidos', necesita='pedidos')}">Tengo un restaurante</a>
+      <a class="chip" href="{form('hero-catalogo', necesita='catalogo')}">Tengo una tienda</a>
+      <a class="chip" href="{form('hero-citas', necesita='citas')}">Atiendo con cita</a>
     </div>
     <div class="sellos rv">
-      <span>{I('reloj')}Listo en 14 días</span>
-      <span>{I('moneda')}Pago único</span>
+      <span>{I('reloj')}Listo en 7 a 10 días</span>
+      <span>{I('moneda')}Sin mensualidad</span>
       <span>{I('escudo')}Garantía de devolución</span>
     </div>
   </div>
@@ -423,135 +424,42 @@ HOME = f'''<body class="tono-noche">
     <div class="cab">
       <span class="brace rv" data-parada="der">Tres sistemas</span>
       <h2 class="rv">Uno para cada tipo de negocio. <em>Elige el tuyo.</em></h2>
-      <p class="lead rv">Cada sistema llega completo, funcionando y a tu nombre. Lo demás se suma solo si te hace falta.</p>
+      <p class="lead rv">Cada sistema llega completo, funcionando y a tu nombre, con un solo precio fijo y sin mensualidad.</p>
     </div>
     <div class="sis-grid">{sistemas_html()}</div>
-    <p class="sis-mas rv">También se suman: <a href="/servicios/asistente-ia-whatsapp/">Asistente IA</a> · <a href="/servicios/perfil-de-empresa-google/">Google completo</a> · <a href="/servicios/whatsapp-business-catalogo/">WhatsApp que vende</a> · <a href="/servicios/">ver todos <span class="ar">→</span></a></p>
+    <p class="sis-mas rv">¿No sabes cuál es el tuyo? <a href="{form('sistemas-nosabe')}">Pide tus 3 hallazgos gratis</a> y te lo decimos <span class="ar">→</span></p>
   </div>
 </section>
 
-<!-- 3 · QUÉ MONTAMOS: el celular cambia con el scroll -->
-<section class="relato" id="soluciones" data-tono="suave" data-paso="0">
-  <div class="fijo">
-    <div class="tinte" aria-hidden="true"></div>
-    <div class="wrap">
-      <div>
-        <span class="brace" data-parada="der">Qué montamos</span>
-        <div class="marcador"><span class="barras"><i></i><i></i><i></i></span><span>Tres cosas, un solo montaje</span></div>
-        <div class="pasos-txt">
-          <div class="ptxt on" data-p="0" style="--ac:var(--cyan)">
-            <span class="cat"><span class="ico">{I('mapa')}</span>Presencia</span>
-            <h3>Que te encuentren</h3>
-            <p class="lead">Que al buscarte aparezcas con dirección, horario, fotos y un botón para escribirte.</p>
-            <ul class="lista"><li>{I('pin')}Ficha de Google Business completa</li><li>{I('ruta')}Apple Maps, Waze y Bing</li><li>{I('web')}Página web propia con tu catálogo</li></ul>
-            <a class="btn ghost" href="{form('servicio-presencia', necesita='google,web')}">Quiero aparecer <span class="ar">→</span></a>
-            <p class="detalle">Detalle: <a href="/servicios/perfil-de-empresa-google/">ficha de Google</a> · <a href="/servicios/pagina-web-con-catalogo/">página web con catálogo</a></p>
-          </div>
-          <div class="ptxt" data-p="1">
-            <span class="cat"><span class="ico">{I('chat')}</span>Contacto</span>
-            <h3>Que te escriban y sepan qué comprar</h3>
-            <p class="lead">Que vean precios sin preguntar y reciban una respuesta enseguida, aunque estés atendiendo.</p>
-            <ul class="lista"><li>{I('catalogo')}WhatsApp Business con catálogo</li><li>{I('rayo')}Respuestas automáticas</li><li>{I('qr')}QR para el mostrador</li></ul>
-            <a class="btn ghost" href="{form('servicio-contacto', necesita='whatsapp,redes')}">Ordenar mi WhatsApp <span class="ar">→</span></a>
-            <p class="detalle">Detalle: <a href="/servicios/whatsapp-business-catalogo/">WhatsApp Business</a> · <a href="/servicios/instagram-facebook-negocio/">Instagram y Facebook</a></p>
-          </div>
-          <div class="ptxt" data-p="2" style="--ac:var(--lime-2)">
-            <span class="cat"><span class="ico">{I('rayo')}</span>Sistemas</span>
-            <h3>Que no dependa de tu memoria</h3>
-            <p class="lead">Lo que hoy anotas en un papel queda guardado y te avisa solo.</p>
-            <ul class="lista"><li>{I('hoja')}Clientes ordenados en una hoja, con aviso</li><li>{I('estrella')}Reseñas en Google con un QR</li><li>{I('chat')}Guion para responderlas</li></ul>
-            <a class="btn ghost" href="{form('servicio-sistemas', necesita='whatsapp,resenas')}">Ver qué se automatiza <span class="ar">→</span></a>
-            <p class="detalle">Detalle: <a href="/servicios/arranque-360/">Presencia 360, todo junto</a></p>
-          </div>
-        </div>
-      </div>
-      <div class="vitrina" aria-hidden="true">
-        <span class="orbita"></span>
-        <div class="telefono">
-          <div class="pantalla">
-            <div class="pant on" data-p="0">
-              <div class="m-mapa"><span class="m-pin"></span></div>
-              <div class="m-ficha">
-                <h5>Tu negocio</h5>
-                <div class="est"><em>★★★★★</em> 4,9 · Repostería · <span class="ab">Abierto</span></div>
-                <div class="m-acc"><span><i>{I('ruta')}</i>Cómo llegar</span><span><i>{I('telefono')}</i>Llamar</span><span><i>{I('chat')}</i>WhatsApp</span><span><i>{I('web')}</i>Sitio web</span></div>
-                <div class="m-fotos"><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <div class="pant" data-p="1">
-              <div class="w-top"><i>TN</i><div><b>Tu negocio</b><small>Cuenta de empresa</small></div></div>
-              <div class="w-chat">
-                <div class="w-msg yo">Hola, ¿qué precios manejan?<small>10:24</small></div>
-                <span class="w-auto">Respuesta automática</span>
-                <div class="w-msg">¡Hola! Aquí está nuestro catálogo con precios 👇<div class="w-cat"><span><i></i>Torta 3 leches</span><span><i></i>Postre de limón</span></div><small>10:24</small></div>
-                <div class="w-msg yo">Quiero la de 3 leches 🙌<small>10:25</small></div>
-                <div class="w-msg">¡Listo! Te la tenemos para hoy a las 4 p. m. ✅<small>10:26</small></div>
-                <div class="w-msg yo">Perfecto, ¿aceptan Nequi?<small>10:26</small></div>
-              </div>
-            </div>
-            <div class="pant" data-p="2">
-              <div class="s-top"><b>Clientes</b><small>Se llena sola desde el formulario</small></div>
-              <div class="s-notif"><span class="ico">{I('cliente')}</span><div><b>Nuevo cliente registrado</b>Laura M. · hace 1 min</div></div>
-              <div class="s-tabla"><div><span>Nombre</span><span>Interés</span><span>Hora</span></div><div class="nueva"><span>Laura M.</span><span>Pedido</span><span>10:31</span></div><div><span>Andrés P.</span><span>Precios</span><span>09:58</span></div><div><span>Karen R.</span><span>Domicilio</span><span>09:12</span></div></div>
-              <div class="s-resena"><em>★★★★★</em><span>“Atención rapidísima” · nueva reseña</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="flota f1" data-p="0"><span class="ico" style="--ac:var(--cyan)">{I('pin')}</span><div><b>Apareces en Maps</b><small>Con fotos y horario</small></div></div>
-        <div class="flota f2" data-p="0"><span class="ico">{I('ruta')}</span><div><b>Te piden la ruta</b><small>Waze · Apple Maps</small></div></div>
-        <div class="flota f1" data-p="1"><span class="ico">{I('rayo')}</span><div><b>Respondió solo</b><small>A las 10:24 a. m.</small></div></div>
-        <div class="flota f2" data-p="1"><span class="ico">{I('qr')}</span><div><b>QR en el mostrador</b><small>Escanean y escriben</small></div></div>
-        <div class="flota f1" data-p="2"><span class="ico" style="--ac:var(--lime-2)">{I('hoja')}</span><div><b>Llegó a tu hoja</b><small>Con aviso al correo</small></div></div>
-        <div class="flota f2" data-p="2"><span class="ico" style="--ac:#e7a20a">{I('estrella')}</span><div><b>Nueva reseña</b><small>Desde el QR</small></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · PRESENCIA 360: tres etapas que se entienden de un vistazo -->
+<!-- 4 · CÓMO PAGAS (21-dic-2026: un precio fijo por sistema, 50 % y 50 %) -->
 <section class="sec r360" id="arranque" data-tono="claro">
   <div class="wrap">
     <div class="cab r360-cab">
-      <span class="brace rv" data-parada="izq">Presencia 360</span>
-      <h2 class="rv">Que te encuentren, te escriban <em>y te recomienden.</em></h2>
-      <p class="lead rv">Todo lo que tu negocio necesita en internet, montado de una vez en 14 días. Se paga una sola vez y queda a tu nombre.</p>
+      <span class="brace rv" data-parada="izq">Cómo pagas</span>
+      <h2 class="rv">Un precio fijo. <em>Mitad al empezar, mitad al entregar.</em></h2>
+      <p class="lead rv">Cada sistema tiene un solo precio, por escrito antes de empezar. Sin mensualidad y todo queda a tu nombre.</p>
     </div>
-    <div class="tipo-neg rv" role="radiogroup" aria-label="¿Cómo atiendes a tus clientes?">
-      <span class="tipo-lbl">Primero dinos: ¿cómo atiendes a tus clientes?</span>
-      <div class="tipo-opc"><span class="tipo-ind" aria-hidden="true"></span>{''.join(f'<button type="button" role="radio" aria-checked="{"true" if k == "local" else "false"}" data-tipo="{k}">{I(v["ico"])}<span>{v["boton"]}</span></button>' for k, v in VARIANTES.items())}</div>
-      <p class="tipo-nota" id="tipoNota" aria-live="polite"></p>
-    </div>
-    <div class="etapas" id="grupos">{etapas_html('local')}</div>
-    <div class="r360-datos rv">
-      <div class="dato"><b><span id="nEnt">{entregables("local")}</span></b><span>piezas listas<br> y funcionando</span></div>
-      <div class="dato"><b>14</b><span>días desde que nos<br> mandas lo necesario</span></div>
-      <div class="dato"><b>1</b><span>solo pago por el<br> montaje, sin mensualidad</span></div>
-      <div class="dato cierre">{I('reporte')}<span><b>Al entregar</b>Reporte de entrega y una ronda de ajustes incluida</span></div>
-    </div>
-
     <div class="cotiza rv">
       <div class="cz-a">
         <span class="tag">Cotización gratis</span>
-        <h3>Pagas solo lo que <em>te falta.</em></h3>
-        <p>Revisamos cómo te ve hoy un cliente y te mandamos 3 hallazgos. Si ya tienes alguna pieza, no te la cobramos.</p>
-        <ol class="cz-pasos"><li><b>1</b>Diagnóstico gratis</li><li><b>2</b>Precio fijo por escrito</li><li><b>3</b>Listo en 14 días</li></ol>
+        <h3>Primero te decimos <em>cuál te sirve.</em></h3>
+        <p>Revisamos cómo te ve hoy un cliente y te mandamos 3 hallazgos. Con eso te decimos qué sistema le sirve a tu negocio. Si ya tienes algo que funciona, no te lo vendemos.</p>
+        <ol class="cz-pasos"><li><b>1</b>Diagnóstico gratis</li><li><b>2</b>Precio fijo por escrito</li><li><b>3</b>Listo en 7 a 10 días</li></ol>
       </div>
       <div class="cz-b">
-        <span class="cz-lbl">Elige cómo pagas</span>
-        <div class="cz-op"><div class="cz-op-t"><b>De contado</b><small>en 2 pagos</small></div><div class="cz-barra"><i style="--w:50%">50 %</i><i style="--w:50%">50 %</i></div><small>Al empezar · al entregar</small></div>
-        <div class="cz-op"><div class="cz-op-t"><b>3 cuotas</b><small>sin interés</small></div><div class="cz-barra"><i style="--w:40%">40 %</i><i style="--w:30%">30 %</i><i style="--w:30%">30 %</i></div><small>Al empezar · al entregar · a los 30 días</small></div>
+        <span class="cz-lbl">Así pagas</span>
+        <div class="cz-op"><div class="cz-op-t"><b>2 pagos</b><small>sin mensualidad</small></div><div class="cz-barra"><i style="--w:50%">50 %</i><i style="--w:50%">50 %</i></div><small>Al empezar · al entregar</small></div>
         <p class="cz-medios">{I('moneda')}Bre-B desde cualquier banco o billetera, o tarjeta, PSE y Nequi.</p>
       </div>
       <div class="cz-c">
-        <div class="garantia">{I('escudo')}<span><b>Garantía</b><span id="garTxt">{VARIANTES['local']['garantia']}</span></span></div>
-        <a class="btn lime" id="ctaPrecio" href="{form('precio', tipo='local')}">Cotiza gratis con tus 3 hallazgos <span class="ar">→</span></a>
-        <p class="letra">El alojamiento de la web va incluido y a tu nombre; el dominio lo pagas tú, a su precio. ¿Prefieres hablar primero? <a href="{wa('Hola, quiero cotizar con dtorh')}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+        <div class="garantia">{I('escudo')}<span><b>Garantía</b><span>Si en el plazo acordado no está funcionando lo que te entregamos, te devolvemos el anticipo completo.</span></span></div>
+        <a class="btn lime" href="{form('precio')}">Cotiza gratis con tus 3 hallazgos <span class="ar">→</span></a>
+        <p class="letra">El alojamiento de la web va incluido y a tu nombre; el dominio, si quieres uno propio, lo pagas tú, a su precio. ¿Prefieres hablar primero? <a href="{wa('Hola, quiero cotizar con dtorh')}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<script type="application/json" id="variantes">{VARIANTES_JSON}</script>
 
 <!-- 5 · PROCESO (bloque oscuro) -->
 <section class="sec oscura proceso" id="proceso" data-tono="noche">
@@ -578,10 +486,10 @@ HOME = f'''<body class="tono-noche">
       <li class="paso rv">
         <div class="num"><span>Lo único que haces tú</span><b>02</b></div>
         <h3>Nos mandas tres cosas</h3>
-        <p>La verificación que pida Google, entre 8 y 15 fotos, y la lista de productos con precios. Nada de reuniones largas.</p>
+        <p>Tu logo, entre 8 y 15 fotos, y la lista de productos o servicios con precios. Nada de reuniones largas.</p>
         <div class="ilus" aria-hidden="true">
           <div class="vx tres flujo2" data-par="-.04">
-            <div class="vx-item" style="--ac:var(--cyan)"><span class="ico">{I('llave')}</span><span><b>Código de Google</b><small>La verificación que pida Google</small></span>{I('check','ic ok')}</div>
+            <div class="vx-item" style="--ac:var(--cyan)"><span class="ico">{I('llave')}</span><span><b>Tu logo</b><small>Y los colores de tu negocio</small></span>{I('check','ic ok')}</div>
             <div class="vx-item"><span class="ico">{I('camara')}</span><span><b>8 a 15 fotos</b><small>Del local y los productos</small></span>{I('check','ic ok')}</div>
             <div class="vx-item" style="--ac:var(--lime-2)"><span class="ico">{I('lista')}</span><span><b>Productos y precios</b><small>Una lista sencilla</small></span>{I('check','ic ok')}</div>
             <div class="vx-barra" aria-hidden="true"><i></i><span>Material recibido <b class="vx-n">3</b>/3</span></div>
@@ -589,7 +497,7 @@ HOME = f'''<body class="tono-noche">
         </div>
       </li>
       <li class="paso rv">
-        <div class="num"><span>14 días después</span><b>03</b></div>
+        <div class="num"><span>7 a 10 días después</span><b>03</b></div>
         <h3>Recibes todo funcionando</h3>
         <p>Con un reporte de lo que quedó montado, los próximos 3 pasos y una ronda de ajustes incluida.</p>
         <div class="ilus" aria-hidden="true">
@@ -598,7 +506,7 @@ HOME = f'''<body class="tono-noche">
             <span class="pin-g">{I('pin')}</span>
             <span class="vx-chip c1">{I('estrella')}4,9 · 27 reseñas</span>
             <span class="vx-chip c2">{I('chat')}Nuevo mensaje</span>
-            <span class="vx-chip c3">{I('check')}Ficha publicada</span>
+            <span class="vx-chip c3">{I('check')}Nuevo pedido</span>
           </div>
         </div>
       </li>
@@ -654,13 +562,13 @@ HOME = f'''<body class="tono-noche">
       <h2 class="rv">Lo que nos preguntan antes de empezar.</h2>
     </div>
     <div class="faq">
-      <div class="qa rv">{I('moneda')}<h3>¿Tengo que pagar cada mes?</h3><p>No. Presencia 360 se paga una vez, de contado o en 3 cuotas sin interés, y lo que montamos queda a tu nombre, aunque no volvamos a trabajar juntos. Si después quieres que lo mantengamos al día (cambios de precios, revisiones y reseñas), hay un plan mensual opcional que se cotiza aparte.</p></div>
-      <div class="qa rv">{I('redes')}<h3>¿Ustedes manejan mis redes?</h3><p>No. Te dejamos las cuentas listas, 10 plantillas y el calendario de los primeros 30 días. Publicas tú o quien tú digas.</p></div>
-      <div class="qa rv">{I('reloj')}<h3>¿Cuánto tiempo me toca dedicarle?</h3><p>Casi nada. Nos mandas tres cosas: la verificación que pida Google (un código o un video corto del local), las fotos y la lista de productos con precios. El resto lo hacemos nosotros.</p></div>
-      <div class="qa rv">{I('web')}<h3>Vendo solo por internet, sin local. ¿Me sirve?</h3><p>Sí. Te montamos la web con catálogo, el WhatsApp que vende y las redes. La ficha de Google Maps no aplica, porque Google solo la da a negocios que atienden en persona; por eso cotizas solo lo que te sirve.</p></div>
-      <div class="qa rv">{I('tienda')}<h3>Todavía no he abierto. ¿Sirve?</h3><p>Sí. Dejamos todo montado antes de abrir. Solo la ficha de Google espera a que tengas la dirección del local, porque Google lo exige.</p></div>
-      <div class="qa rv">{I('pregunta')}<h3>¿Hacen publicidad pagada o logos?</h3><p>No. Tampoco vendemos seguidores. Nos dedicamos a que te encuentren y te puedan escribir, y lo hacemos completo.</p></div>
-      <div class="qa rv">{I('escudo')}<h3>¿Y si no quedo conforme?</h3><p>Incluye una ronda de ajustes. Y si a los 14 días no están tu ficha de Google y tu catálogo de WhatsApp, te devolvemos el anticipo.</p></div>
+      <div class="qa rv">{I('moneda')}<h3>¿Tengo que pagar cada mes?</h3><p>No. Cada sistema tiene un precio fijo que pagas en dos partes: 50 % al empezar y 50 % al entregar. Lo que montamos queda a tu nombre, aunque no volvamos a trabajar juntos. Si después quieres que lo mantengamos al día, existe el plan opcional Al día.</p></div>
+      <div class="qa rv">{I('redes')}<h3>¿Ustedes manejan mis redes?</h3><p>No. Montamos el sistema para que te pidan o reserven, y te dejamos el enlace y el QR para ponerlo en tus redes. Publicas tú o quien tú digas.</p></div>
+      <div class="qa rv">{I('reloj')}<h3>¿Cuánto tiempo me toca dedicarle?</h3><p>Casi nada. Nos mandas tres cosas: tu logo, las fotos y la lista de productos o servicios con precios. El resto lo hacemos nosotros.</p></div>
+      <div class="qa rv">{I('web')}<h3>Vendo solo por internet, sin local. ¿Me sirve?</h3><p>Sí. Catálogo es justo para eso: tu web con tus productos y los pedidos directo a tu WhatsApp, sin necesidad de local.</p></div>
+      <div class="qa rv">{I('tienda')}<h3>Todavía no he abierto. ¿Sirve?</h3><p>Sí. Dejamos el sistema montado antes de abrir, para que desde el primer día te puedan pedir o reservar.</p></div>
+      <div class="qa rv">{I('pregunta')}<h3>¿Hacen publicidad pagada o logos?</h3><p>No. Tampoco vendemos seguidores. Nos dedicamos a que te puedan pedir o reservar por internet, y lo hacemos completo.</p></div>
+      <div class="qa rv">{I('escudo')}<h3>¿Y si no quedo conforme?</h3><p>Incluye una ronda de ajustes. Y si en el plazo acordado no está funcionando lo que te entregamos, te devolvemos el anticipo completo.</p></div>
     </div>
   </div>
 </section>
@@ -725,14 +633,13 @@ HOME = f'''<body class="tono-noche">
 </main>
 {FOOTER}
 {SCRIPTS}<script src="/assets/mapa.js?v={V("assets/mapa.js")}" defer></script>
-<script src="/assets/portafolio.js?v={V("assets/portafolio.js")}" defer></script>
 
 </body>
 </html>
 '''
 
-home = head('Google, página web y WhatsApp para tu negocio | dtorh™ Barranquilla',
- 'Estudio digital en Barranquilla: ficha de Google y Maps, página web con catálogo, WhatsApp Business y redes para tu negocio, en 14 días y con pago único.',
+home = head('Pedidos, catálogo y citas por WhatsApp para tu negocio | dtorh™',
+ 'Estudio digital para negocios de toda Colombia: pedidos por WhatsApp para restaurantes, web con catálogo para tiendas y reservas en línea para servicios. Sin mensualidad, 50 % al empezar y 50 % al entregar.',
  'https://dtorh.click/', LD) + HOME
 open('index.html','w').write(home)
 
@@ -959,7 +866,7 @@ addEventListener('DOMContentLoaded', function(){{
 </body>
 </html>
 '''
-trab = head('Laboratorio: el taller de dtorh™, a la vista', 'El taller de dtorh, estudio digital en Barranquilla: cómo trabajamos en cuatro estaciones, trabajos de clientes como FIT Snack Market, productos propios y muestras que abren y funcionan.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '"><style>.t-grupo{grid-column:1/-1;margin-top:clamp(16px,3vw,40px)}.t-grupo:first-child{margin-top:0}.t-grupo h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}.t-grupo p{color:var(--ash);margin:0;max-width:60ch}.t-est.t-muestra{color:#7e3dff;border:1px solid currentColor;border-radius:9999px;padding:3px 10px}</style>') + LABP
+trab = head('Laboratorio: el taller de dtorh™, a la vista', 'El taller de dtorh, estudio digital colombiano: cómo trabajamos en cuatro estaciones, trabajos de clientes como FIT Snack Market, productos propios y muestras que abren y funcionan.', 'https://dtorh.click/laboratorio/', '<link rel="stylesheet" href="/assets/muestrario.css?v=' + V('assets/muestrario.css') + '"><style>.t-grupo{grid-column:1/-1;margin-top:clamp(16px,3vw,40px)}.t-grupo:first-child{margin-top:0}.t-grupo h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}.t-grupo p{color:var(--ash);margin:0;max-width:60ch}.t-est.t-muestra{color:#7e3dff;border:1px solid currentColor;border-radius:9999px;padding:3px 10px}</style>') + LABP
 os.makedirs('laboratorio', exist_ok=True)
 open('laboratorio/index.html','w').write(trab)
 PRIV = f'''<body class="tono-claro">

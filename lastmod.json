@@ -1,23 +1,23 @@
 {
  "/": {
-  "h": "bb7ee1c76c35509624219ed15ad83264a132ed8c",
-  "f": "2026-12-19"
+  "h": "e6b83ce977e6c7239a2cd8986adb58d90c227da4",
+  "f": "2026-12-21"
  },
  "/servicios/": {
-  "h": "6978fc66a2924ebbdaa95c6061fe14fe66aba766",
-  "f": "2026-12-19"
+  "h": "fadf1e9401149575d3aa1c1fb487089d1ddd3910",
+  "f": "2026-12-21"
  },
  "/como-trabajamos/": {
-  "h": "465f0a1e89acc94bd091632d5ecf9061e7ef69b0",
-  "f": "2026-12-19"
+  "h": "1f28b26df3be9d06f6436eee46e7b828eb0452c6",
+  "f": "2026-12-21"
  },
  "/laboratorio/": {
-  "h": "1ba84ca7bc966f08cf293b625d8fec87a380a234",
-  "f": "2026-12-19"
+  "h": "6efb57c1d41c54468ca8315f789dc2565a8b11b7",
+  "f": "2026-12-21"
  },
  "/privacidad/": {
-  "h": "671cab721274fe7876d0230b04ed00c7555056f7",
-  "f": "2026-12-19"
+  "h": "53d87b5bb9de9bb2784d8343832a01d2cbefed0c",
+  "f": "2026-12-21"
  },
  "/servicios/arranque-360/": {
   "h": "de639de283368ccfe74618cac607c8ea29869ef5",
@@ -28,8 +28,8 @@
   "f": "2026-12-19"
  },
  "/servicios/pagina-web-con-catalogo/": {
-  "h": "f9a4cf6c1c14a77a06a8b33c130c407781af52e5",
-  "f": "2026-12-19"
+  "h": "3d0ca4737c02567a59b7df21b0831dce071eb2a3",
+  "f": "2026-12-21"
  },
  "/servicios/whatsapp-business-catalogo/": {
   "h": "a9aa8e2fd36f7cfd0a5dfcbb837d61839b1564e7",
@@ -48,8 +48,8 @@
   "f": "2026-12-19"
  },
  "/servicios/carta-digital-restaurantes/": {
-  "h": "92341f4f7446258f82008e98059a848549edab04",
-  "f": "2026-12-19"
+  "h": "90f4894ef403e8635a5531f72b63ddc2466b8b59",
+  "f": "2026-12-21"
  },
  "/servicios/tienda-virtual-con-inventario/": {
   "h": "7635e32ce7f108df48a44d04433461ae520dc149",
@@ -58,5 +58,9 @@
  "/servicios/asistente-ia-whatsapp/": {
   "h": "4646c16d4591fba11889027fd3fd9292f3d0948c",
   "f": "2026-12-19"
+ },
+ "/servicios/reservas-citas-en-linea/": {
+  "h": "2169d03e69c434df9900619dea3787764bb6c804",
+  "f": "2026-12-21"
  }
 }
